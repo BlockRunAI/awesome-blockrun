@@ -195,7 +195,7 @@ Your wallet is a standard Ethereum-compatible wallet. You can withdraw anytime u
 
 ## Testing without spending
 
-The Base Sepolia testnet (`testnet.blockrun.ai`) was retired on 2026-10-02 and no longer answers. The SDK testnet helpers are still exported but cannot connect. To try the API without spending, call a free model on mainnet: free models take no payment, subject to a per-IP rate limit (see [Rate limits](../api-reference/rate-limits.md#free-tier-limits)). List them with `GET https://blockrun.ai/api/v1/models` and filter on `"billing_mode": "free"`.
+The Base Sepolia testnet (`testnet.blockrun.ai`) was retired on 2026-10-02 and no longer answers. In the Python SDK, `testnet_client()` raises a retirement error from `blockrun-llm` 1.24.2; older SDK testnet helpers are still exported but cannot connect. Use mainnet. To try the API without spending, call a free model on mainnet: free models take no payment, subject to a per-IP rate limit (see [Rate limits](../api-reference/rate-limits.md#free-tier-limits)). List them with `GET https://blockrun.ai/api/v1/models` and filter on `"billing_mode": "free"`.
 
 ## Troubleshooting
 
