@@ -720,7 +720,7 @@ Works on all clients: `LLMClient` (Base), `AsyncLLMClient`, `SolanaLLMClient` an
 
 ## Testing without spending
 
-The Base Sepolia testnet (`testnet.blockrun.ai`) was retired on 2026-10-02 and no longer answers. From `blockrun-llm` 1.24.2, `testnet_client()` raises an error saying the testnet is retired; in earlier releases it, `async_testnet_client()` and `LLMClient(api_url="https://testnet.blockrun.ai/api")` are still exported but cannot connect. Use mainnet. To try the API without spending, call a free model on mainnet: free models take no payment, subject to a per-IP rate limit (see [Rate limits](../api-reference/rate-limits.md#free-tier-limits)). List them with `GET https://blockrun.ai/api/v1/models` and filter on `"billing_mode": "free"`.
+The Base Sepolia testnet (`testnet.blockrun.ai`) was retired on 2026-10-02 and no longer answers. From `blockrun-llm` 1.24.2, `testnet_client()`, `async_testnet_client()` and any client pointed at `testnet.blockrun.ai` (`api_url=` or `BLOCKRUN_API_URL`) raise `RetiredEndpointError`; in earlier releases they are still exported but cannot connect. Use mainnet. To try the API without spending, call a free model on mainnet: free models take no payment, subject to a per-IP rate limit (see [Rate limits](../api-reference/rate-limits.md#free-tier-limits)). List them with `GET https://blockrun.ai/api/v1/models` and filter on `"billing_mode": "free"`.
 
 ## Async Client
 
