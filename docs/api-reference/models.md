@@ -312,7 +312,7 @@ Media prices below are the provider's price with no markup; the flat $0.001 tran
 | `xai/grok-imagine-image-2.0` | Grok Imagine 2.0 | $0.04/image |
 | `xai/grok-imagine-image-pro` | Grok Imagine Pro | $0.06/image |
 | `zai/cogview-4` | CogView-4 | $0.015-0.02/image |
-| `bytedance/seedream-5-pro` | Seedream 5.0 Pro | $0.047-0.095/image (async, ~2 min) |
+| `bytedance/seedream-5-pro` | Seedream 5.0 Pro | $0.045-0.09/image (async, ~2 min) |
 
 ### Video Generation
 

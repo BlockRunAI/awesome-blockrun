@@ -253,12 +253,12 @@ Paying per call adds the $0.001 per-call fee to the quoted token cost, and a Gem
 
 | Provider | Direct Pricing | BlockRun | Difference |
 |----------|---------------|----------|------------|
-| OpenAI GPT-5.4 | $2.50/$15.00 | $2.50/$15.00 | +$0.001/request |
-| Anthropic Claude Opus 5.5 | $4.00/$20.00 | $4.00/$20.00 | +$0.001/request |
-| Anthropic Claude Sonnet 5.5 | $2.00/$10.00 | $2.00/$10.00 | +$0.001/request |
-| Anthropic Claude Sonnet 5 | $2.00/$10.00 | $2.00/$10.00 | +$0.001/request |
-| Anthropic Claude Sonnet 4.6 | $3.00/$15.00 | $3.00/$15.00 | +$0.001/request |
-| DeepSeek V4.1 Flash | $0.14/$0.28 | $0.14/$0.28 | +$0.001/request |
+| OpenAI GPT-5.4 | $2.50/$15.00 | $2.50/$15.00 | 0% platform fee, +$0.001/request |
+| Anthropic Claude Opus 5.5 | $4.00/$20.00 | $4.00/$20.00 | 0% platform fee, +$0.001/request |
+| Anthropic Claude Sonnet 5.5 | $2.00/$10.00 | $2.00/$10.00 | 0% platform fee, +$0.001/request |
+| Anthropic Claude Sonnet 5 | $2.00/$10.00 | $2.00/$10.00 | 0% platform fee, +$0.001/request |
+| Anthropic Claude Sonnet 4.6 | $3.00/$15.00 | $3.00/$15.00 | 0% platform fee, +$0.001/request |
+| DeepSeek V4.1 Flash | $0.14/$0.28 | $0.14/$0.28 | 0% platform fee, +$0.001/request |
 
 Chat is billed at the provider's list rate, plus only a flat $0.001 transaction fee per request, and you get:
 - No API key management
