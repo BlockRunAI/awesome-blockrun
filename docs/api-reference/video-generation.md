@@ -258,7 +258,7 @@ The `id` is opaque — treat it as a token, not a string to parse. The `poll_url
     }
   ],
   "usage": { "total_tokens": 108450, "token_source": "upstream" },
-  "price": { "amount": "0.826803", "currency": "USD" },
+  "price": { "amount": "0.787480", "currency": "USD" },
   "payment": { "status": "settled", "tx_hash": "0x…", "network": "base" }
 }
 ```

@@ -88,10 +88,10 @@ An unpaid POST returns `402` with the x402 requirement in the `X-Payment-Require
 ```json
 {
   "x402Version": 2,
-  "accepts": [{ "scheme": "exact", "network": "eip155:8453", "amount": "53500", "asset": "0x8335…", "payTo": "0x…", "maxTimeoutSeconds": 300 }],
+  "accepts": [{ "scheme": "exact", "network": "eip155:8453", "amount": "51000", "asset": "0x8335…", "payTo": "0x…", "maxTimeoutSeconds": 300 }],
   "error": "Payment Required",
   "message": "This endpoint requires x402 payment",
-  "price": { "amount": "0.053500", "currency": "USD" },
+  "price": { "amount": "0.051000", "currency": "USD" },
   "generation_info": {
     "characters": 1000,
     "model": "elevenlabs/flash-v2.5",

@@ -123,7 +123,7 @@ flow transparently and always returns the synchronous shape.
       "revised_prompt": "A photo with the background changed to..."
     }
   ],
-  "price": { "amount": "0.064000", "currency": "USD" },
+  "price": { "amount": "0.061000", "currency": "USD" },
   "payment": { "status": "settled", "tx_hash": "0x…", "network": "base" }
 }
 ```

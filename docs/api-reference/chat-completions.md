@@ -210,10 +210,10 @@ WWW-Authenticate: X402 requirements="<same value>"
 ```json
 {
   "x402Version": 2,
-  "accepts": [{"scheme": "exact", "network": "eip155:8453", "amount": "259143", "asset": "0x8335…", "payTo": "0x…", "maxTimeoutSeconds": 300}],
+  "accepts": [{"scheme": "exact", "network": "eip155:8453", "amount": "246850", "asset": "0x8335…", "payTo": "0x…", "maxTimeoutSeconds": 300}],
   "error": "Payment Required",
   "message": "This endpoint requires x402 payment",
-  "price": {"amount": "0.259143", "currency": "USD"},
+  "price": {"amount": "0.246850", "currency": "USD"},
   "paymentInfo": {"network": "base", "asset": "USDC", "x402Version": 2}
 }
 ```
@@ -226,7 +226,7 @@ WWW-Authenticate: X402 requirements="<same value>"
   "accepts": [{
     "scheme": "exact",
     "network": "eip155:8453",
-    "amount": "259143",
+    "amount": "246850",
     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     "payTo": "0x…",
     "maxTimeoutSeconds": 300,

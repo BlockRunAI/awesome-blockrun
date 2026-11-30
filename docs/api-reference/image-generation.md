@@ -151,7 +151,7 @@ switch to an async job you poll. The split is purely by elapsed time:
   "model": "openai/gpt-image-2",
   "size": "1024x1024",
   "n": 1,
-  "price": { "amount": "0.064000", "currency": "USD" },
+  "price": { "amount": "0.061000", "currency": "USD" },
   "payment_status": "verified",
   "created": 1706000000,
   "poll_url": "/api/v1/images/generations/img_8f3a…",
@@ -191,7 +191,7 @@ Plain OpenAI SDKs don't understand the `202` envelope. Use a model that complete
       "revised_prompt": "..."
     }
   ],
-  "price": { "amount": "0.016750", "currency": "USD", "basis": "per_image", "pricePerImage": 0.01575, "totalImages": 1 },
+  "price": { "amount": "0.016000", "currency": "USD", "basis": "per_image", "pricePerImage": 0.015, "totalImages": 1 },
   "payment": { "status": "settled", "tx_hash": "0x…", "network": "base" }
 }
 ```
@@ -358,10 +358,10 @@ The unpaid `402` is a normal x402 challenge: the signable requirements live in t
 ```json
 {
   "x402Version": 2,
-  "accepts": [{ "scheme": "exact", "network": "eip155:8453", "amount": "53500", "asset": "0x8335…", "payTo": "0x…", "maxTimeoutSeconds": 600 }],
+  "accepts": [{ "scheme": "exact", "network": "eip155:8453", "amount": "51000", "asset": "0x8335…", "payTo": "0x…", "maxTimeoutSeconds": 600 }],
   "error": "Payment Required",
   "message": "This endpoint requires x402 payment",
-  "price": { "amount": "0.053500", "currency": "USD", "basis": "per_image", "pricePerImage": 0.0525, "totalImages": 1 },
+  "price": { "amount": "0.051000", "currency": "USD", "basis": "per_image", "pricePerImage": 0.05, "totalImages": 1 },
   "generation_info": { "generation_time": "~10s-10min upstream depending on model and prompt complexity", "flow": "hybrid", "note": "..." },
   "paymentInfo": { "network": "base", "asset": "USDC", "x402Version": 2 }
 }
