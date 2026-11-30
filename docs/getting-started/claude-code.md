@@ -96,7 +96,7 @@ Claude routes to the model you name — or picks one by intent with `mode:"fast"
 Generate a logo for a crypto trading bot
 ```
 
-Claude calls `blockrun_image` — models include `google/nano-banana`, `google/nano-banana-pro`, `openai/gpt-image-2`, `xai/grok-imagine-image`, `zai/cogview-4`, and `bytedance/seedream-5-pro`; edits (img2img, inpaint, fusion) too. From about $0.017 per image. Install the `image-prompting` skill for text-accurate prompts (see [Skills](../mcp/skills.md)).
+Claude calls `blockrun_image` — models include `google/nano-banana`, `google/nano-banana-pro`, `openai/gpt-image-2`, `xai/grok-imagine-image`, `zai/cogview-4`, and `bytedance/seedream-5-pro`; edits (img2img, inpaint, fusion) too. From about $0.016 per image. Install the `image-prompting` skill for text-accurate prompts (see [Skills](../mcp/skills.md)).
 
 ### Video, Music, and Speech
 
@@ -211,8 +211,8 @@ Full list in [Skills](../mcp/skills.md). [Trading](../products/trading/overview.
 
 ## Pricing
 
-- **Intelligence:** Vendor list price plus a 5% platform fee on chat tokens, plus $0.001 per request (no subscriptions)
-- **Images:** from about $0.017 per image
+- **Intelligence:** Vendor list price on chat tokens with no platform fee, plus $0.001 per request (no subscriptions)
+- **Images:** from about $0.016 per image
 - **Free tier:** `mode:"free"` chat, DEX data, crypto/FX/commodity prices, model list, Polymarket reads — $0
 - **Trading tools:** Built into Franklin, free and open source — you pay only for the data they buy
 

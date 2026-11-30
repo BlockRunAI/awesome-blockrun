@@ -29,8 +29,8 @@ BlockRun is economic infrastructure for AI agents. It provides:
 ### Is BlockRun free?
 
 - **Trading (Franklin):** Free and open source — you pay only for the market data and models the tools use
-- **Creation:** Pay-per-use — images from about $0.017, video from $0.05/sec, music $0.20/track, text-to-speech $0.0525–0.105 per 1k chars (Seed Audio $0.003 per second of audio)
-- **Intelligence:** Vendor list price plus a **5% platform fee** on per-token chat (since 2026-11-18), then a flat $0.001 transaction fee per request. Most media generation carries a 5% margin; Live Search is a flat price per call.
+- **Creation:** Pay-per-use — images from about $0.016, video from $0.05/sec, music $0.20/track, text-to-speech $0.05–0.10 per 1k chars (Seed Audio $0.003 per second of audio)
+- **Intelligence:** Vendor list price on per-token chat with **no platform fee**, plus a flat $0.001 transaction fee per request. Media is billed at the provider's price with no markup; Live Search is a flat price per call.
 - **Free tier:** 8 free chat, reasoning and vision models with no per-token charge
 
 ## Products
@@ -115,7 +115,7 @@ No. Franklin's trading tools are free and open source. You pay only for the paid
 
 ### Is there a per-request fee?
 
-Yes — a flat $0.001 transaction fee on every paid call, which covers on-chain settlement, and on per-token chat a 5% platform fee on the vendor's list price.
+Yes — a flat $0.001 transaction fee on every paid call, which covers on-chain settlement. There is no platform fee on top of the vendor's list price.
 
 ## Technical
 

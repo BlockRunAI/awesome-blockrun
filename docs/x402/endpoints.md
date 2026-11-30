@@ -28,7 +28,7 @@ Testnet (`testnet.blockrun.ai`, Base Sepolia) was retired on 2026-10-02; use mai
 
 All live gateways implement [x402 v2](https://x402.org). Facilitators: Coinbase CDP for Base, PayAI for Solana, Circle Gateway for `nano.blockrun.ai`.
 
-Per-token chat (`/chat/completions`, `/messages`, `/responses`) is billed at the vendor's list price plus a **5% platform fee**, then the flat **$0.001 / request** transaction fee. Media generation carries a 5% margin; Live Search is a flat $0.08 per call. Flat prices quoted below already include the transaction fee; per-unit rates (per 1k characters, per second) are shown with the fee separately.
+Per-token chat (`/chat/completions`, `/messages`, `/responses`) is billed at the vendor's list price with **no platform fee**, plus the flat **$0.001 / request** transaction fee. Media generation is billed at the provider's price with no markup; Live Search is a flat $0.08 per call. Flat prices quoted below already include the transaction fee; per-unit rates (per 1k characters, per second) are shown with the fee separately.
 
 ## Discovery
 
@@ -62,10 +62,10 @@ OpenAI-compatible. 93 models across chat, reasoning, coding, and vision — plus
 | GET  | `/api/v1/videos/generations/{id}` | Async video poll (settlement happens here on completion) | Free |
 | POST | `/api/v1/videos` | Standard multimodal `content[]` body — delegates to `/videos/generations` | Per second / token-metered |
 | GET  | `/api/v1/videos/{id}` | Poll a job created via `/api/v1/videos` | Free |
-| POST | `/api/v1/audio/speech` | Text-to-speech (ElevenLabs voices, `bytedance/seed-audio-1.0`) | $0.0525–$0.105 / 1k chars (ElevenLabs) or $0.003 / second of audio (Seed Audio), + $0.001 per call |
+| POST | `/api/v1/audio/speech` | Text-to-speech (ElevenLabs voices, `bytedance/seed-audio-1.0`) | $0.05–$0.10 / 1k chars (ElevenLabs) or $0.003 / second of audio (Seed Audio), + $0.001 per call |
 | POST | `/api/v1/audio/generations` | Music generation (MiniMax Music) | $0.20 / track |
 | GET  | `/api/v1/audio/generations/{id}` | Poll a music job | Free |
-| POST | `/api/v1/audio/sound-effects` | Sound-effect generation | $0.0535 / generation |
+| POST | `/api/v1/audio/sound-effects` | Sound-effect generation | $0.051 / generation |
 | GET  | `/api/v1/audio/voices` | List available TTS voices | Free |
 | POST | `/api/v1/portrait/enroll` | Enroll AI character as a Virtual Portrait (`ta_xxx`) for Seedance | **$0.011 / enrollment** |
 | GET  | `/api/v1/wallet/{address}/portraits` | List a wallet's enrolled Virtual Portraits | Free (rate-limited) |
