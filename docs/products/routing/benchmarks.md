@@ -145,7 +145,7 @@ router-core's `speed` and `reliability` terms are designed to consume.
 Three things this page is **not** saying:
 
 **Not that our per-token prices are lower than anyone else's.** Per-token chat
-is the vendor's list price plus a 5% platform fee. There is no per-token
+is the vendor's list price, with no platform fee. There is no per-token
 discount to claim.
 
 **Not that every call gets cheaper.** Add the $0.001 per-request fee and a single

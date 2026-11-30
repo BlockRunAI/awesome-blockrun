@@ -6,13 +6,13 @@ BlockRun is a unified API gateway — pay per request with USDC, no API keys nee
 
 | Product | Endpoint | Pricing | Status |
 |---------|----------|---------|--------|
-| **LLM Chat** | `/v1/chat/completions` | Per token — vendor list price + 5% platform fee, + $0.001/request | ✅ Live |
+| **LLM Chat** | `/v1/chat/completions` | Per token — vendor list price, no platform fee, + $0.001/request | ✅ Live |
 | **Anthropic-Compat** | `/v1/messages` | Per token + $0.001/request | ✅ Live |
 | **Responses API** | `/v1/responses` | Per token + $0.001/request | ✅ Live |
 | **Image Generation** | `/v1/images/generations` | $0.015–0.15/image | ✅ Live |
 | **Image Editing** | `/v1/images/image2image` | Per request | ✅ Live |
 | **Video Generation** | `/v1/videos/generations` | Per second / per M tokens | ✅ Live |
-| **Music / Speech / SFX** | `/v1/audio/*` | $0.151/track · $0.05–0.10/1k chars · $0.0535/SFX | ✅ Live |
+| **Music / Speech / SFX** | `/v1/audio/*` | $0.151/track · $0.05–0.10/1k chars · $0.051/SFX | ✅ Live |
 | **Voice Calls & Phone Numbers** | `/v1/voice/call`, `/v1/phone/*` | $0.541/call · $5.001/30 days | ✅ Live |
 | **Search** | `/v1/search` | $0.025/source | ✅ Live |
 | **Exa Web Search** | `/v1/exa/*` | $0.003–0.011 | ✅ Live |

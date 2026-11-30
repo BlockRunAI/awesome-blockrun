@@ -82,15 +82,15 @@ Projects, integrations, and partners building with BlockRun and x402. Every row 
 
 | Product | Endpoint | Pricing | Status |
 |---------|----------|---------|--------|
-| **LLM Chat** | `/api/v1/chat/completions` | Per token (vendor list price + 5% platform fee) + $0.001/request | ✅ Live |
+| **LLM Chat** | `/api/v1/chat/completions` | Per token (vendor list price, no platform fee) + $0.001/request | ✅ Live |
 | **Anthropic-Compat** | `/api/v1/messages` | Per token + $0.001/request | ✅ Live |
 | **Responses API** | `/api/v1/responses` | Per token + $0.001/request | ✅ Live |
-| **Image Generation** | `/api/v1/images/generations` | from about $0.017/image | ✅ Live |
+| **Image Generation** | `/api/v1/images/generations` | from about $0.016/image | ✅ Live |
 | **Image Editing** | `/api/v1/images/image2image` · `/api/v1/images/edits` | Per image (same as generation) | ✅ Live |
 | **Video Generation** | `/api/v1/videos/generations` | Per second / per M tokens | ✅ Live |
 | **Music Generation** | `/api/v1/audio/generations` | $0.20/track | ✅ Live |
-| **Text-to-Speech** | `/api/v1/audio/speech` | $0.0525–0.105/1k chars; Seed Audio $0.003/sec | ✅ Live |
-| **Sound Effects** | `/api/v1/audio/sound-effects` | $0.0535/generation | ✅ Live |
+| **Text-to-Speech** | `/api/v1/audio/speech` | $0.05–0.10/1k chars; Seed Audio $0.003/sec | ✅ Live |
+| **Sound Effects** | `/api/v1/audio/sound-effects` | $0.051/generation | ✅ Live |
 | **Voice Calls** | `/api/v1/voice/call` | $0.541 flat | ✅ Live |
 | **Phone Numbers** | `/api/v1/phone/numbers/*` | $5.001/30 days | ✅ Live |
 | **Search** | `/api/v1/search` | $0.081/call | ✅ Live |
@@ -111,7 +111,7 @@ Projects, integrations, and partners building with BlockRun and x402. Every row 
 | **Pricing** | `/api/pricing` | Free | ✅ Live |
 | **Balance** | `/api/v1/balance` | Free | ✅ Live |
 
-Per-token chat carries a **5% platform fee** on the vendor's list price, then the flat $0.001 transaction fee. Most media generation carries a 5% margin; Live Search is a flat price per call. See [Pricing](../products/intelligence/pricing.md) and the full [x402 endpoint catalog](../x402/endpoints.md).
+Per-token chat is billed at the vendor's list price with **no platform fee**, and media at the provider's price with no markup, plus the flat $0.001 transaction fee. Live Search is a flat price per call. See [Pricing](../products/intelligence/pricing.md) and the full [x402 endpoint catalog](../x402/endpoints.md).
 
 ## Framework Integrations
 
@@ -198,13 +198,13 @@ BlockRun routes to these providers via x402:
 
 | Model | Price per image |
 |-------|----------------|
-| OpenAI GPT Image 1 | $0.022–0.043 |
-| OpenAI ChatGPT Images 2.0 | $0.064–0.127 |
-| OpenAI GPT Image 2.5 Flare / Sunburst | $0.295–0.589 |
-| Nano Banana | $0.0535 |
-| Nano Banana Pro | $0.1795–0.316 |
-| CogView-4 | $0.01675–0.022 |
-| Grok Imagine / Grok Imagine Pro | $0.022 / $0.064 |
+| OpenAI GPT Image 1 | $0.021–0.041 |
+| OpenAI ChatGPT Images 2.0 | $0.061–0.121 |
+| OpenAI GPT Image 2.5 Flare / Sunburst | $0.281–0.561 |
+| Nano Banana | $0.051 |
+| Nano Banana Pro | $0.171–0.301 |
+| CogView-4 | $0.016–0.021 |
+| Grok Imagine / Grok Imagine Pro | $0.021 / $0.061 |
 
 Prices include the $0.001 transaction fee and vary by size; every model and size is in [Image Generation](../api-reference/image-generation.md).
 

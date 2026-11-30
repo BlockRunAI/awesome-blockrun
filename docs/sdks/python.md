@@ -392,7 +392,7 @@ res = img.edit("Place this logo on the t-shirt", image=["data:image/png;base64,.
 print(res.data[0].url)
 ```
 
-Models: `google/nano-banana`, `google/nano-banana-2` ($0.0955 incl. fee), `google/nano-banana-2-lite`, `google/nano-banana-2.1`, `google/nano-banana-pro`, `bytedance/seedream-5-pro` ($0.0483–0.0955 incl. fee, by resolution), `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `zai/cogview-4`, `xai/grok-imagine-image`, `xai/grok-imagine-image-2.0`, `xai/grok-imagine-image-pro`. `list_image_models()` returns the live list with pricing.
+Models: `google/nano-banana`, `google/nano-banana-2` ($0.091 incl. fee), `google/nano-banana-2-lite`, `google/nano-banana-2.1`, `google/nano-banana-pro`, `bytedance/seedream-5-pro` ($0.046–0.091 incl. fee, by resolution), `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `zai/cogview-4`, `xai/grok-imagine-image`, `xai/grok-imagine-image-2.0`, `xai/grok-imagine-image-pro`. `list_image_models()` returns the live list with pricing.
 
 #### `VideoClient`
 
@@ -438,7 +438,7 @@ tts = SpeechClient()
 res = tts.generate("Hello from BlockRun!", model="elevenlabs/flash-v2.5", voice="sarah", response_format="mp3", speed=1.0)
 print(res.data[0].url)
 
-# Sound effects (flat $0.0535/generation)
+# Sound effects (flat $0.051/generation)
 sfx = tts.sound_effect("rain on a tin roof", duration_seconds=6.0)
 
 voices = tts.list_voices()  # free, 60 req/min/IP

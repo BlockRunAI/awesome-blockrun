@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 121 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, a 5% platform fee on chat, $0.001 per call.
+description: List and price 121 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -71,7 +71,7 @@ Only models that are currently available are returned. Chat rows also carry `ava
 **93 chat / LLM models** are publicly listed on mainnet, plus **14 image**, **7 video**, **1 music**, **5 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
 :::
 
-All prices shown are the vendor's list rates. Per-token chat paid per call adds a **5% platform fee** on the token amount, then the flat $0.001/request transaction fee. Media carries a 5% platform margin; Live Search is a flat per-call price (see [Search](search.md)).
+All prices shown are the vendor's list rates, with no platform fee on chat and no markup on media. Each paid call adds the flat $0.001/request transaction fee. Live Search is a flat per-call price (see [Search](search.md)).
 
 ### OpenAI GPT-6 Family
 
@@ -295,23 +295,23 @@ Open-weight models served free of charge (no x402 payment), subject to a small p
 
 ### Image Generation
 
-Media prices below include the 5% media margin; the flat $0.001 transaction fee is added per call.
+Media prices below are the provider's price with no markup; the flat $0.001 transaction fee is added per call.
 
 | Model ID | Name | Price |
 |----------|------|-------|
-| `openai/gpt-image-1` | GPT Image 1 | $0.021-0.042/image |
-| `openai/gpt-image-2` | ChatGPT Images 2.0 | $0.063-0.126/image |
-| `openai/gpt-image-2.5-flare` | GPT Image 2.5 Flare | $0.294-0.588/image |
-| `openai/gpt-image-2.5-sunburst` | GPT Image 2.5 Sunburst | $0.294-0.588/image |
-| `google/nano-banana` | Nano Banana | $0.0525/image |
-| `google/nano-banana-2` | Nano Banana 2 | $0.0945/image |
-| `google/nano-banana-2-lite` | Nano Banana 2 Lite | $0.0525/image |
-| `google/nano-banana-2.1` | Nano Banana 2.1 | $0.0735/image |
-| `google/nano-banana-pro` | Nano Banana Pro | $0.1785-0.315/image |
-| `xai/grok-imagine-image` | Grok Imagine | $0.021/image |
-| `xai/grok-imagine-image-2.0` | Grok Imagine 2.0 | $0.042/image |
-| `xai/grok-imagine-image-pro` | Grok Imagine Pro | $0.063/image |
-| `zai/cogview-4` | CogView-4 | $0.01575-0.021/image |
+| `openai/gpt-image-1` | GPT Image 1 | $0.02-0.04/image |
+| `openai/gpt-image-2` | ChatGPT Images 2.0 | $0.06-0.12/image |
+| `openai/gpt-image-2.5-flare` | GPT Image 2.5 Flare | $0.28-0.56/image |
+| `openai/gpt-image-2.5-sunburst` | GPT Image 2.5 Sunburst | $0.28-0.56/image |
+| `google/nano-banana` | Nano Banana | $0.05/image |
+| `google/nano-banana-2` | Nano Banana 2 | $0.09/image |
+| `google/nano-banana-2-lite` | Nano Banana 2 Lite | $0.05/image |
+| `google/nano-banana-2.1` | Nano Banana 2.1 | $0.07/image |
+| `google/nano-banana-pro` | Nano Banana Pro | $0.17-0.30/image |
+| `xai/grok-imagine-image` | Grok Imagine | $0.02/image |
+| `xai/grok-imagine-image-2.0` | Grok Imagine 2.0 | $0.04/image |
+| `xai/grok-imagine-image-pro` | Grok Imagine Pro | $0.06/image |
+| `zai/cogview-4` | CogView-4 | $0.015-0.02/image |
 | `bytedance/seedream-5-pro` | Seedream 5.0 Pro | $0.047-0.095/image (async, ~2 min) |
 
 ### Video Generation
@@ -322,25 +322,25 @@ Seedance defaults to **720p with synced audio** on every clip, whatever the inpu
 |----------|------|--------------------------|--------------|
 | `xai/grok-imagine-video` | Grok Imagine Video | $0.05/sec @480p default · $0.07/sec @720p, + $0.001/generation (8s 480p = $0.401) | 15s |
 | `xai/grok-imagine-video-1.5` | Grok Imagine Video 1.5 | $0.08/sec @480p default · $0.14/sec @720p · $0.25/sec @1080p, + $0.001/generation (8s 480p = $0.641) | 15s |
-| `bytedance/seedance-1.5-pro` | Seedance 1.5 Pro | ~$0.070/sec ($0.35 / 5s clip) | 12s |
-| `bytedance/seedance-2.0-mini` | Seedance 2.0 Mini | ~$0.080/sec ($0.40 / 5s clip) | 15s |
-| `bytedance/seedance-2.0-fast` | Seedance 2.0 Fast | ~$0.165/sec ($0.83 / 5s clip) | 15s |
-| `bytedance/seedance-2.0` | Seedance 2.0 Pro | ~$0.227/sec ($1.14 / 5s clip) | 15s |
-| `bytedance/seedance-2.5` | Seedance 2.5 | ~$0.315/sec ($1.58 / 5s clip) | 30s |
+| `bytedance/seedance-1.5-pro` | Seedance 1.5 Pro | ~$0.067/sec ($0.34 / 5s clip) | 12s |
+| `bytedance/seedance-2.0-mini` | Seedance 2.0 Mini | ~$0.076/sec ($0.38 / 5s clip) | 15s |
+| `bytedance/seedance-2.0-fast` | Seedance 2.0 Fast | ~$0.157/sec ($0.79 / 5s clip) | 15s |
+| `bytedance/seedance-2.0` | Seedance 2.0 Pro | ~$0.216/sec ($1.08 / 5s clip) | 15s |
+| `bytedance/seedance-2.5` | Seedance 2.5 | ~$0.301/sec ($1.50 / 5s clip) | 30s |
 
 ### Music, Speech and Sound Effects
 
-Prices include the 5% media margin; the flat $0.001 transaction fee is added per call.
+Prices are the provider's price with no markup (music is a flat $0.199 + the fee = $0.20); the flat $0.001 transaction fee is added per call.
 
 | Model ID | Name | Price |
 |----------|------|-------|
 | `minimax/music-2.5+` | MiniMax Music 2.5+ | $0.199/track |
-| `elevenlabs/flash-v2.5` | ElevenLabs Flash v2.5 | $0.0525 per 1k characters (up to 40,000 per call) |
-| `elevenlabs/turbo-v2.5` | ElevenLabs Turbo v2.5 | $0.0525 per 1k characters (up to 40,000 per call) |
-| `elevenlabs/multilingual-v2` | ElevenLabs Multilingual v2 | $0.105 per 1k characters (up to 10,000 per call) |
-| `elevenlabs/v3` | ElevenLabs v3 | $0.105 per 1k characters (up to 5,000 per call) |
+| `elevenlabs/flash-v2.5` | ElevenLabs Flash v2.5 | $0.05 per 1k characters (up to 40,000 per call) |
+| `elevenlabs/turbo-v2.5` | ElevenLabs Turbo v2.5 | $0.05 per 1k characters (up to 40,000 per call) |
+| `elevenlabs/multilingual-v2` | ElevenLabs Multilingual v2 | $0.10 per 1k characters (up to 10,000 per call) |
+| `elevenlabs/v3` | ElevenLabs v3 | $0.10 per 1k characters (up to 5,000 per call) |
 | `bytedance/seed-audio-1.0` | Seed Audio 1.0 | $0.003 per second of audio, estimated from input length (about $0.315 per 1k characters; up to 120s) |
-| `elevenlabs/sound-effects` | ElevenLabs Sound Effects | $0.0525/generation (up to 22s) |
+| `elevenlabs/sound-effects` | ElevenLabs Sound Effects | $0.05/generation (up to 22s) |
 
 For character consistency across multiple Seedance videos, enroll a [Virtual Portrait](virtual-portrait.md) ($0.011 one-time, no government ID) for AI characters, or a [RealFace](realface.md) ($0.011 one-time, no government ID, requires brief on-phone liveness check) for real people. Pass the returned `ta_xxx` as `real_face_asset_id`.
 
@@ -376,7 +376,7 @@ Prices are per 1 million tokens. Your actual cost depends on:
 
 1. **Input tokens** - Length of your prompt and context
 2. **Output tokens** - Length of the model's response
-3. **Transaction fee** - a flat $0.001 per request; per-token chat also carries a 5% platform fee (most media carries a 5% margin; Live Search is a flat price)
+3. **Transaction fee** - a flat $0.001 per request; there is no platform fee on chat and no markup on media (Live Search is a flat price)
 
 The SDK calculates the exact price before each request.
 

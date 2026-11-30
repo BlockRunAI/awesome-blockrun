@@ -15,6 +15,16 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ---
 
+## [2026-11-30]
+
+### Changed — No platform fee on chat, no markup on media
+- Chat calls no longer carry the 5% platform fee, and media and Live Search no longer carry the 5% markup, on Base and Solana. You pay the vendor's list price.
+- Per-token chat (`/v1/chat/completions`, `/v1/messages`, `/v1/responses`, `/v1beta`, and Solana batch) is billed at the vendor's list price. `chatPlatformFeePercent` on `/api/pricing` and `platform_fee_percent` on `/v1/models` are now 0.
+- Image, video, speech and sound-effect prices drop by the 5% they used to carry: for example, Nano Banana is $0.051 per image including the fee (was $0.0535), and ElevenLabs Flash v2.5 is $0.05 per 1k characters (was $0.0525). Music stays $0.20 per track.
+- Base's flat $0.001 per-call transaction fee is unchanged. Solana has no per-call fee, only its $0.001 minimum payment.
+
+---
+
 ## [2026-11-28]
 
 ### Added — GPT-6.1 Terra
