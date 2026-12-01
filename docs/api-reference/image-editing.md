@@ -68,18 +68,18 @@ The gate only rejects undecodable data; the model is the final authority on form
 
 ### Supported Models
 
-Prices are what the `402` challenge quotes and what is billed for **one** edit at that size — catalog rate + 5% + the flat $0.001 transaction fee (see [Pricing](#pricing)).
+Prices are what the `402` challenge quotes and what is billed for **one** edit at that size — catalog rate + the flat $0.001 transaction fee (see [Pricing](#pricing)).
 
 | Model ID | Provider | Mask | Max source images | Sizes | Price (n=1) |
 |----------|----------|------|-------|-------|---------|
-| `openai/gpt-image-1` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.022 / $0.043 |
-| `openai/gpt-image-2` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.064 / $0.127 |
-| `openai/gpt-image-2.5-sunburst` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.295 / $0.589 |
-| `google/nano-banana` | Google (Gemini 2.5 Flash Image) | ❌ prompt-only | 3 | 1024x1024 | $0.0535 |
-| `google/nano-banana-2` | Google (Gemini 3.1 Flash Image) | ❌ prompt-only | 3 | 1024x1024 | $0.0955 |
-| `google/nano-banana-2-lite` | Google (Gemini 3.1 Flash Lite Image) | ❌ prompt-only | 3 | 1024x1024 | $0.0535 |
-| `google/nano-banana-2.1` | Google (Nano Banana 2.1) | ❌ prompt-only | 3 | 1024x1024 | $0.0745 |
-| `google/nano-banana-pro` | Google (Gemini 3 Pro Image) | ❌ prompt-only | 3 | 1024x1024, 2048x2048, 4096x4096 | $0.1795 / $0.1795 / $0.316 |
+| `openai/gpt-image-1` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.021 / $0.041 |
+| `openai/gpt-image-2` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.061 / $0.121 |
+| `openai/gpt-image-2.5-sunburst` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
+| `google/nano-banana` | Google (Gemini 2.5 Flash Image) | ❌ prompt-only | 3 | 1024x1024 | $0.051 |
+| `google/nano-banana-2` | Google (Gemini 3.1 Flash Image) | ❌ prompt-only | 3 | 1024x1024 | $0.091 |
+| `google/nano-banana-2-lite` | Google (Gemini 3.1 Flash Lite Image) | ❌ prompt-only | 3 | 1024x1024 | $0.051 |
+| `google/nano-banana-2.1` | Google (Nano Banana 2.1) | ❌ prompt-only | 3 | 1024x1024 | $0.071 |
+| `google/nano-banana-pro` | Google (Gemini 3 Pro Image) | ❌ prompt-only | 3 | 1024x1024, 2048x2048, 4096x4096 | $0.171 / $0.171 / $0.301 |
 
 ## Hybrid sync/async flow & settlement
 
@@ -123,7 +123,7 @@ flow transparently and always returns the synchronous shape.
       "revised_prompt": "A photo with the background changed to..."
     }
   ],
-  "price": { "amount": "0.064000", "currency": "USD" },
+  "price": { "amount": "0.061000", "currency": "USD" },
   "payment": { "status": "settled", "tx_hash": "0x…", "network": "base" }
 }
 ```
@@ -140,7 +140,7 @@ Headers: `PAYMENT-RESPONSE` (x402 settlement receipt) and `X-Payment-Receipt` (t
 | `data[].url` | string | A permanent BlockRun-hosted proxy URL on both the fast path (`200` from the POST) and the slow path (`200` from the poll), exactly like [image generation](image-generation.md#response-fields). The edit is mirrored to durable storage before the charge; if storage is unavailable then, nothing is settled and the POST answers `202` with `payment_status: "not_charged"` and a `poll_url` to collect it from. |
 | `data[].backed_up` | boolean | `true` when the image is served from BlockRun's durable storage |
 | `data[].revised_prompt` | string | Expanded prompt (when the model returns one) |
-| `price.amount` | string | USD billed for this call (includes the 5% margin and the $0.001 transaction fee) |
+| `price.amount` | string | USD billed for this call (includes the $0.001 transaction fee) |
 | `payment.status` | string | `settled` \| `already_settled` |
 | `payment.tx_hash` | string | On-chain USDC settlement tx (also in `X-Payment-Receipt` header) |
 
@@ -270,27 +270,27 @@ Single-image requests are unchanged — `image` as a plain string (JSON) or a si
 Edits bill exactly like generations on the same model:
 
 ```
-billed = catalog rate for the size × n × 1.05   (5% platform margin on media)
+billed = catalog rate for the size × n          (no markup on media)
        + $0.001                                 (flat transaction fee, once per call)
 ```
 
 | Model | Size | Catalog rate | Billed (n=1) |
 |-------|------|-------|-------|
-| GPT Image 1 | 1024x1024 | $0.02 | $0.022 |
-| GPT Image 1 | 1536x1024 | $0.04 | $0.043 |
-| GPT Image 1 | 1024x1536 | $0.04 | $0.043 |
-| ChatGPT Images 2.0 | 1024x1024 | $0.06 | $0.064 |
-| ChatGPT Images 2.0 | 1536x1024 | $0.12 | $0.127 |
-| ChatGPT Images 2.0 | 1024x1536 | $0.12 | $0.127 |
-| GPT Image 2.5 Sunburst | 1024x1024 | $0.28 | $0.295 |
-| GPT Image 2.5 Sunburst | 1536x1024 / 1024x1536 | $0.56 | $0.589 |
-| Nano Banana | 1024x1024 | $0.05 | $0.0535 |
-| Nano Banana 2 | 1024x1024 | $0.09 | $0.0955 |
-| Nano Banana 2 Lite | 1024x1024 | $0.05 | $0.0535 |
-| Nano Banana 2.1 | 1024x1024 | $0.07 | $0.0745 |
-| Nano Banana Pro | 1024x1024 | $0.17 | $0.1795 |
-| Nano Banana Pro | 2048x2048 | $0.17 | $0.1795 |
-| Nano Banana Pro | 4096x4096 | $0.30 | $0.316 |
+| GPT Image 1 | 1024x1024 | $0.02 | $0.021 |
+| GPT Image 1 | 1536x1024 | $0.04 | $0.041 |
+| GPT Image 1 | 1024x1536 | $0.04 | $0.041 |
+| ChatGPT Images 2.0 | 1024x1024 | $0.06 | $0.061 |
+| ChatGPT Images 2.0 | 1536x1024 | $0.12 | $0.121 |
+| ChatGPT Images 2.0 | 1024x1536 | $0.12 | $0.121 |
+| GPT Image 2.5 Sunburst | 1024x1024 | $0.28 | $0.281 |
+| GPT Image 2.5 Sunburst | 1536x1024 / 1024x1536 | $0.56 | $0.561 |
+| Nano Banana | 1024x1024 | $0.05 | $0.051 |
+| Nano Banana 2 | 1024x1024 | $0.09 | $0.091 |
+| Nano Banana 2 Lite | 1024x1024 | $0.05 | $0.051 |
+| Nano Banana 2.1 | 1024x1024 | $0.07 | $0.071 |
+| Nano Banana Pro | 1024x1024 | $0.17 | $0.171 |
+| Nano Banana Pro | 2048x2048 | $0.17 | $0.171 |
+| Nano Banana Pro | 4096x4096 | $0.30 | $0.301 |
 
 The number of *source* images does not change the price — you pay per output image.
 
@@ -299,7 +299,7 @@ The number of *source* images does not change the price — you pay per output i
 | Code | Description |
 |------|-------------|
 | 400 | Invalid request: malformed JSON / multipart, failed validation (`details[]` — including an `image` or `mask` that does not decode to a real image), unsupported model (message lists the supported set), mask on a Google model, mask combined with multiple images, too many source images, invalid size for the model, `n` outside 1–10, `quality` on a model other than `openai/gpt-image-2.5-sunburst`, `Invalid input image` (the model rejected the file, e.g. HEIC on an OpenAI model), or `Content policy violation`. None of these are billed. |
-| 402 | Payment required / rejected / replayed. Same shapes and machine-readable `code`s (`PAYMENT_INVALID`, `PAYMENT_UNFUNDED`, `PAYMENT_BLOCKHASH_STALE`, `PAYMENT_REPLAY`) as [image generation](image-generation.md#402-responses); the unpaid body has no `generation_info` block or `basis`, and its `price.pricePerImage` is the catalog rate before margin and fee. |
+| 402 | Payment required / rejected / replayed. Same shapes and machine-readable `code`s (`PAYMENT_INVALID`, `PAYMENT_UNFUNDED`, `PAYMENT_BLOCKHASH_STALE`, `PAYMENT_REPLAY`) as [image generation](image-generation.md#402-responses); the unpaid body has no `generation_info` block or `basis`, and its `price.pricePerImage` is the catalog rate before the fee. |
 | 403 / 404 | Poll only — payer mismatch / job not found (see the [poll responses](image-generation.md#poll-responses)). |
 | 422 | `No image generated` (`code: "NO_IMAGE_GENERATED"`, with `finish_reason` when the model gave one) — the model answered without an image. Not billed; rephrasing or retrying usually helps. |
 | 429 | Upstream rate limit (`{ "error": "Rate limit exceeded", "job_id" }`). BlockRun applies no per-IP limit of its own to this endpoint. |

@@ -1,22 +1,21 @@
 ---
 title: Intelligence Pricing
-description: BlockRun Intelligence pricing — token prices at the vendor's list price plus a 5% platform fee, a full price list, image rates, and a free tier of 9 models.
+description: BlockRun Intelligence pricing — token prices at the vendor's list price with no platform fee, a full price list, image rates, and a free tier of 9 models.
 ---
 
 # Intelligence Pricing
 
-Per-token chat is billed at **the vendor's list price, plus a 5% platform fee**. The 402 quotes input plus output at your `max_tokens`. An `exact` payment settles that quote, so set `max_tokens` to what you need. Pay with `upto` (Base) or batch settlement (Solana) and you are charged only the tokens produced. See [How the quote is computed](../../api-reference/chat-completions.md#payment-required-402).
+Per-token chat is billed at **the vendor's list price, with no platform fee**. The 402 quotes input plus output at your `max_tokens`. An `exact` payment settles that quote, so set `max_tokens` to what you need. Pay with `upto` (Base) or batch settlement (Solana) and you are charged only the tokens produced. See [How the quote is computed](../../api-reference/chat-completions.md#payment-required-402).
 
 ## Pricing Formula
 
 ```
 Your cost = Provider list price    (per-token chat; on exact: input + your
                                      full max_tokens)
-              × 1.05                 (5% platform fee, before the $0.001 minimum)
               + $0.001 / request     (flat x402 transaction fee)
 ```
 
-The per-token rates on this page, `/api/pricing` and `/v1/models` stay at the vendor's list price; the fee is published beside them (`chatPlatformFeePercent`, `platform_fee_percent`). No platform fee on free models, the Live Search surcharge or Decisions. Media generation carries a 5% margin. Together they cover:
+The per-token rates on this page, `/api/pricing` and `/v1/models` are the vendor's list price, and that is what you pay: `chatPlatformFeePercent` and `platform_fee_percent` are 0. Media generation is billed at the provider's price with no markup. The flat $0.001 per-request fee covers:
 - x402 settlement infrastructure
 - Smart routing and reliability
 - No API key management
@@ -104,8 +103,8 @@ How the cached rate reaches an x402 payment depends on the scheme the client sig
 | Model | Input (per 1M) | Output (per 1M) | Cached input (per 1M) |
 |-------|----------------|-----------------|-----------------------|
 | Gemini 4 Neon | $3.00 | $15.00 | $0.15 |
-| Gemini 4 Carbon | $2.00 | $10.00 | $0.10 |
-| Gemini 4 Argon | $2.00 | $10.00 | $0.10 |
+| Gemini 4 Carbon | $4.00 | $20.00 | $0.20 |
+| Gemini 4 Argon | $4.00 | $20.00 | $0.20 |
 | Gemini 4 Hydrogen | $1.50 | $7.50 | $0.075 |
 | Gemini 3.1 Pro | $2.00 | $12.00 | $0.20 |
 | Gemini 3.8 Flash | $0.75 | $3.75 | $0.075 |
@@ -116,7 +115,7 @@ How the cached rate reaches an x402 payment depends on the scheme the client sig
 | Gemini 3.1 Flash Lite | $0.25 | $1.50 | $0.025 |
 | Gemini 2.5 Flash Lite | $0.10 | $0.40 | $0.01 |
 
-Gemini 4 Carbon and Argon move to $4.00 / $20.00 (cached $0.20) on 2026-12-01; Gemini 4 Neon and Hydrogen have no announced change. Gemini 3.1 Pro doubles the input rate and adds 50% to the output rate above 200K prompt tokens (the whole request reprices), mirroring Google's official long-context pricing — $4.00 in · $18.00 out above the threshold. Flash tiers are flat.
+Gemini 4 Carbon and Argon moved to $4.00 / $20.00 (cached $0.20) on 2026-12-01, when Google's introductory $2.00 / $10.00 rate ended; Gemini 4 Neon and Hydrogen have no announced change. Gemini 3.1 Pro doubles the input rate and adds 50% to the output rate above 200K prompt tokens (the whole request reprices), mirroring Google's official long-context pricing — $4.00 in · $18.00 out above the threshold. Flash tiers are flat.
 
 ### xAI Grok
 
@@ -211,31 +210,31 @@ input and output — call `GET /api/v1/models` for the current live list.
 
 ## Image Generation
 
-Image prices include the 5% media margin; the flat $0.001 transaction fee is added per call.
+Image prices are the provider's price with no markup; the flat $0.001 transaction fee is added per call.
 
 | Model | Price per Image |
 |-------|-----------------|
-| GPT Image 1 (1024x1024) | $0.021 |
-| GPT Image 1 (wide/tall) | $0.042 |
-| ChatGPT Images 2.0 (1024x1024) | $0.063 |
-| ChatGPT Images 2.0 (wide/tall) | $0.126 |
-| GPT Image 2.5 Flare / Sunburst (1024x1024) | $0.294 |
-| GPT Image 2.5 Flare / Sunburst (wide/tall) | $0.588 |
-| Nano Banana | $0.0525 |
-| Nano Banana 2 | $0.0945 |
-| Nano Banana 2 Lite | $0.0525 |
-| Nano Banana 2.1 | $0.0735 |
-| Nano Banana Pro (up to 2048²) | $0.1785 |
-| Nano Banana Pro (4K) | $0.315 |
-| Seedream 5.0 Pro (up to 2048x1024) | $0.04725 |
-| Seedream 5.0 Pro (2K and above) | $0.0945 |
-| CogView-4 (up to 1344x768) | $0.01575 |
-| CogView-4 (1440x1440) | $0.021 |
-| Grok Imagine | $0.021 |
-| Grok Imagine 2.0 | $0.042 |
-| Grok Imagine Pro | $0.063 |
+| GPT Image 1 (1024x1024) | $0.02 |
+| GPT Image 1 (wide/tall) | $0.04 |
+| ChatGPT Images 2.0 (1024x1024) | $0.06 |
+| ChatGPT Images 2.0 (wide/tall) | $0.12 |
+| GPT Image 2.5 Flare / Sunburst (1024x1024) | $0.28 |
+| GPT Image 2.5 Flare / Sunburst (wide/tall) | $0.56 |
+| Nano Banana | $0.05 |
+| Nano Banana 2 | $0.09 |
+| Nano Banana 2 Lite | $0.05 |
+| Nano Banana 2.1 | $0.07 |
+| Nano Banana Pro (up to 2048²) | $0.17 |
+| Nano Banana Pro (4K) | $0.30 |
+| Seedream 5.0 Pro (up to 2048x1024) | $0.045 |
+| Seedream 5.0 Pro (2K and above) | $0.09 |
+| CogView-4 (up to 1344x768) | $0.015 |
+| CogView-4 (1440x1440) | $0.02 |
+| Grok Imagine | $0.02 |
+| Grok Imagine 2.0 | $0.04 |
+| Grok Imagine Pro | $0.06 |
 
-Other media, before the $0.001 fee: video from **$0.05/sec**, music **$0.199/track**, text-to-speech from **$0.0525 per 1k characters**, sound effects **$0.0525/generation**. See [Models](../../api-reference/models.md) for every media SKU.
+Other media, before the $0.001 fee: video from **$0.05/sec**, music **$0.199/track**, text-to-speech from **$0.05 per 1k characters**, sound effects **$0.05/generation**. See [Models](../../api-reference/models.md) for every media SKU.
 
 ## Decisions (typed judgments)
 
@@ -252,14 +251,14 @@ Paying per call adds the $0.001 per-call fee to the quoted token cost, and a Gem
 
 | Provider | Direct Pricing | BlockRun | Difference |
 |----------|---------------|----------|------------|
-| OpenAI GPT-5.4 | $2.50/$15.00 | $2.50/$15.00 | +5% platform fee + $0.001/request |
-| Anthropic Claude Opus 5.5 | $4.00/$20.00 | $4.00/$20.00 | +5% platform fee + $0.001/request |
-| Anthropic Claude Sonnet 5.5 | $2.00/$10.00 | $2.00/$10.00 | +5% platform fee + $0.001/request |
-| Anthropic Claude Sonnet 5 | $2.00/$10.00 | $2.00/$10.00 | +5% platform fee + $0.001/request |
-| Anthropic Claude Sonnet 4.6 | $3.00/$15.00 | $3.00/$15.00 | +5% platform fee + $0.001/request |
-| DeepSeek V4.1 Flash | $0.14/$0.28 | $0.14/$0.28 | +5% platform fee + $0.001/request |
+| OpenAI GPT-5.4 | $2.50/$15.00 | $2.50/$15.00 | 0% platform fee, +$0.001/request |
+| Anthropic Claude Opus 5.5 | $4.00/$20.00 | $4.00/$20.00 | 0% platform fee, +$0.001/request |
+| Anthropic Claude Sonnet 5.5 | $2.00/$10.00 | $2.00/$10.00 | 0% platform fee, +$0.001/request |
+| Anthropic Claude Sonnet 5 | $2.00/$10.00 | $2.00/$10.00 | 0% platform fee, +$0.001/request |
+| Anthropic Claude Sonnet 4.6 | $3.00/$15.00 | $3.00/$15.00 | 0% platform fee, +$0.001/request |
+| DeepSeek V4.1 Flash | $0.14/$0.28 | $0.14/$0.28 | 0% platform fee, +$0.001/request |
 
-Chat is billed at the provider's list rate, plus a 5% platform fee and a flat $0.001 transaction fee per request, and you get:
+Chat is billed at the provider's list rate, plus only a flat $0.001 transaction fee per request, and you get:
 - No API key management
 - No monthly invoices
 - No prepaid credits
@@ -344,9 +343,9 @@ Shorter prompts = fewer input tokens = lower cost.
 - **No overage charges**
 - **No rate limit fees**
 
-The rates on this page are the providers' own published prices. Chat adds a 5%
-platform fee on tokens and the flat $0.001 transaction fee per request. Media
-generation carries 5%.
+The rates on this page are the providers' own published prices, and that is
+what you pay: no platform fee on chat and no markup on media, only the flat
+$0.001 transaction fee per request.
 
 ## Payment Details
 

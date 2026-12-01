@@ -392,7 +392,7 @@ res = img.edit("Place this logo on the t-shirt", image=["data:image/png;base64,.
 print(res.data[0].url)
 ```
 
-Models: `google/nano-banana`, `google/nano-banana-2` ($0.0955 incl. fee), `google/nano-banana-2-lite`, `google/nano-banana-2.1`, `google/nano-banana-pro`, `bytedance/seedream-5-pro` ($0.0483–0.0955 incl. fee, by resolution), `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `zai/cogview-4`, `xai/grok-imagine-image`, `xai/grok-imagine-image-2.0`, `xai/grok-imagine-image-pro`. `list_image_models()` returns the live list with pricing.
+Models: `google/nano-banana`, `google/nano-banana-2` ($0.091 incl. fee), `google/nano-banana-2-lite`, `google/nano-banana-2.1`, `google/nano-banana-pro`, `bytedance/seedream-5-pro` ($0.046–0.091 incl. fee, by resolution), `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `zai/cogview-4`, `xai/grok-imagine-image`, `xai/grok-imagine-image-2.0`, `xai/grok-imagine-image-pro`. `list_image_models()` returns the live list with pricing.
 
 #### `VideoClient`
 
@@ -438,7 +438,7 @@ tts = SpeechClient()
 res = tts.generate("Hello from BlockRun!", model="elevenlabs/flash-v2.5", voice="sarah", response_format="mp3", speed=1.0)
 print(res.data[0].url)
 
-# Sound effects (flat $0.0535/generation)
+# Sound effects (flat $0.051/generation)
 sfx = tts.sound_effect("rain on a tin roof", duration_seconds=6.0)
 
 voices = tts.list_voices()  # free, 60 req/min/IP
@@ -720,7 +720,7 @@ Works on all clients: `LLMClient` (Base), `AsyncLLMClient`, `SolanaLLMClient` an
 
 ## Testing without spending
 
-The Base Sepolia testnet (`testnet.blockrun.ai`) was retired on 2026-10-02 and no longer answers. `testnet_client()`, `async_testnet_client()` and `LLMClient(api_url="https://testnet.blockrun.ai/api")` are still exported but cannot connect. To try the API without spending, call a free model on mainnet: free models take no payment, subject to a per-IP rate limit (see [Rate limits](../api-reference/rate-limits.md#free-tier-limits)). List them with `GET https://blockrun.ai/api/v1/models` and filter on `"billing_mode": "free"`.
+The Base Sepolia testnet (`testnet.blockrun.ai`) was retired on 2026-10-02 and no longer answers. From `blockrun-llm` 1.24.2, `testnet_client()`, `async_testnet_client()` and any client pointed at `testnet.blockrun.ai` (`api_url=` or `BLOCKRUN_API_URL`) raise `RetiredEndpointError`; in earlier releases they are still exported but cannot connect. Use mainnet. To try the API without spending, call a free model on mainnet: free models take no payment, subject to a per-IP rate limit (see [Rate limits](../api-reference/rate-limits.md#free-tier-limits)). List them with `GET https://blockrun.ai/api/v1/models` and filter on `"billing_mode": "free"`.
 
 ## Async Client
 

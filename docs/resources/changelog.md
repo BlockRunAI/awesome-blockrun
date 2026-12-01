@@ -14,6 +14,21 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 - **`google/gemini-2.5-pro`** — Google moved it to Gemini 3.8 Flash. Calls now go to **`google/gemini-3.8-flash`** at $0.75/M in · $3.75/M out instead of $1.25/$10.00, with no long-context surcharge.
 - Visible chat models are now **91**; total catalog **119**.
 
+### Changed — Gemini 4 Argon and Carbon price
+- **`google/gemini-4-argon`** and **`google/gemini-4-carbon`** are now $4.00/M in · $20.00/M out, cached input $0.20/M, up from $2.00/M · $10.00/M (cached $0.10/M). Google's introductory rate for both ended on November 30, and we resell LLM tokens at Google's price, as announced when each model launched. Nothing else about either model changes.
+- Gemini 4 Argon now falls back to **`google/gemini-4-neon`** ($3.00/M · $15.00/M) instead of Gemini 4 Hydrogen, and Gemini 3.1 Pro to **`openai/gpt-5.6-terra`** (the same $2.00/M · $12.00/M) instead of Gemini 4 Carbon, so a fallback stays within the price range of the model you asked for. Gemini 4 Carbon still falls back to Gemini 4 Argon.
+
+---
+
+## [2026-11-30]
+
+### Changed — No platform fee on chat, no markup on media
+- Chat calls no longer carry the 5% platform fee, and image, video, sound-effect and speech generation no longer carry the 5% markup, on Base and Solana. You pay the vendor's list price. Live Search stays a flat price per call.
+- API-key accounts on [api.blockrun.ai](../getting-started/enterprise-api.md) drop the 5% media markup too: image, video, sound-effect and speech generation are billed at the vendor's list price, before any terms your account has agreed. Chat there never carried the platform fee.
+- Per-token chat (`/v1/chat/completions`, `/v1/messages`, `/v1/responses`, `/v1beta`, and Solana batch) is billed at the vendor's list price. `chatPlatformFeePercent` on `/api/pricing` and `platform_fee_percent` on `/v1/models` are now 0.
+- Image, video, speech and sound-effect prices drop by the 5% they used to carry: for example, Nano Banana is $0.051 per image including the fee (was $0.0535), and ElevenLabs Flash v2.5 is $0.05 per 1k characters (was $0.0525). Music stays $0.20 per track.
+- Base's flat $0.001 per-call transaction fee is unchanged. Solana has no per-call fee, only its $0.001 minimum payment.
+
 ---
 
 ## [2026-11-28]

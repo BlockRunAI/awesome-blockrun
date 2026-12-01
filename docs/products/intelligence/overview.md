@@ -21,7 +21,7 @@ No API keys. No monthly bills. Just usage-based payments in USDC.
 
 ## Available Models
 
-Vendor list rates per 1M tokens. Per-token chat paid per call adds a 5% platform fee (since 2026-11-18), then the flat $0.001/request transaction fee. See [Pricing](pricing.md).
+Vendor list rates per 1M tokens. Per-token chat is billed at that rate with no platform fee, plus the flat $0.001/request transaction fee. See [Pricing](pricing.md).
 
 ### OpenAI
 | Model | Input | Output |
@@ -59,8 +59,8 @@ Vendor list rates per 1M tokens. Per-token chat paid per call adds a 5% platform
 | Model | Input | Output |
 |-------|-------|--------|
 | Gemini 4 Neon | $3.00/M | $15.00/M |
-| Gemini 4 Carbon | $2.00/M | $10.00/M |
-| Gemini 4 Argon | $2.00/M | $10.00/M |
+| Gemini 4 Carbon | $4.00/M | $20.00/M |
+| Gemini 4 Argon | $4.00/M | $20.00/M |
 | Gemini 4 Hydrogen | $1.50/M | $7.50/M |
 | Gemini 3.1 Pro | $2.00/M | $12.00/M |
 | Gemini 3.5 Flash | $1.50/M | $9.00/M |
@@ -117,7 +117,7 @@ See [Pricing](pricing.md) for complete list and calculator.
 ## Pricing Model
 
 ```
-Your cost = Vendor list price × 1.05 (5% platform fee on chat tokens) + $0.001 per request
+Your cost = Vendor list price + $0.001 per request
 ```
 
 The 402 quotes input plus output at your `max_tokens`. An `exact` payment settles that quote, so set `max_tokens` to what you need. Pay with `upto` (Base) or batch settlement (Solana) and you are charged only the tokens produced.
