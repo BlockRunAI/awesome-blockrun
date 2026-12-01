@@ -21,7 +21,7 @@ AgentKit provides:
 - Framework extensions (`coinbase-agentkit-langchain`, …)
 
 BlockRun adds:
-- 91 chat models (121 in the full catalog)
+- 91 chat models (119 in the full catalog)
 - Pay-per-request intelligence
 - No API key management
 
