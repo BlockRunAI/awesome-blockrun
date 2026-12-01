@@ -9,6 +9,11 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ## [2026-12-01]
 
+### Retired — Gemini 2.5 Flash, Gemini 2.5 Pro
+- **`google/gemini-2.5-flash`** — Google moved it to Gemini 3.5 Flash-Lite on December 1. Calls now go to **`google/gemini-3.5-flash-lite`** at the same $0.30/M in · $2.50/M out, on every API including the native Gemini one. Gemini 3.5 Flash-Lite is now listed with image input.
+- **`google/gemini-2.5-pro`** — Google moved it to Gemini 3.8 Flash. Calls now go to **`google/gemini-3.8-flash`** at $0.75/M in · $3.75/M out instead of $1.25/$10.00, with no long-context surcharge.
+- Visible chat models are now **91**; total catalog **119**.
+
 ### Changed — Gemini 4 Argon and Carbon price
 - **`google/gemini-4-argon`** and **`google/gemini-4-carbon`** are now $4.00/M in · $20.00/M out, cached input $0.20/M, up from $2.00/M · $10.00/M (cached $0.10/M). Google's introductory rate for both ended on November 30, and we resell LLM tokens at Google's price, as announced when each model launched. Nothing else about either model changes.
 - Gemini 4 Argon now falls back to **`google/gemini-4-neon`** ($3.00/M · $15.00/M) instead of Gemini 4 Hydrogen, and Gemini 3.1 Pro to **`openai/gpt-5.6-terra`** (the same $2.00/M · $12.00/M) instead of Gemini 4 Carbon, so a fallback stays within the price range of the model you asked for. Gemini 4 Carbon still falls back to Gemini 4 Argon.
