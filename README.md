@@ -238,6 +238,7 @@ claude mcp add blockrun -s user -- npx -y @blockrun/mcp@latest
 | `blockrun_search` | Live web and news search (Grok-grounded) |
 | `blockrun_exa` | Neural semantic search + grounded answers |
 | `blockrun_markets` | Polymarket, Kalshi, sports markets |
+| `blockrun_polymarket_read` | Read Polymarket positions, open orders and live order previews — never signs (free) |
 | `blockrun_polymarket` | Place real USDC-settled Polymarket orders (CLOB V2 on Polygon) — discover markets with `blockrun_markets` first |
 | `blockrun_price` | Latest crypto, FX, gold and silver prices (free, not realtime); stock symbol catalogs |
 | `blockrun_dex` | Live DEX prices and liquidity via DexScreener (free) |
@@ -247,6 +248,8 @@ claude mcp add blockrun -s user -- npx -y @blockrun/mcp@latest
 | `blockrun_phone` | AI voice calls + wallet-owned US/CA numbers |
 | `blockrun_models` | List all models with live pricing |
 | `blockrun_wallet` | USDC balance, agent budgets, setup |
+| `blockrun_quote` | Price any call before making it — reserve, signing ceiling, budget fit, balance (free) |
+| `blockrun_jobs` | Collect a video or music job that outlived its call's wait window (free) |
 
 ### ClawRouter — Cost Optimizer for Existing API Key Users
 

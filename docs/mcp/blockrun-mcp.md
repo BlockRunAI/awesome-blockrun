@@ -93,10 +93,10 @@ Expose a trimmed tool set so the client loads fewer schemas into context. Pass `
 | Profile | Tools |
 |---------|-------|
 | `full` *(default)* | everything |
-| `media` | `wallet` `models` `image` `video` `realface` `music` `speech` |
-| `trading` | `wallet` `price` `dex` `markets` `defi` `rpc` `polymarket_read` `polymarket` |
-| `research` | `wallet` `models` `chat` `search` `exa` |
-| `chat` | `wallet` `models` `chat` |
+| `media` | `wallet` `models` `image` `video` `realface` `music` `speech` `jobs` `quote` |
+| `trading` | `wallet` `price` `dex` `markets` `defi` `rpc` `polymarket_read` `polymarket` `quote` |
+| `research` | `wallet` `models` `chat` `search` `exa` `quote` |
+| `chat` | `wallet` `models` `chat` `quote` |
 
 ```bash
 claude mcp add blockrun-trading -s user -- npx -y @blockrun/mcp@latest --profile trading
@@ -178,7 +178,7 @@ Or ask: "What's my BlockRun wallet balance?" The default `status` action shows b
 
 ### Pay on Solana (optional)
 
-The MCP pays on **Base** by default but holds a Solana wallet too. To pay in USDC on Solana, no env vars, file editing, or restart needed — two tool calls:
+New installs pay on **Solana** by default, and the server holds a Base wallet too. To switch to Solana on an older install, no env vars, file editing, or restart needed — two tool calls:
 
 ```
 blockrun_wallet action:"chain" chain:"solana"   # provisions + activates the Solana wallet
@@ -188,7 +188,7 @@ blockrun_wallet action:"setup"                  # shows the Solana address + fun
 Then send USDC (SPL) on the **Solana** network — from Coinbase (pick "Solana"), Phantom, Solflare, or Backpack. Switch back anytime with `blockrun_wallet action:"chain" chain:"base"`. The server keeps both wallets; switching just changes which one pays.
 
 :::info
-**Base-only** (these fall back to Base regardless of active chain): `blockrun_music`, `blockrun_speech`, `blockrun_modal`, `blockrun_defi`, paid `blockrun_realface`, and native Anthropic (`claude-*`) passthrough. In Solana mode they return a "switch to Base" message instead of charging. `blockrun_image` and `blockrun_video` pay on either chain.
+**Base-only** (in Solana mode these return a "switch to Base" message instead of charging): `blockrun_defi`, `blockrun_modal`, and native Anthropic (`claude-*`) calls with `thinking`. Everything else — chat, image, video, music, speech, paid RealFace, search, markets — pays on either chain; the account rail (API key) reaches all of them.
 :::
 
 ## Available Tools
@@ -292,7 +292,7 @@ Generate a poster announcing our launch, retro-futuristic, headline "NOW LIVE"
 
 #### `blockrun_video`
 
-Short AI video from a text prompt and optional seed image — `xai/grok-imagine-video`, `xai/grok-imagine-video-1.5`, and `bytedance/seedance-1.5-pro` / `2.0-mini` / `2.0-fast` / `2.0` / `2.5`. Async (typically 60–180s). The call waits up to `wait_seconds` (default 50) and, if the clip is not ready, returns a job ID while the render continues in the background — collect it with `blockrun_jobs`; calling `blockrun_video` again starts and charges a new job. On Base you are charged only when a finished video comes back.
+Short AI video from a text prompt and optional seed image — `xai/grok-imagine-video`, `xai/grok-imagine-video-1.5`, and `bytedance/seedance-1.5-pro` / `2.0-mini` / `2.0-fast` / `2.0` / `2.5`. Async (typically 60–180s). The call waits up to `wait_seconds` (default 50) and, if the clip is not ready, returns a job ID while the render continues in the background — collect it with `blockrun_jobs`; calling `blockrun_video` again starts and charges a new job. On the wallet rails (Base, Solana, Arc) you are charged only when a finished video comes back; on the account rail (API key) the job is billed when the gateway accepts it, so a job that fails or runs out of time is still charged.
 
 #### `blockrun_realface`
 
@@ -300,7 +300,7 @@ Enroll a real person (phone liveness check) or an AI character as a `ta_xxxx` as
 
 #### `blockrun_music`
 
-Generate a full-length (~3 minute) MP3 track. Async: like `blockrun_video`, it returns a job ID after `wait_seconds` (default 50) if the track is not ready; collect it with `blockrun_jobs`. On Base payment settles only when a finished track is returned; on Solana and the account rail the job is billed when the gateway accepts it.
+Generate a full-length (~3 minute) MP3 track. Async: like `blockrun_video`, it returns a job ID after `wait_seconds` (default 50) if the track is not ready; collect it with `blockrun_jobs`. On Base and Arc payment settles only when a finished track is returned; on Solana and the account rail the job is billed when the gateway accepts it. Calling `blockrun_music` again starts and charges a new job.
 
 #### `blockrun_speech`
 
@@ -308,7 +308,7 @@ Text-to-speech (`speak`, default), cinematic `sound_effect` clips up to 22s, and
 
 #### `blockrun_jobs`
 
-Collect a video or music job that outlived its call's wait window. Pass the `job_id` the tool returned (optionally `wait_seconds`) to get the finished result, or omit it to list this session's jobs with their status and what was booked. Free: it only reads the background job, it never polls, signs or pays. Jobs live in the MCP server's memory; after a restart a finished job stays claimable on the gateway for about 48 hours.
+Collect a video or music job that outlived its call's wait window. Pass the `job_id` the tool returned (optionally `wait_seconds`) to get the finished result, or omit it to list this session's jobs with their status and what was booked. Free: it only reads the background job, it never polls, signs or pays. Jobs live in the MCP server's memory and are forgotten on restart; if an earlier answer named a gateway job id, that finished job stays claimable on the gateway for about 48 hours (that answer says how to collect it).
 
 ### Actions & compute
 
@@ -354,7 +354,7 @@ Call this tool **first** whenever another `blockrun_*` tool returns a payment or
 
 #### `blockrun_quote`
 
-Price a call before making it, without spending anything: pass `tool` and the exact `args` you would send. It returns the amount the call would reserve, the most the wallet would sign for it (a 402 above that is refused unsigned), whether it fits your budget, and your USDC balance. Quote before expensive calls — video, music, long chat.
+Price a call before making it, without spending anything: pass `tool` and the exact `args` you would send. It returns the amount the call would reserve, on the wallet rails the most the wallet would sign for it (a 402 above that is refused unsigned) and your USDC balance, and whether it fits your budget. On the account rail nothing is signed; you are billed at exact usage. Quote before expensive calls — video, music, long chat.
 
 ```
 blockrun_quote tool:"video" args:{prompt:"a hummingbird in slow motion", model:"bytedance/seedance-2.0", duration_seconds:10}

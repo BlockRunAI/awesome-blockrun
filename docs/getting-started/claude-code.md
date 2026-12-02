@@ -65,7 +65,7 @@ blockrun_wallet action:"setup"
 Then send USDC (SPL) on the **Solana** network (Coinbase → pick "Solana", or Phantom/Solflare/Backpack). Switch back with `blockrun_wallet action:"chain" chain:"base"`.
 
 :::info
-Music, speech, the Modal sandbox, DeFi data, paid RealFace, and native Anthropic (`claude-*`) settle on Base only. Image and video generation pay on either chain.
+DeFi data, the Modal sandbox, and native Anthropic (`claude-*`) calls with `thinking` settle on Base only; everything else pays on either chain.
 :::
 
 ## What You Can Do Now
@@ -106,7 +106,7 @@ Compose a lo-fi hip-hop track for a coding stream
 Speak this paragraph with the sarah voice
 ```
 
-`blockrun_video` and `blockrun_music` are async and payment-on-completion — if a job fails or times out you are not charged.
+`blockrun_video` and `blockrun_music` run as background jobs: a call waits up to `wait_seconds` (default 50), then returns a `job_id` — collect it with `blockrun_jobs`, never by re-running the tool. On Base and Arc (and on Solana for video) a failed job is not charged; Solana music and the account rail bill when the gateway accepts the job.
 
 ### Live Web Search and Research
 

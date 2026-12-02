@@ -219,9 +219,9 @@ claude mcp add blockrun -s user -- npx -y @blockrun/mcp@latest
 
 ### "Video generation timed out" / "Music generation timed out"
 
-**Cause:** Upstream queue congestion. Both tools are async and payment-on-completion; a typical clip takes 60–180s and the video poll budget is 9 minutes.
+**Cause:** Upstream queue congestion. A typical clip takes 60–180s; the background job keeps polling for up to 9 minutes for video on Base (15 on Solana) and about 4 minutes for music.
 
-**Solution:** **No charge** was made. Retry, or pick a faster model. Don't retry-loop — let one job finish.
+**Solution:** Read the error text — it says whether a charge was made. Base and Arc settle only on a delivered result, so a timed-out job there is not charged; Solana music and account-rail jobs are billed when the gateway accepts them, so check `blockrun_wallet action:"report"` instead of retrying (a new call starts and charges a new job). Don't retry-loop — if the call returned a `job_id`, collect it with `blockrun_jobs`.
 
 ### `blockrun_price` says equity quotes are not served
 
@@ -297,7 +297,7 @@ blockrun_wallet action:"setup"                  # Solana address + funding QR
 Applies instantly — no env vars, no file editing, no restart. Switch back with `chain:"base"`.
 
 :::info
-`blockrun_music`, `blockrun_speech`, `blockrun_modal`, `blockrun_defi`, paid `blockrun_realface`, and native Anthropic (`claude-*`) settle on Base only. In Solana mode they return a "switch to Base" message instead of charging. `blockrun_image` and `blockrun_video` pay on either chain.
+`blockrun_defi`, `blockrun_modal`, and native Anthropic (`claude-*`) calls with `thinking` settle on Base only; in Solana mode they return a "switch to Base" message instead of charging. Everything else pays on either chain.
 :::
 
 ## Getting Help
