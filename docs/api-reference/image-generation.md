@@ -40,9 +40,12 @@ The body must be `application/json`. A body that is not valid JSON returns `400 
 | `prompt` | string | Yes | Image description |
 | `size` | string | No | Image dimensions (default: `"1024x1024"`). Must be one of the model's listed sizes — anything else returns `400` naming the valid sizes for that model. |
 | `n` | integer | No | Number of images (default: 1, min 1, max 10). Validated before the 402 so an out-of-range value never costs a signed round-trip. |
-| `quality` | string | No | `low` \| `medium` \| `high` \| `xhigh` \| `max` \| `auto`. Accepted **only** by `openai/gpt-image-2.5-flare` and `openai/gpt-image-2.5-sunburst`, whose flat per-size price already covers the top tier — the price does not change with `quality`. Sending it to any other model returns `400` before payment, naming the models that accept it. |
+| `quality` | string | No | `low` \| `medium` \| `high` \| `xhigh` \| `max` \| `auto`. Accepted **only** by `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-flare` and `openai/gpt-image-2.6-sunburst`, whose flat per-size price already covers the top tier — the price does not change with `quality`. Sending it to any other model returns `400` before payment, naming the models that accept it. |
+| `complexity` | string | No | `low` \| `medium` \| `high`. How much GPT Image 2.6 plans before it renders; omitted, OpenAI uses `high`. Accepted **only** by `openai/gpt-image-2.6-flare` and `openai/gpt-image-2.6-sunburst`. It does not change the price. Any other model returns `400` before payment. |
 
 Other unknown fields (for example OpenAI's `style`, `response_format`) are ignored, not rejected.
+
+GPT Image 2.6's SVG and animated GIF output are **not offered yet**: `output_format` of `svg` or `gif`, and the `svg`, `frame_count` and `frame_duration_ms` fields, return `400` before payment on every model. Without the check you would have been charged for a PNG you did not ask for.
 
 ### Available Models
 
@@ -54,6 +57,8 @@ Prices are what the `402` challenge quotes and what is billed for **one** image 
 | `openai/gpt-image-2` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.061 / $0.121 |
 | `openai/gpt-image-2.5-flare` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
 | `openai/gpt-image-2.5-sunburst` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
+| `openai/gpt-image-2.6-flare` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
+| `openai/gpt-image-2.6-sunburst` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
 | `google/nano-banana` | Google | 1024x1024 | $0.051 |
 | `google/nano-banana-2` | Google | 1024x1024 | $0.091 |
 | `google/nano-banana-2-lite` | Google | 1024x1024 | $0.051 |
@@ -390,11 +395,13 @@ A `402 { "error": "Payment settlement failed" }` (with a `PAYMENT-RESPONSE` head
 | Pro-level quality at Flash speed | `google/nano-banana-2` |
 | Fast & reliable | `google/nano-banana` |
 | Best prompt following | `openai/gpt-image-2` |
-| OpenAI's most capable / precision editing | `openai/gpt-image-2.5-sunburst` (accepts `quality`) |
+| OpenAI's newest, detailed work and editing | `openai/gpt-image-2.6-sunburst` (accepts `quality` and `complexity`) |
+| GPT Image 2.6 at lower latency | `openai/gpt-image-2.6-flare` (generation only, accepts `quality` and `complexity`) |
+| OpenAI precision editing, previous generation | `openai/gpt-image-2.5-sunburst` (accepts `quality`) |
 | GPT Image 2.5 at lower latency | `openai/gpt-image-2.5-flare` (generation only, accepts `quality`) |
 | Largest output (up to 2848x1600 / 4K-class) | `bytedance/seedream-5-pro` (async, ~2 min) |
-| Image editing (img2img) | `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst`, `google/nano-banana`, `google/nano-banana-2`, `google/nano-banana-2-lite`, `google/nano-banana-2.1`, or `google/nano-banana-pro` |
-| Multi-image fusion (ref + logo → 1 image) | any edit-capable `google/nano-banana*` (≤3) or `openai/gpt-image-1/2/2.5-sunburst` (≤4) — see [Image Editing](image-editing.md) |
+| Image editing (img2img) | `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-sunburst`, `google/nano-banana`, `google/nano-banana-2`, `google/nano-banana-2-lite`, `google/nano-banana-2.1`, or `google/nano-banana-pro` |
+| Multi-image fusion (ref + logo → 1 image) | any edit-capable `google/nano-banana*` (≤3) or `openai/gpt-image-1/2/2.5-sunburst/2.6-sunburst` (≤4) — see [Image Editing](image-editing.md) |
 | Multilingual text in images / character consistency | `openai/gpt-image-2` |
 | xAI-style stylization | `xai/grok-imagine-image-pro` |
 

@@ -47,15 +47,16 @@ GET  https://blockrun.ai/api/v1/images/generations/{id}  # poll (async slow path
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `model` | string | No | Model to use (default: `openai/gpt-image-2`). The maker prefix may be omitted when unambiguous (`nano-banana` → `google/nano-banana`). Supported: `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst`, `google/nano-banana`, `google/nano-banana-2`, `google/nano-banana-2-lite`, `google/nano-banana-2.1`, `google/nano-banana-pro`. Any other ID (including generation-only models such as `bytedance/seedream-5-pro` and `openai/gpt-image-2.5-flare`) returns `400` listing the supported set. |
+| `model` | string | No | Model to use (default: `openai/gpt-image-2`). The maker prefix may be omitted when unambiguous (`nano-banana` → `google/nano-banana`). Supported: `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-sunburst`, `google/nano-banana`, `google/nano-banana-2`, `google/nano-banana-2-lite`, `google/nano-banana-2.1`, `google/nano-banana-pro`. Any other ID (including generation-only models such as `bytedance/seedream-5-pro` and `openai/gpt-image-2.5-flare`) returns `400` listing the supported set. |
 | `prompt` | string | Yes | Description of edits to make |
 | `image` | string \| string[] | Yes | Source image as a base64 data URI, **or an array of data URIs** to fuse multiple sources into one variant (e.g. a reference image + a brand logo). OpenAI-compatible `image[]`. Max 4 images for OpenAI, 3 for Google. See [Accepted image formats](#accepted-image-formats). |
 | `mask` | string | No | Mask as a base64 data URI, validated like `image`. OpenAI models only. Single-image only — cannot be combined with a multi-image `image[]` array. |
 | `size` | string | No | Output size (default: `1024x1024`). Must be one of the model's listed sizes, otherwise `400`. |
 | `n` | integer | No | Number of images to generate (default: 1, min 1, max 10). Validated before the 402. |
-| `quality` | string | No | `low` \| `medium` \| `high` \| `xhigh` \| `max` \| `auto`. `openai/gpt-image-2.5-sunburst` only — its flat per-size price covers every tier. Any other model returns `400` before payment. |
+| `quality` | string | No | `low` \| `medium` \| `high` \| `xhigh` \| `max` \| `auto`. `openai/gpt-image-2.5-sunburst` and `openai/gpt-image-2.6-sunburst` only — their flat per-size price covers every tier. Any other model returns `400` before payment. |
+| `complexity` | string | No | `low` \| `medium` \| `high`. How much GPT Image 2.6 plans before it edits; lower suits focused edits. Omitted, OpenAI uses `high`. `openai/gpt-image-2.6-sunburst` only; no price change. Any other model returns `400` before payment. |
 
-Unknown fields are ignored. A body that is not valid JSON (or an unparsable multipart form) returns `400`; a body that fails validation returns `400 { "error": "Invalid request body", "details": [...] }`.
+Unknown fields are ignored, except GPT Image 2.6's markup-guided edits and GIF output, which are **not offered yet**: a `markup` field, `output_format` of `gif` or `svg`, `frame_count` or `frame_duration_ms` returns `400` before payment. A body that is not valid JSON (or an unparsable multipart form) returns `400`; a body that fails validation returns `400 { "error": "Invalid request body", "details": [...] }`.
 
 ### Accepted image formats
 
@@ -75,6 +76,7 @@ Prices are what the `402` challenge quotes and what is billed for **one** edit a
 | `openai/gpt-image-1` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.021 / $0.041 |
 | `openai/gpt-image-2` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.061 / $0.121 |
 | `openai/gpt-image-2.5-sunburst` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
+| `openai/gpt-image-2.6-sunburst` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
 | `google/nano-banana` | Google (Gemini 2.5 Flash Image) | ❌ prompt-only | 3 | 1024x1024 | $0.051 |
 | `google/nano-banana-2` | Google (Gemini 3.1 Flash Image) | ❌ prompt-only | 3 | 1024x1024 | $0.091 |
 | `google/nano-banana-2-lite` | Google (Gemini 3.1 Flash Lite Image) | ❌ prompt-only | 3 | 1024x1024 | $0.051 |
@@ -205,7 +207,7 @@ curl -X POST https://sol.blockrun.ai/api/v1/images/image2image \
 ## Mask Usage
 
 :::warning{title="Mask is OpenAI-only"}
-Masks apply to `openai/gpt-image-1`, `openai/gpt-image-2` and `openai/gpt-image-2.5-sunburst`. Every Google `nano-banana*` model is prompt-only — passing a `mask` to a Google model returns `400` before payment.
+Masks apply to `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst` and `openai/gpt-image-2.6-sunburst`. Every Google `nano-banana*` model is prompt-only — passing a `mask` to a Google model returns `400` before payment.
 :::
 
 The mask is passed to the model unchanged, so it follows the OpenAI Images edit convention: a PNG with an alpha channel, the same dimensions as the source image.
@@ -220,7 +222,7 @@ If no mask is provided, the model edits the entire image based on the prompt. Th
 Pass an **array** of source images in `image` to fuse several inputs into one
 result — e.g. a reference image + a brand logo, composed by a single prompt.
 
-- **OpenAI** `gpt-image-1` / `gpt-image-2` / `gpt-image-2.5-sunburst`: up to **4** source images.
+- **OpenAI** `gpt-image-1` / `gpt-image-2` / `gpt-image-2.5-sunburst` / `gpt-image-2.6-sunburst`: up to **4** source images.
 - **Google** `nano-banana` / `nano-banana-2` / `nano-banana-2-lite` / `nano-banana-2.1` / `nano-banana-pro`: up to **3** source images (earlier images act as primary composition anchors).
 - `mask` **cannot** be combined with a multi-image array (mask is single-region only) → `400`.
 - Exceeding a model's image cap → `400` (`Model … accepts at most N source images per edit`).
