@@ -180,7 +180,7 @@ Rows are newest first. Page with `cursor` until `next_cursor` is `null`; treat t
 | `billing_service_tier` | Set to `fast` in the JSON ledger when Fast rates apply. |
 | `job_id`, `job_status` | Media only. A `202` create and every later poll of the same job share one `job_id`; the charge lands on the poll that completed. Fold rows by `job_id` to get one line per generation. The job is **one call**, made by its create: each poll is a row — poll as often as you like — but not a call. Sum `cost_usd` over every row; count calls skipping the polls. |
 | `usage_unit`, `usage_units` | For non-token charges: what was billed (`image`, `second`, `character` …) and how many. `null` on token-priced rows. |
-| `billing_basis`, `image_input_tokens` | `token` on an OpenAI image row (`openai/gpt-image-2`, `gpt-image-2.5-*`): a `service` by path, but one you can rebuild — `input_tokens`/`output_tokens` at OpenAI's published per-million rates, `image_input_tokens` being the slice of input at the image-input rate. Absent on every other row. See [Images from OpenAI are billed by token](#images-from-openai-are-billed-by-token). |
+| `billing_basis`, `image_input_tokens` | `token` on an OpenAI image row (`openai/gpt-image-2`, `gpt-image-2.5-*`, `gpt-image-2.6-*`): a `service` by path, but one you can rebuild — `input_tokens`/`output_tokens` at OpenAI's published per-million rates, `image_input_tokens` being the slice of input at the image-input rate. Absent on every other row. See [Images from OpenAI are billed by token](#images-from-openai-are-billed-by-token). |
 | `correction_of` | `null` on a normal row. When set, this row corrects the row whose `request_id` it names: its token and cost fields are signed **deltas** against that row, and it is not a call. Sum `cost_usd` including these; count calls excluding them. |
 
 Pass the `request_id` from a row (also returned on every response as the `x-blockrun-request-id` header) when you contact support about a charge.
@@ -267,7 +267,9 @@ Account terms apply to the processing tier and context length.
 
 ## Images from OpenAI are billed by token
 
-`openai/gpt-image-2`, `openai/gpt-image-2.5-flare` and `openai/gpt-image-2.5-sunburst` are metered the way OpenAI meters them — text input, image input and image output tokens at OpenAI's published per-million rates (times your contract margin, or under your provider discount), never a flat per-image price. The response says so:
+On this host both Flare and Sunburst (2.5 and 2.6) edit, through `/v1/images/edits` or `/v1/images/image2image`, with masks and up to 16 source images. GPT Image 2.6 also takes `complexity` (`low`, `medium`, `high`); it does not change the price. SVG and GIF output and `markup` are not offered yet and return `400` before any charge.
+
+`openai/gpt-image-2`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-flare` and `openai/gpt-image-2.6-sunburst` are metered the way OpenAI meters them — text input, image input and image output tokens at OpenAI's published per-million rates (times your contract margin, or under your provider discount), never a flat per-image price. The response says so:
 
 ```json
 "price": {
