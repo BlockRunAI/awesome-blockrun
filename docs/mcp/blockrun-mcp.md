@@ -193,7 +193,7 @@ Then send USDC (SPL) on the **Solana** network — from Coinbase (pick "Solana")
 
 ## Available Tools
 
-The MCP exposes 19 tools to Claude, grouped below by what they do. Every tool description carries its current price — prices are generated from the live catalog, not typed, so read the tool description (or the `402` response) rather than a remembered figure.
+The MCP exposes 21 tools to Claude, grouped below by what they do. Every tool description carries its current price — prices are generated from the live catalog, not typed, so read the tool description (or the `402` response) rather than a remembered figure.
 
 ### Intelligence
 
@@ -292,7 +292,7 @@ Generate a poster announcing our launch, retro-futuristic, headline "NOW LIVE"
 
 #### `blockrun_video`
 
-Short AI video from a text prompt and optional seed image — `xai/grok-imagine-video`, `xai/grok-imagine-video-1.5`, and `bytedance/seedance-1.5-pro` / `2.0-mini` / `2.0-fast` / `2.0` / `2.5`. Async and client-polled (typically 60–180s, 9-minute hard cap); you are charged only when a finished video comes back.
+Short AI video from a text prompt and optional seed image — `xai/grok-imagine-video`, `xai/grok-imagine-video-1.5`, and `bytedance/seedance-1.5-pro` / `2.0-mini` / `2.0-fast` / `2.0` / `2.5`. Async (typically 60–180s). The call waits up to `wait_seconds` (default 50) and, if the clip is not ready, returns a job ID while the render continues in the background — collect it with `blockrun_jobs`; calling `blockrun_video` again starts and charges a new job. On Base you are charged only when a finished video comes back.
 
 #### `blockrun_realface`
 
@@ -300,11 +300,15 @@ Enroll a real person (phone liveness check) or an AI character as a `ta_xxxx` as
 
 #### `blockrun_music`
 
-Generate a full-length (~3 minute) MP3 track. Async; payment settles only when a finished track is returned.
+Generate a full-length (~3 minute) MP3 track. Async: like `blockrun_video`, it returns a job ID after `wait_seconds` (default 50) if the track is not ready; collect it with `blockrun_jobs`. On Base payment settles only when a finished track is returned; on Solana and the account rail the job is billed when the gateway accepts it.
 
 #### `blockrun_speech`
 
 Text-to-speech (`speak`, default), cinematic `sound_effect` clips up to 22s, and a free `voices` list. Price is quoted before payment. See [Text-to-Speech reference](../api-reference/text-to-speech.md).
+
+#### `blockrun_jobs`
+
+Collect a video or music job that outlived its call's wait window. Pass the `job_id` the tool returned (optionally `wait_seconds`) to get the finished result, or omit it to list this session's jobs with their status and what was booked. Free: it only reads the background job, it never polls, signs or pays. Jobs live in the MCP server's memory; after a restart a finished job stays claimable on the gateway for about 48 hours.
 
 ### Actions & compute
 
@@ -347,6 +351,14 @@ blockrun_wallet action:"delegate" agent_id:"researcher" agent_limit:2.00
 ```
 
 Call this tool **first** whenever another `blockrun_*` tool returns a payment or balance error. Paid tools auto-open the card on-ramp when a call fails for lack of funds.
+
+#### `blockrun_quote`
+
+Price a call before making it, without spending anything: pass `tool` and the exact `args` you would send. It returns the amount the call would reserve, the most the wallet would sign for it (a 402 above that is refused unsigned), whether it fits your budget, and your USDC balance. Quote before expensive calls — video, music, long chat.
+
+```
+blockrun_quote tool:"video" args:{prompt:"a hummingbird in slow motion", model:"bytedance/seedance-2.0", duration_seconds:10}
+```
 
 ### Mode Routing
 

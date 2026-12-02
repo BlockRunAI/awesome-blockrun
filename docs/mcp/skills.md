@@ -202,7 +202,7 @@ Generate images via micropayments with `blockrun_image` and the image-prompting 
 :::
 
 :::card{title="BlockRun MCP" href="blockrun-mcp.md" icon="Boxes"}
-The MCP server and the 19 tools skills build on.
+The MCP server and the 21 tools skills build on.
 :::
 
 :::card{title="Troubleshooting" href="troubleshooting.md" icon="Search"}
