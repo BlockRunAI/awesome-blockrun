@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 119 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
+description: List and price 121 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -301,6 +301,8 @@ Media prices below are the provider's price with no markup; the flat $0.001 tran
 | `openai/gpt-image-2` | ChatGPT Images 2.0 | $0.06-0.12/image |
 | `openai/gpt-image-2.5-flare` | GPT Image 2.5 Flare | $0.28-0.56/image |
 | `openai/gpt-image-2.5-sunburst` | GPT Image 2.5 Sunburst | $0.28-0.56/image |
+| `openai/gpt-image-2.6-flare` | GPT Image 2.6 Flare | $0.28-0.56/image |
+| `openai/gpt-image-2.6-sunburst` | GPT Image 2.6 Sunburst | $0.28-0.56/image |
 | `google/nano-banana` | Nano Banana | $0.05/image |
 | `google/nano-banana-2` | Nano Banana 2 | $0.09/image |
 | `google/nano-banana-2-lite` | Nano Banana 2 Lite | $0.05/image |
