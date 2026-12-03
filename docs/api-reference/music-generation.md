@@ -1,14 +1,18 @@
 ---
 title: Music Generation API
-description: Generate full-length music tracks with lyrics, instrumental, or custom style prompts via MiniMax, paid per call in USDC over x402.
+description: Generate songs, clips and full-length tracks with lyrics, instrumental, or custom style prompts via Google Lyria and MiniMax, paid per call in USDC over x402.
 ---
 
 # Music Generation API
 
-Generate full-length music tracks with lyrics, instrumental, or custom style prompts.
+Generate songs, 30-second clips and full-length tracks with lyrics, instrumental, or custom style prompts — three models on one endpoint:
 
-:::warning{title="Generation is slow — be ready to poll"}
-`minimax/music-2.5+` produces a ~3 minute track per call regardless of duration hints, and takes 1–3 minutes to do it. Tracks that finish within the inline window — **60s** by default, **10s** if you send `Prefer: respond-async` — come back inline as `200`; slower ones return **`202` + `poll_url`** and you poll until `completed`. Set your client timeout to at least 100 seconds per request and handle both shapes.
+- **`google/lyria-3.5`** — Google DeepMind's flagship: full songs with vocals, up to a few minutes, usually back in under a minute.
+- **`google/lyria-3-clip`** — 30-second clips, the cheapest music in the catalog. Good for jingles, intros and loops.
+- **`minimax/music-2.5+`** (default) — MiniMax full-length tracks of ~3 minutes.
+
+:::warning{title="Some generations are slow — be ready to poll"}
+`minimax/music-2.5+` produces a ~3 minute track per call regardless of duration hints, and takes 1–3 minutes to do it. Lyria 3.5 usually takes 15–60 seconds and Lyria 3 Clip about 15. Tracks that finish within the inline window — **60s** by default, **10s** if you send `Prefer: respond-async` — come back inline as `200`; slower ones return **`202` + `poll_url`** and you poll until `completed`. Set your client timeout to at least 100 seconds per request and handle both shapes.
 :::
 
 ## Endpoint
@@ -34,19 +38,21 @@ GET  https://blockrun.ai/api/v1/audio/models               # list music models (
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `model` | string | No | Model ID (default: `minimax/music-2.5+`). The legacy id `minimax/music-2.5` is remapped to `minimax/music-2.5+` (same price, strict superset). |
+| `model` | string | No | `google/lyria-3.5`, `google/lyria-3-clip` or `minimax/music-2.5+` (default). The legacy id `minimax/music-2.5` is remapped to `minimax/music-2.5+` (same price, strict superset). |
 | `prompt` | string | Yes | Music style, mood, or description |
 | `instrumental` | boolean | No | No vocals (default: false) |
-| `lyrics` | string | No | Custom lyrics. Cannot combine with `instrumental: true` (returns `400`). When omitted and not instrumental, lyrics are auto-generated. |
-| `duration_seconds` | integer | No | Duration hint 5–240s (default: 30), appended to the prompt as a target. The model ignores it — output is always ~3 min. |
+| `lyrics` | string | No | Custom lyrics; section tags such as `[Verse]` and `[Chorus]` are passed through. Cannot combine with `instrumental: true` (returns `400`). When omitted and not instrumental, lyrics are auto-generated. |
+| `duration_seconds` | integer | No | Target length 5–240s (default: 30). Lyria 3.5 follows it approximately; Lyria 3 Clip is always 30s; MiniMax ignores it and returns ~3 min. The price never depends on it. |
 
 ### Available Models
 
-| Model ID | Price (quoted) | Notes |
-|----------|-------|-------|
-| `minimax/music-2.5+` | $0.20 | MiniMax flagship — supports lyrics, instrumental, and style prompts; ~3 min output; up to 240s billed as one track |
+| Model ID | Price (quoted) | Length | Notes |
+|----------|-------|-------|-------|
+| `google/lyria-3.5` | $0.081 | up to a few minutes | Google's flagship — vocals, lyrics (returned with timestamps), instrumental |
+| `google/lyria-3-clip` | $0.041 | 30s | Cheapest; vocals or instrumental |
+| `minimax/music-2.5+` | $0.20 | ~3 min | MiniMax flagship — supports lyrics, instrumental, and style prompts |
 
-`GET /api/v1/audio/models` returns the same list with `billing_mode: "per_track"`, `pricing.per_track` (the $0.199 service price before the $0.001 transaction fee), `supports_lyrics` and `supports_instrumental`.
+`GET /api/v1/audio/models` returns the same list with `billing_mode: "per_track"`, `pricing.per_track` (the service price before the $0.001 transaction fee: $0.08, $0.04 and $0.199), `supports_lyrics` and `supports_instrumental`.
 
 ## How it works — inline or async
 
@@ -137,7 +143,7 @@ A re-poll returns the same body with `payment.status: "already_settled"`. A fail
 | `model` | string | Model used |
 | `data[].url` | string | **Permanent BlockRun-hosted URL** — the track is mirrored to BlockRun storage before settlement. Only if the mirror fails does it fall back to the upstream's expiring URL. |
 | `data[].duration_seconds` | integer | Actual duration of the generated track (omitted if the upstream did not report one) |
-| `data[].lyrics` | string | Generated lyrics (omitted for instrumental tracks) |
+| `data[].lyrics` | string | Generated lyrics (omitted for instrumental tracks). Lyria returns them with section and time markers, e.g. `[12.0:] Rain on the window`. |
 | `price.amount` | string | Async responses only: the amount charged, fee included |
 | `payment.status` | string | Async responses only: `settled` \| `already_settled` |
 | `payment.tx_hash` | string | On-chain USDC settlement tx (also in the `X-Payment-Receipt` header) |
@@ -240,9 +246,10 @@ print(f"Tx: {result.headers.get('X-Payment-Receipt')}")
 
 ```python
 body = {
-    "model": "minimax/music-2.5+",
-    "prompt": "upbeat pop with piano",
-    "lyrics": "Sunshine in the morning\nBrightens up my day\nEvery step I'm taking\nLeads me on my way",
+    "model": "google/lyria-3.5",
+    "prompt": "upbeat pop with piano, about a minute long",
+    "lyrics": "[Verse]\nSunshine in the morning\nBrightens up my day\n[Chorus]\nEvery step I'm taking\nLeads me on my way",
+    "duration_seconds": 60,
     "instrumental": False,
 }
 # then run the same sign → submit → (poll) loop as above
@@ -252,27 +259,30 @@ body = {
 
 | Model | Price/track (quoted) |
 |-------|-------------|
+| `google/lyria-3-clip` | $0.041 |
+| `google/lyria-3.5` | $0.081 |
 | `minimax/music-2.5+` | $0.20 |
 
-Price = $0.20 per track, including the transaction fee. That is the `price.amount` the `402` body quotes and the amount settled on-chain; there is no other minimum. Paid in USDC on Base (or Solana via `sol.blockrun.ai`).
+Lyria is Google's price with no markup plus the $0.001 transaction fee; MiniMax is $0.20 per track, including the transaction fee. Every price is flat per track, whatever the length. That is the `price.amount` the `402` body quotes and the amount settled on-chain; there is no other minimum. Paid in USDC on Base (or Solana via `sol.blockrun.ai`).
 
 ## Limitations
 
 | Limitation | Detail |
 |------------|--------|
-| Output duration | Always ~3 minutes (model behaviour) |
-| Generation time | 1–3 minutes per call; inline `200` only if it finishes within 60s (10s with `Prefer: respond-async`), otherwise `202` + poll |
+| Output duration | Lyria 3.5: follows `duration_seconds` approximately. Lyria 3 Clip: always 30s. MiniMax: always ~3 minutes |
+| Generation time | Lyria: ~15–60s. MiniMax: 1–3 minutes per call; inline `200` only if it finishes within 60s (10s with `Prefer: respond-async`), otherwise `202` + poll |
 | Job lifetime | A job still `queued` / `in_progress` after 1 hour is marked `failed` (not charged) |
 | Format | MP3 only |
 | Tracks per request | 1 |
-| Duration control | Not supported (prompt hint ignored) |
+| Duration control | Approximate on Lyria 3.5; none on Lyria 3 Clip and MiniMax |
+| Content policy | Lyria refuses prompts that imitate a named artist's voice or reproduce copyrighted lyrics (`400 content_policy_violation`, not charged) |
 | Image reference | Not supported |
 
 ## Error Codes
 
 | Code | Description |
 |------|-------------|
-| 400 | Invalid JSON or parameters (`details` carries the schema issues), unknown model, or conflicting `lyrics` + `instrumental: true` |
+| 400 | Invalid JSON or parameters (`details` carries the schema issues), unknown model, or conflicting `lyrics` + `instrumental: true`. Also `error: "content_policy_violation"` when the model refuses the prompt — not charged |
 | 402 | Payment required (challenge), verification failed (`code`: `PAYMENT_INVALID` default, `PAYMENT_UNFUNDED` for an unexecutable authorization — usually insufficient USDC on Base, `PAYMENT_REPLAY` for a reused authorization), or `Payment settlement failed` on a finished job (the track exists; retry the poll with a fresh signature — an expired authorization is the usual cause) |
 | 403 | Poll signed by a wallet other than the one that submitted the job (`Payment payer mismatch`) |
 | 404 | Poll for an unknown or expired job id |

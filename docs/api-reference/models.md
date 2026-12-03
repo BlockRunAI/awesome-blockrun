@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 121 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
+description: List and price 123 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -68,7 +68,7 @@ Only models that are currently available are returned. Chat rows also carry `ava
 ## Available Models (chat / image / video / music / speech / sound effects)
 
 :::note
-**91 chat / LLM models** are publicly listed on mainnet, plus **14 image**, **7 video**, **1 music**, **5 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
+**91 chat / LLM models** are publicly listed on mainnet, plus **14 image**, **7 video**, **3 music**, **5 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
 :::
 
 All prices shown are the vendor's list rates, with no platform fee on chat and no markup on media. Each paid call adds the flat $0.001/request transaction fee. Live Search is a flat per-call price (see [Search](search.md)).
@@ -330,10 +330,12 @@ Seedance defaults to **720p with synced audio** on every clip, whatever the inpu
 
 ### Music, Speech and Sound Effects
 
-Prices are the provider's price with no markup (music is a flat $0.199 + the fee = $0.20); the flat $0.001 transaction fee is added per call.
+Prices are the provider's price with no markup (MiniMax music is a flat $0.199 + the fee = $0.20); the flat $0.001 transaction fee is added per call.
 
 | Model ID | Name | Price |
 |----------|------|-------|
+| `google/lyria-3.5` | Google Lyria 3.5 | $0.08/song |
+| `google/lyria-3-clip` | Google Lyria 3 Clip | $0.04/clip (30s) |
 | `minimax/music-2.5+` | MiniMax Music 2.5+ | $0.199/track |
 | `elevenlabs/flash-v2.5` | ElevenLabs Flash v2.5 | $0.05 per 1k characters (up to 40,000 per call) |
 | `elevenlabs/turbo-v2.5` | ElevenLabs Turbo v2.5 | $0.05 per 1k characters (up to 40,000 per call) |
