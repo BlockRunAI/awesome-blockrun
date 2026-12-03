@@ -7,6 +7,16 @@ description: All notable changes to BlockRun — gateway endpoints, model lineup
 
 All notable changes to BlockRun, newest first — gateway endpoints, model lineup, pricing, and SDK releases.
 
+## [2026-12-03]
+
+### Added — Google Lyria music
+- **`google/lyria-3.5`** — Google DeepMind's flagship music model: full songs with vocals and lyrics, or instrumentals, up to a few minutes, usually generated in under a minute. **$0.08 per song** + $0.001 fee.
+- **`google/lyria-3-clip`** — 30-second clips with vocals or instrumental, the cheapest music in the catalog. **$0.04 per clip** + $0.001 fee.
+- Both run on `POST /api/v1/audio/generations` next to `minimax/music-2.5+`, which stays the default. Lyria returns the generated lyrics, and a prompt its content policy refuses answers `400 content_policy_violation` without a charge.
+- Music models are now **3**; total catalog **123**.
+
+---
+
 ## [2026-12-01]
 
 ### Retired — Gemini 2.5 Flash, Gemini 2.5 Pro
