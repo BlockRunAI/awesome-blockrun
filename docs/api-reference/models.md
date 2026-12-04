@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 123 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
+description: List and price 124 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
 ---
 
 # Models
