@@ -1,12 +1,13 @@
 ---
 title: Music Generation API
-description: Generate songs, clips and full-length tracks with lyrics, instrumental, or custom style prompts via Google Lyria and MiniMax, paid per call in USDC over x402.
+description: Generate songs, clips and full-length tracks from a prompt via ElevenLabs, Google Lyria and MiniMax, paid per call in USDC over x402.
 ---
 
 # Music Generation API
 
-Generate songs, 30-second clips and full-length tracks with lyrics, instrumental, or custom style prompts — three models on one endpoint:
+Generate songs, 30-second clips and full-length tracks with lyrics, instrumental, or custom style prompts — four models on one endpoint:
 
+- **`elevenlabs/music-v2.5`** — ElevenLabs Music: studio-quality instrumentals and songs at exactly the `duration_seconds` you ask for, generated in a few seconds. Priced per second.
 - **`google/lyria-3.5`** — Google DeepMind's flagship: full songs with vocals, up to a few minutes, usually back in under a minute.
 - **`google/lyria-3-clip`** — 30-second clips, the cheapest music in the catalog. Good for jingles, intros and loops.
 - **`minimax/music-2.5+`** (default) — MiniMax full-length tracks of ~3 minutes.
@@ -38,21 +39,22 @@ GET  https://blockrun.ai/api/v1/audio/models               # list music models (
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `model` | string | No | `google/lyria-3.5`, `google/lyria-3-clip` or `minimax/music-2.5+` (default). The legacy id `minimax/music-2.5` is remapped to `minimax/music-2.5+` (same price, strict superset). |
+| `model` | string | No | `elevenlabs/music-v2.5`, `google/lyria-3.5`, `google/lyria-3-clip` or `minimax/music-2.5+` (default). The legacy id `minimax/music-2.5` is remapped to `minimax/music-2.5+` (same price, strict superset). |
 | `prompt` | string | Yes | Music style, mood, or description |
 | `instrumental` | boolean | No | No vocals (default: false) |
-| `lyrics` | string | No | Custom lyrics; section tags such as `[Verse]` and `[Chorus]` are passed through. Cannot combine with `instrumental: true` (returns `400`). When omitted and not instrumental, lyrics are auto-generated. |
-| `duration_seconds` | integer | No | Target length 5–240s (default: 30). Lyria 3.5 follows it approximately; Lyria 3 Clip is always 30s; MiniMax ignores it and returns ~3 min. The price never depends on it. |
+| `lyrics` | string | No | Custom lyrics; section tags such as `[Verse]` and `[Chorus]` are passed through. Cannot combine with `instrumental: true` (returns `400`). Not accepted by `elevenlabs/music-v2.5` (returns `400` before payment): it writes and sings its own lyrics from the prompt. When omitted and not instrumental, lyrics are auto-generated. |
+| `duration_seconds` | integer | No | Length 5–240s (default: 30). ElevenLabs Music is exactly this long and is priced on it. Lyria 3.5 follows it approximately; Lyria 3 Clip is always 30s; MiniMax ignores it and returns ~3 min. For those three the price never depends on it. |
 
 ### Available Models
 
 | Model ID | Price (quoted) | Length | Notes |
 |----------|-------|-------|-------|
+| `elevenlabs/music-v2.5` | $0.0025 per second + $0.001 per call (30s = $0.076) | exactly `duration_seconds` | Fastest (a few seconds); instrumental or with vocals; no custom lyrics |
 | `google/lyria-3.5` | $0.081 | up to a few minutes | Google's flagship — vocals, lyrics (returned with timestamps), instrumental |
 | `google/lyria-3-clip` | $0.041 | 30s | Cheapest; vocals or instrumental |
 | `minimax/music-2.5+` | $0.20 | ~3 min | MiniMax flagship — supports lyrics, instrumental, and style prompts |
 
-`GET /api/v1/audio/models` returns the same list with `billing_mode: "per_track"`, `pricing.per_track` (the service price before the $0.001 transaction fee: $0.08, $0.04 and $0.199), `supports_lyrics` and `supports_instrumental`.
+`GET /api/v1/audio/models` returns the same list with `billing_mode`, `pricing`, `supports_lyrics` and `supports_instrumental`. Flat models have `billing_mode: "per_track"` and `pricing.per_track` (the service price before the $0.001 transaction fee: $0.08, $0.04 and $0.199). ElevenLabs Music has `billing_mode: "per_second"` and `pricing.per_second: 0.0025`, so its price is `per_second × duration_seconds + transaction_fee`. Every row carries `pricing.max_duration_seconds`.
 
 ## How it works — inline or async
 
@@ -257,25 +259,26 @@ body = {
 
 ## Pricing
 
-| Model | Price/track (quoted) |
+| Model | Price (quoted) |
 |-------|-------------|
+| `elevenlabs/music-v2.5` | $0.0025 × `duration_seconds` + $0.001 (5s = $0.0135, 30s = $0.076, 240s = $0.601) |
 | `google/lyria-3-clip` | $0.041 |
 | `google/lyria-3.5` | $0.081 |
 | `minimax/music-2.5+` | $0.20 |
 
-Lyria is Google's price with no markup plus the $0.001 transaction fee; MiniMax is $0.20 per track, including the transaction fee. Every price is flat per track, whatever the length. That is the `price.amount` the `402` body quotes and the amount settled on-chain; there is no other minimum. Paid in USDC on Base (or Solana via `sol.blockrun.ai`).
+ElevenLabs Music is ElevenLabs' price ($0.15 a minute) with no markup, charged on the length you ask for, plus the $0.001 transaction fee once per call. Lyria is Google's price with no markup plus the $0.001 transaction fee; MiniMax is $0.20 per track, including the transaction fee. Lyria and MiniMax are flat per track, whatever the length. That is the `price.amount` the `402` body quotes and the amount settled on-chain; there is no other minimum. Paid in USDC on Base (or Solana via `sol.blockrun.ai`).
 
 ## Limitations
 
 | Limitation | Detail |
 |------------|--------|
-| Output duration | Lyria 3.5: follows `duration_seconds` approximately. Lyria 3 Clip: always 30s. MiniMax: always ~3 minutes |
-| Generation time | Lyria: ~15–60s. MiniMax: 1–3 minutes per call; inline `200` only if it finishes within 60s (10s with `Prefer: respond-async`), otherwise `202` + poll |
+| Output duration | ElevenLabs Music: exactly `duration_seconds`. Lyria 3.5: follows `duration_seconds` approximately. Lyria 3 Clip: always 30s. MiniMax: always ~3 minutes |
+| Generation time | ElevenLabs Music: a few seconds. Lyria: ~15–60s. MiniMax: 1–3 minutes per call; inline `200` only if it finishes within 60s (10s with `Prefer: respond-async`), otherwise `202` + poll |
 | Job lifetime | A job still `queued` / `in_progress` after 1 hour is marked `failed` (not charged) |
 | Format | MP3 only |
 | Tracks per request | 1 |
-| Duration control | Approximate on Lyria 3.5; none on Lyria 3 Clip and MiniMax |
-| Content policy | Lyria refuses prompts that imitate a named artist's voice or reproduce copyrighted lyrics (`400 content_policy_violation`, not charged) |
+| Duration control | Exact on ElevenLabs Music; approximate on Lyria 3.5; none on Lyria 3 Clip and MiniMax |
+| Content policy | ElevenLabs and Lyria refuse prompts that imitate a named artist's voice or reproduce copyrighted lyrics (`400 content_policy_violation`, not charged) |
 | Image reference | Not supported |
 
 ## Error Codes

@@ -9,6 +9,12 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ## [2026-12-03]
 
+### Added — ElevenLabs Music
+- **`elevenlabs/music-v2.5`** — studio-quality instrumentals and songs at exactly the `duration_seconds` you ask for (5 to 240), generated in a few seconds. **$0.0025 per second** + $0.001 fee per call: a 30-second track is $0.076.
+- It writes and sings its own lyrics from the prompt; sending `lyrics` is refused before payment. A prompt ElevenLabs refuses answers `400 content_policy_violation` without a charge.
+- `/api/v1/models` and `/api/v1/audio/models` list it with `billing_mode: "per_second"` and `pricing.per_second`.
+- Music models are now **4**; total catalog **124**.
+
 ### Added — Google Lyria music
 - **`google/lyria-3.5`** — Google DeepMind's flagship music model: full songs with vocals and lyrics, or instrumentals, up to a few minutes, usually generated in under a minute. **$0.08 per song** + $0.001 fee.
 - **`google/lyria-3-clip`** — 30-second clips with vocals or instrumental, the cheapest music in the catalog. **$0.04 per clip** + $0.001 fee.
