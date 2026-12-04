@@ -53,6 +53,7 @@ Vendor list rates per 1M tokens. Per-token chat is billed at that rate with no p
 | Claude Sonnet 5.5 | $2.00/M | $10.00/M |
 | Claude Sonnet 5 | $2.00/M | $10.00/M |
 | Claude Sonnet 4.6 | $3.00/M | $15.00/M |
+| Claude Haiku 5.5 | $0.10/M | $0.50/M |
 | Claude Haiku 4.5 | $1.00/M | $5.00/M |
 
 ### Google
