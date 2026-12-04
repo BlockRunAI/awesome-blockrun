@@ -234,7 +234,7 @@ Image prices are the provider's price with no markup; the flat $0.001 transactio
 | Grok Imagine 2.0 | $0.04 |
 | Grok Imagine Pro | $0.06 |
 
-Other media, before the $0.001 fee: video from **$0.05/sec**, music **$0.199/track**, text-to-speech from **$0.05 per 1k characters**, sound effects **$0.05/generation**. See [Models](../../api-reference/models.md) for every media SKU.
+Other media, before the $0.001 fee: video from **$0.05/sec**, music **$0.199/track**, text-to-speech from **$0.04 per 1k characters**, sound effects **$0.05/generation**. See [Models](../../api-reference/models.md) for every media SKU.
 
 ## Decisions (typed judgments)
 

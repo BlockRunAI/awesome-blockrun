@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 125 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
+description: List and price 124 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -68,7 +68,7 @@ Only models that are currently available are returned. Chat rows also carry `ava
 ## Available Models (chat / image / video / music / speech / sound effects)
 
 :::note
-**91 chat / LLM models** are publicly listed on mainnet, plus **14 image**, **7 video**, **4 music**, **5 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
+**91 chat / LLM models** are publicly listed on mainnet, plus **14 image**, **7 video**, **4 music**, **4 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
 :::
 
 All prices shown are the vendor's list rates, with no platform fee on chat and no markup on media. Each paid call adds the flat $0.001/request transaction fee. Live Search is a flat per-call price (see [Search](search.md)).
@@ -339,10 +339,9 @@ Prices are the provider's price with no markup (MiniMax music is a flat $0.199 +
 | `google/lyria-3.5` | Google Lyria 3.5 | $0.08/song |
 | `google/lyria-3-clip` | Google Lyria 3 Clip | $0.04/clip (30s) |
 | `minimax/music-2.5+` | MiniMax Music 2.5+ | $0.199/track |
-| `elevenlabs/flash-v2.5` | ElevenLabs Flash v2.5 | $0.05 per 1k characters (up to 40,000 per call) |
-| `elevenlabs/turbo-v2.5` | ElevenLabs Turbo v2.5 | $0.05 per 1k characters (up to 40,000 per call) |
-| `elevenlabs/multilingual-v2` | ElevenLabs Multilingual v2 | $0.10 per 1k characters (up to 10,000 per call) |
-| `elevenlabs/v3` | ElevenLabs v3 | $0.10 per 1k characters (up to 5,000 per call) |
+| `elevenlabs/flash-v2.5` | ElevenLabs Flash v2.5 | $0.04 per 1k characters (up to 40,000 per call) |
+| `elevenlabs/multilingual-v2` | ElevenLabs Multilingual v2 | $0.08 per 1k characters (up to 10,000 per call) |
+| `elevenlabs/v3` | ElevenLabs v3 | $0.08 per 1k characters (up to 5,000 per call) |
 | `bytedance/seed-audio-1.0` | Seed Audio 1.0 | $0.003 per second of audio, estimated from input length (about $0.315 per 1k characters; up to 120s) |
 | `elevenlabs/sound-effects` | ElevenLabs Sound Effects | $0.05/generation (up to 22s) |
 
