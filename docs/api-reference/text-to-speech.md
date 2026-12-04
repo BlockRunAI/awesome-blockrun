@@ -45,10 +45,11 @@ GET  https://blockrun.ai/api/v1/audio/voices           # list voices (free)
 | Model ID | Price | Max input | Best for |
 |----------|-------|-----------|----------|
 | `elevenlabs/flash-v2.5` | $0.05 / 1k chars | 40,000 | Real-time voice agents (~75ms) |
-| `elevenlabs/turbo-v2.5` | $0.05 / 1k chars | 40,000 | Balanced quality/latency |
 | `elevenlabs/multilingual-v2` | $0.10 / 1k chars | 10,000 | Studio-grade narration |
 | `elevenlabs/v3` | $0.10 / 1k chars | 5,000 | Maximum expressiveness |
 | `bytedance/seed-audio-1.0` | $0.003 / second of audio | 3,000 | Prompt-directed audio creation (voice, emotion, staging) |
+
+`elevenlabs/turbo-v2.5` is deprecated by ElevenLabs and no longer listed; it still works at the Flash price. Use `elevenlabs/flash-v2.5`.
 
 :::info
 ElevenLabs models: price = `(characters / 1000) × rate`, where the rate above is ElevenLabs' own price with no markup, floored at $0.001, **plus the flat $0.001 transaction fee** charged on every paid call — so the minimum quote is **$0.002** per request and 1,000 characters on `flash-v2.5` is **$0.051**. The price is quoted up front in the 402 challenge and settlement only fires after the audio is generated and stored — a failed generation is never charged.
@@ -136,9 +137,11 @@ POST /api/v1/audio/sound-effects
 |-----------|------|----------|-------------|
 | `model` | string | No | `elevenlabs/sound-effects` (the only model; default) |
 | `text` | string | Yes | Description of the sound effect (1–1,000 chars) |
-| `duration_seconds` | number | No | 0.5–22s (auto if omitted) |
+| `duration_seconds` | number | No | 0.5–22s (defaults to 10) |
 | `prompt_influence` | number | No | 0–1, how strictly to follow the prompt |
 | `response_format` | string | No | `mp3` (default), `opus`, `pcm`, `wav` |
+
+Generated with ElevenLabs' v3 sound model. `duration_seconds` defaults to 10.
 
 Flat price: **$0.051 / generation** ($0.05 base + the $0.001 transaction fee), regardless of duration. The 402 body is `{ error, message, price: { amount, currency }, paymentInfo }`.
 
@@ -148,7 +151,7 @@ Response:
 {
   "created": 1733443200,
   "model": "elevenlabs/sound-effects",
-  "data": [{ "url": "https://blockrun.ai/api/media/audios/2026/06/05/....mp3", "format": "mp3" }]
+  "data": [{ "url": "https://blockrun.ai/api/media/audios/2026/06/05/....mp3", "format": "mp3", "duration_seconds": 5 }]
 }
 ```
 
