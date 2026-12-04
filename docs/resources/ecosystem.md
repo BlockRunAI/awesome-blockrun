@@ -89,7 +89,7 @@ Projects, integrations, and partners building with BlockRun and x402. Every row 
 | **Image Editing** | `/api/v1/images/image2image` · `/api/v1/images/edits` | Per image (same as generation) | ✅ Live |
 | **Video Generation** | `/api/v1/videos/generations` | Per second / per M tokens | ✅ Live |
 | **Music Generation** | `/api/v1/audio/generations` | from $0.0135 (ElevenLabs, 5s); $0.041–$0.20/track | ✅ Live |
-| **Text-to-Speech** | `/api/v1/audio/speech` | $0.05–0.10/1k chars; Seed Audio $0.003/sec | ✅ Live |
+| **Text-to-Speech** | `/api/v1/audio/speech` | $0.04–0.08/1k chars; Seed Audio $0.003/sec | ✅ Live |
 | **Sound Effects** | `/api/v1/audio/sound-effects` | $0.051/generation | ✅ Live |
 | **Voice Calls** | `/api/v1/voice/call` | $0.541 flat | ✅ Live |
 | **Phone Numbers** | `/api/v1/phone/numbers/*` | $5.001/30 days | ✅ Live |

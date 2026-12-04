@@ -44,15 +44,15 @@ GET  https://blockrun.ai/api/v1/audio/voices           # list voices (free)
 
 | Model ID | Price | Max input | Best for |
 |----------|-------|-----------|----------|
-| `elevenlabs/flash-v2.5` | $0.05 / 1k chars | 40,000 | Real-time voice agents (~75ms) |
-| `elevenlabs/multilingual-v2` | $0.10 / 1k chars | 10,000 | Studio-grade narration |
-| `elevenlabs/v3` | $0.10 / 1k chars | 5,000 | Maximum expressiveness |
+| `elevenlabs/flash-v2.5` | $0.04 / 1k chars | 40,000 | Real-time voice agents (~75ms) |
+| `elevenlabs/multilingual-v2` | $0.08 / 1k chars | 10,000 | Studio-grade narration |
+| `elevenlabs/v3` | $0.08 / 1k chars | 5,000 | Maximum expressiveness |
 | `bytedance/seed-audio-1.0` | $0.003 / second of audio | 3,000 | Prompt-directed audio creation (voice, emotion, staging) |
 
 `elevenlabs/turbo-v2.5` is deprecated by ElevenLabs and no longer listed; it still works at the Flash price. Use `elevenlabs/flash-v2.5`.
 
 :::info
-ElevenLabs models: price = `(characters / 1000) × rate`, where the rate above is ElevenLabs' own price with no markup, floored at $0.001, **plus the flat $0.001 transaction fee** charged on every paid call — so the minimum quote is **$0.002** per request and 1,000 characters on `flash-v2.5` is **$0.051**. The price is quoted up front in the 402 challenge and settlement only fires after the audio is generated and stored — a failed generation is never charged.
+ElevenLabs models: price = `(characters / 1000) × rate`, where the rate above is ElevenLabs' own price with no markup, floored at $0.001, **plus the flat $0.001 transaction fee** charged on every paid call — so the minimum quote is **$0.002** per request and 1,000 characters on `flash-v2.5` is **$0.041**. The price is quoted up front in the 402 challenge and settlement only fires after the audio is generated and stored — a failed generation is never charged.
 :::
 
 #### Seed Audio 1.0 (ByteDance)

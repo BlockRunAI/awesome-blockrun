@@ -29,7 +29,7 @@ BlockRun is economic infrastructure for AI agents. It provides:
 ### Is BlockRun free?
 
 - **Trading (Franklin):** Free and open source — you pay only for the market data and models the tools use
-- **Creation:** Pay-per-use — images from about $0.016, video from $0.05/sec, music $0.0025/s (ElevenLabs) or $0.041–$0.20 per track (Lyria, MiniMax), text-to-speech $0.05–0.10 per 1k chars (Seed Audio $0.003 per second of audio)
+- **Creation:** Pay-per-use — images from about $0.016, video from $0.05/sec, music $0.0025/s (ElevenLabs) or $0.041–$0.20 per track (Lyria, MiniMax), text-to-speech $0.04–0.08 per 1k chars (Seed Audio $0.003 per second of audio)
 - **Intelligence:** Vendor list price on per-token chat with **no platform fee**, plus a flat $0.001 transaction fee per request. Media is billed at the provider's price with no markup; Live Search is a flat price per call.
 - **Free tier:** 8 free chat, reasoning and vision models with no per-token charge
 
