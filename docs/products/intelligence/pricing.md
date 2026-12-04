@@ -197,8 +197,8 @@ Qwen3.7 Plus reprices to $0.96 in · $3.84 out from 256K prompt tokens; Qwen3.7 
 | DeepSeek V4.1 Flash | $0.14 | $0.28 | $0.006 |
 | DeepSeek Chat (V4.1 Flash, compatibility id) | $0.14 | $0.28 | $0.006 |
 | DeepSeek Reasoner (V4.1 Flash, thinking on) | $0.14 | $0.28 | $0.006 |
-| DeepSeek V4 Flash Vision (image input) | $0.30 | $1.20 | $0.006 |
-| DeepSeek V4 Pro | $1.32 | $3.96 | $0.044 |
+| DeepSeek V4 Flash Vision (image input) | $0.30 | $1.20 | $0.007 |
+| DeepSeek V4 Pro | $1.32 | $3.96 | $0.21 |
 
 ### Free Tier (9 models)
 
