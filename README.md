@@ -84,7 +84,7 @@ BlockRun is a unified API gateway — use account credits with one API key, or U
 |---------|----------|---------|-------------|
 | **LLM Chat** | `/v1/chat/completions` | Per token | OpenAI-compatible, <!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> models, streaming, tool calling |
 | **Anthropic-Compat** | `/v1/messages` | Per token | Drop-in for Claude's Messages API |
-| **Image Generation** | `/v1/images/generations` | $0.015–0.15/image | GPT Image 1/2, Nano Banana / 2 / Pro, Grok Imagine / Pro, Seedream 5.0 Pro, CogView-4 |
+| **Image Generation** | `/v1/images/generations` | $0.015–0.15/image | GPT Image 2, Nano Banana / 2 / Pro, Grok Imagine / Pro, Seedream 5.0 Pro, CogView-4 |
 | **Image Editing** | `/v1/images/image2image` | Per request | AI-powered inpainting and image-to-image |
 | **Video Generation** | `/v1/videos/generations` | Per M tokens | Seedance 1.5 Pro, 2.0 Fast, 2.0 Pro, 2.5 (with RealFace support); Grok Imagine Video |
 | **Music Generation** | `/v1/audio/generations` | Per track | Suno-powered text-to-music |
@@ -153,7 +153,6 @@ Real-time prediction market data powered by Predexon:
 
 | Model | Price per image |
 |-------|----------------|
-| OpenAI GPT Image 1 | $0.02–0.04 |
 | OpenAI ChatGPT Images 2.0 | $0.06–0.12 |
 | Nano Banana | $0.05 |
 | Nano Banana 2 | $0.09 |

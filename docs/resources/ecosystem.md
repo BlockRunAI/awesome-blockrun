@@ -198,7 +198,6 @@ BlockRun routes to these providers via x402:
 
 | Model | Price per image |
 |-------|----------------|
-| OpenAI GPT Image 1 | $0.021–0.041 |
 | OpenAI ChatGPT Images 2.0 | $0.061–0.121 |
 | OpenAI GPT Image 2.5 Flare / Sunburst | $0.281–0.561 |
 | Nano Banana | $0.051 |

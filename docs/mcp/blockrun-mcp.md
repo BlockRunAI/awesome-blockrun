@@ -5,7 +5,7 @@ description: A Model Context Protocol server that gives Claude Code 92 models, c
 
 # BlockRun MCP
 
-Give Claude Code access to 124 AI models, crypto and DeFi data, voice calls, image/video/music generation, prediction markets (read *and* trade), multi-chain RPC, and a sandbox runtime — all with zero API keys.
+Give Claude Code access to 123 AI models, crypto and DeFi data, voice calls, image/video/music generation, prediction markets (read *and* trade), multi-chain RPC, and a sandbox runtime — all with zero API keys.
 
 BlockRun MCP is a Model Context Protocol server that connects Claude Code to BlockRun's intelligence, trading, and creation capabilities.
 
@@ -284,7 +284,7 @@ Raw JSON-RPC against 40 blockchains through one endpoint — contract reads, bal
 
 #### `blockrun_image`
 
-Generate or edit images (img2img, inpaint, fusion). Models include `openai/gpt-image-2`, `openai/gpt-image-1`, `google/nano-banana`, `google/nano-banana-2`, `google/nano-banana-pro`, `xai/grok-imagine-image`, `xai/grok-imagine-image-pro`, `zai/cogview-4`, `bytedance/seedream-5-pro`. Pays on either chain. Pair with the `image-prompting` skill for text-accurate prompts.
+Generate or edit images (img2img, inpaint, fusion). Models include `openai/gpt-image-2`, `google/nano-banana`, `google/nano-banana-2`, `google/nano-banana-pro`, `xai/grok-imagine-image`, `xai/grok-imagine-image-pro`, `zai/cogview-4`, `bytedance/seedream-5-pro`. Pays on either chain. Pair with the `image-prompting` skill for text-accurate prompts.
 
 ```
 Generate a poster announcing our launch, retro-futuristic, headline "NOW LIVE"

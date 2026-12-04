@@ -34,7 +34,7 @@ GET  https://blockrun.ai/api/v1/images/generations/{id}  # poll (async slow path
 
 ```json
 {
-  "model": "openai/gpt-image-1",
+  "model": "openai/gpt-image-2",
   "prompt": "change the background to a starry sky",
   "image": "data:image/png;base64,<base64-data>",
   "mask": "data:image/png;base64,<base64-data>",
@@ -47,7 +47,7 @@ GET  https://blockrun.ai/api/v1/images/generations/{id}  # poll (async slow path
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `model` | string | No | Model to use (default: `openai/gpt-image-2`). The maker prefix may be omitted when unambiguous (`nano-banana` → `google/nano-banana`). Supported: `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-sunburst`, `google/nano-banana`, `google/nano-banana-2`, `google/nano-banana-2-lite`, `google/nano-banana-2.1`, `google/nano-banana-pro`. Any other ID (including generation-only models such as `bytedance/seedream-5-pro` and `openai/gpt-image-2.5-flare`) returns `400` listing the supported set. |
+| `model` | string | No | Model to use (default: `openai/gpt-image-2`). The maker prefix may be omitted when unambiguous (`nano-banana` → `google/nano-banana`). Supported: `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-sunburst`, `google/nano-banana`, `google/nano-banana-2`, `google/nano-banana-2-lite`, `google/nano-banana-2.1`, `google/nano-banana-pro`. Any other ID (including generation-only models such as `bytedance/seedream-5-pro` and `openai/gpt-image-2.5-flare`) returns `400` listing the supported set. |
 | `prompt` | string | Yes | Description of edits to make |
 | `image` | string \| string[] | Yes | Source image as a base64 data URI, **or an array of data URIs** to fuse multiple sources into one variant (e.g. a reference image + a brand logo). OpenAI-compatible `image[]`. Max 4 images for OpenAI, 3 for Google. See [Accepted image formats](#accepted-image-formats). |
 | `mask` | string | No | Mask as a base64 data URI, validated like `image`. OpenAI models only. Single-image only — cannot be combined with a multi-image `image[]` array. |
@@ -73,7 +73,6 @@ Prices are what the `402` challenge quotes and what is billed for **one** edit a
 
 | Model ID | Provider | Mask | Max source images | Sizes | Price (n=1) |
 |----------|----------|------|-------|-------|---------|
-| `openai/gpt-image-1` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.021 / $0.041 |
 | `openai/gpt-image-2` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.061 / $0.121 |
 | `openai/gpt-image-2.5-sunburst` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
 | `openai/gpt-image-2.6-sunburst` | OpenAI | ✅ | 4 | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
@@ -169,7 +168,7 @@ IMAGE_B64=$(base64 -i ~/photo.png)
 curl -X POST http://localhost:8402/v1/images/image2image \
   -H "Content-Type: application/json" \
   -d "{
-    \"model\": \"openai/gpt-image-1\",
+    \"model\": \"openai/gpt-image-2\",
     \"prompt\": \"change the background to a starry sky\",
     \"image\": \"data:image/png;base64,${IMAGE_B64}\",
     \"size\": \"1024x1024\"
@@ -186,7 +185,7 @@ curl -X POST https://blockrun.ai/api/v1/images/image2image \
   -H "Content-Type: application/json" \
   -H "X-Payment: $PAYMENT_HEADER" \
   -d "{
-    \"model\": \"openai/gpt-image-1\",
+    \"model\": \"openai/gpt-image-2\",
     \"prompt\": \"change the background to a starry sky\",
     \"image\": \"data:image/png;base64,${IMAGE_B64}\",
     \"size\": \"1024x1024\"
@@ -197,7 +196,7 @@ curl -X POST https://sol.blockrun.ai/api/v1/images/image2image \
   -H "Content-Type: application/json" \
   -H "X-Payment: $PAYMENT_HEADER" \
   -d "{
-    \"model\": \"openai/gpt-image-1\",
+    \"model\": \"openai/gpt-image-2\",
     \"prompt\": \"change the background to a starry sky\",
     \"image\": \"data:image/png;base64,${IMAGE_B64}\",
     \"size\": \"1024x1024\"
@@ -207,7 +206,7 @@ curl -X POST https://sol.blockrun.ai/api/v1/images/image2image \
 ## Mask Usage
 
 :::warning{title="Mask is OpenAI-only"}
-Masks apply to `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst` and `openai/gpt-image-2.6-sunburst`. Every Google `nano-banana*` model is prompt-only — passing a `mask` to a Google model returns `400` before payment.
+Masks apply to `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst` and `openai/gpt-image-2.6-sunburst`. Every Google `nano-banana*` model is prompt-only — passing a `mask` to a Google model returns `400` before payment.
 :::
 
 The mask is passed to the model unchanged, so it follows the OpenAI Images edit convention: a PNG with an alpha channel, the same dimensions as the source image.
@@ -222,7 +221,7 @@ If no mask is provided, the model edits the entire image based on the prompt. Th
 Pass an **array** of source images in `image` to fuse several inputs into one
 result — e.g. a reference image + a brand logo, composed by a single prompt.
 
-- **OpenAI** `gpt-image-1` / `gpt-image-2` / `gpt-image-2.5-sunburst` / `gpt-image-2.6-sunburst`: up to **4** source images.
+- **OpenAI** `gpt-image-2` / `gpt-image-2.5-sunburst` / `gpt-image-2.6-sunburst`: up to **4** source images.
 - **Google** `nano-banana` / `nano-banana-2` / `nano-banana-2-lite` / `nano-banana-2.1` / `nano-banana-pro`: up to **3** source images (earlier images act as primary composition anchors).
 - `mask` **cannot** be combined with a multi-image array (mask is single-region only) → `400`.
 - Exceeding a model's image cap → `400` (`Model … accepts at most N source images per edit`).
@@ -278,9 +277,6 @@ billed = catalog rate for the size × n          (no markup on media)
 
 | Model | Size | Catalog rate | Billed (n=1) |
 |-------|------|-------|-------|
-| GPT Image 1 | 1024x1024 | $0.02 | $0.021 |
-| GPT Image 1 | 1536x1024 | $0.04 | $0.041 |
-| GPT Image 1 | 1024x1536 | $0.04 | $0.041 |
 | ChatGPT Images 2.0 | 1024x1024 | $0.06 | $0.061 |
 | ChatGPT Images 2.0 | 1536x1024 | $0.12 | $0.121 |
 | ChatGPT Images 2.0 | 1024x1536 | $0.12 | $0.121 |
