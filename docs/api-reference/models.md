@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 123 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
+description: List and price 124 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -288,8 +288,9 @@ Open-weight models served free of charge (no x402 payment), subject to a small p
 | `nvidia/nemotron-3-super-120b` | Nemotron 3.5 Super 120B (reasoning, vision) | **FREE** | **FREE** |
 | `nvidia/nemotron-3.5-bolt` | Nemotron 3.5 Bolt (fast, vision) | **FREE** | **FREE** |
 | `nvidia/minimax-m3.1-flash` | MiniMax M3.1 Flash (reasoning, tools) | **FREE** | **FREE** |
+| `stepfun/step-5-preview` | StepFun Step 5 Preview (reasoning, tools, vision) | **FREE** | **FREE** |
+| `thinkingmachines/inkling-2-small` | Thinking Machines Inkling 2 Small (fast, reasoning, vision) | **FREE** | **FREE** |
 | `poolside/laguna-xs-2.1` | Poolside Laguna XS 2.1 (coding) | **FREE** | **FREE** |
-| `nvidia/muse-glimmer-30b` | Muse Glimmer 30B (Meta, reasoning) | **FREE** | **FREE** |
 
 ### Image Generation
 
@@ -436,6 +437,6 @@ Route each prompt to the cheapest model that can handle it, automatically.
 
 ::::
 
-`openai/o1`, `openai/o1-mini`, `openai/o3-mini` and `openai/o4-mini` were retired by OpenAI on October 23, 2026; requests for them now route to `openai/gpt-5.4-mini` and are billed at its price. `google/gemini-3.5-flash` now routes to `google/gemini-3.6-flash`, which Google already served under that name, at 3.6 Flash's price. Since December 1, 2026, `google/gemini-2.5-flash` routes to `google/gemini-3.5-flash-lite` (same price) and `google/gemini-2.5-pro` to `google/gemini-3.8-flash`, the models Google moved them to. The free `cohere/north-mini-code` routes to `poolside/laguna-xs-2.1`.
+`openai/o1`, `openai/o1-mini`, `openai/o3-mini` and `openai/o4-mini` were retired by OpenAI on October 23, 2026; requests for them now route to `openai/gpt-5.4-mini` and are billed at its price. `google/gemini-3.5-flash` now routes to `google/gemini-3.6-flash`, which Google already served under that name, at 3.6 Flash's price. Since December 1, 2026, `google/gemini-2.5-flash` routes to `google/gemini-3.5-flash-lite` (same price) and `google/gemini-2.5-pro` to `google/gemini-3.8-flash`, the models Google moved them to. The free `cohere/north-mini-code` routes to `poolside/laguna-xs-2.1`. Since December 4, 2026, when NVIDIA retired it, the free `nvidia/muse-glimmer-30b` routes to `nvidia/nemotron-3-super-120b`.
 
 `openai/gpt-4.1-nano` was retired by OpenAI on October 23, 2026 and is no longer advertised as available. On Base, chat requests for it now route to `openai/gpt-5-nano`. `openai/gpt-4.1-mini` is available, though OpenAI has scheduled its dated snapshot for removal on January 14, 2027.
