@@ -63,7 +63,7 @@ OpenAI-compatible. 91 models across chat, reasoning, coding, and vision — plus
 | POST | `/api/v1/videos` | Standard multimodal `content[]` body — delegates to `/videos/generations` | Per second / token-metered |
 | GET  | `/api/v1/videos/{id}` | Poll a job created via `/api/v1/videos` | Free |
 | POST | `/api/v1/audio/speech` | Text-to-speech (ElevenLabs voices, `bytedance/seed-audio-1.0`) | $0.05–$0.10 / 1k chars (ElevenLabs) or $0.003 / second of audio (Seed Audio), + $0.001 per call |
-| POST | `/api/v1/audio/generations` | Music generation (MiniMax Music) | $0.20 / track |
+| POST | `/api/v1/audio/generations` | Music generation (ElevenLabs Music, Google Lyria 3.5 and 3 Clip, MiniMax Music) | $0.0025/second + $0.001 (ElevenLabs), $0.041 / clip (Lyria 3 Clip), $0.081 / song (Lyria 3.5), $0.20 / track (MiniMax) |
 | GET  | `/api/v1/audio/generations/{id}` | Poll a music job | Free |
 | POST | `/api/v1/audio/sound-effects` | Sound-effect generation | $0.051 / generation |
 | GET  | `/api/v1/audio/voices` | List available TTS voices | Free |

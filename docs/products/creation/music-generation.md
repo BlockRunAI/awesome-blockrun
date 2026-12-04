@@ -1,23 +1,26 @@
 ---
 title: Music Generation — Claude Code skill
-description: Generate full-length AI music tracks with lyrics, instrumental, or style prompts via MiniMax — paid per track with USDC on Base, no API keys.
+description: Generate AI music via ElevenLabs, Google Lyria and MiniMax — lyrics, instrumental or style prompts, paid per call in USDC, no API keys.
 ---
 
 # music-generation
 
 AI music generation via micropayments. No API keys needed.
 
-Generate full-length music tracks with lyrics, instrumental, or custom style prompts — paid per track with USDC on Base.
+Generate songs, clips and full-length tracks with lyrics, instrumental, or custom style prompts — four models on one endpoint, paid per call in USDC.
 
 :::note
-MiniMax always generates a ~3 minute track per call. Generation takes 1-3 minutes. Plan accordingly.
+MiniMax always generates a ~3 minute track and takes 1-3 minutes. Lyria 3.5 usually takes 15-60 seconds, Lyria 3 Clip about 15, and ElevenLabs Music a few seconds. Plan accordingly.
 :::
 
 ## Available Models
 
-| Model | Price | Notes |
+| Model | Price (incl. fee) | Notes |
 |-------|-------|-------|
-| minimax/music-2.5+ | $0.20 | MiniMax flagship — supports lyrics, instrumental, and style prompts |
+| elevenlabs/music-v2.5 | $0.0025 per second of `duration_seconds` + $0.001 (30s = $0.076) | Exactly the length you ask, generated in seconds; no custom lyrics |
+| google/lyria-3.5 | $0.081 / song | Google's flagship — full songs with vocals and lyrics, up to a few minutes |
+| google/lyria-3-clip | $0.041 / clip | 30-second clips, vocals or instrumental |
+| minimax/music-2.5+ | $0.20 / track | MiniMax flagship — supports lyrics, instrumental, and style prompts; ~3 min |
 
 ## Endpoint
 
@@ -40,11 +43,11 @@ POST /api/v1/audio/generations
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `model` | string | No | Model ID (default: `minimax/music-2.5+`) |
+| `model` | string | No | `elevenlabs/music-v2.5`, `google/lyria-3.5`, `google/lyria-3-clip` or `minimax/music-2.5+` (default) |
 | `prompt` | string | Yes | Music style, mood, or description |
 | `instrumental` | boolean | No | Generate without vocals (default: false) |
-| `lyrics` | string | No | Custom lyrics. Cannot be used with `instrumental: true` (returns `400`). Omit it and leave `instrumental` false to get auto-generated lyrics. |
-| `duration_seconds` | integer | No | Target duration hint 5-240s (default: 30). MiniMax ignores this — output is always ~3 min. |
+| `lyrics` | string | No | Custom lyrics. Cannot be used with `instrumental: true` (returns `400`), and not accepted by `elevenlabs/music-v2.5` (returns `400` before payment). Omit it and leave `instrumental` false to get auto-generated lyrics. |
+| `duration_seconds` | integer | No | Length 5-240s (default: 30). ElevenLabs Music is exactly this long and priced on it; Lyria 3.5 follows it approximately; Lyria 3 Clip is always 30s; MiniMax ignores it (~3 min). |
 
 ## Response
 
@@ -180,7 +183,10 @@ Create an instrumental ambient track for a meditation app
 
 | Model | BlockRun Price |
 |-------|----------------|
-| music-2.5+ | $0.20/track ($0.199 service price + $0.001 transaction fee) |
+| elevenlabs/music-v2.5 | $0.0025 per second of `duration_seconds` + $0.001 transaction fee per call |
+| google/lyria-3.5 | $0.081/song ($0.08 Google price + $0.001 transaction fee) |
+| google/lyria-3-clip | $0.041/clip ($0.04 Google price + $0.001 transaction fee) |
+| minimax/music-2.5+ | $0.20/track ($0.199 service price + $0.001 transaction fee) |
 
 Prices in USD, paid in USDC on Base network. Minimum charge is $0.001/request ($0.002 all-in with the transaction fee).
 

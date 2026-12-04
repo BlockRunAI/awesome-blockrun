@@ -300,7 +300,7 @@ Enroll a real person (phone liveness check) or an AI character as a `ta_xxxx` as
 
 #### `blockrun_music`
 
-Generate a full-length (~3 minute) MP3 track. Async: like `blockrun_video`, it returns a job ID after `wait_seconds` (default 50) if the track is not ready; collect it with `blockrun_jobs`. On Base and Arc payment settles only when a finished track is returned; on Solana and the account rail the job is billed when the gateway accepts it. Calling `blockrun_music` again starts and charges a new job.
+Generate an MP3 track: a full ~3-minute MiniMax track (default), a Google Lyria 3.5 song, or a 30-second Lyria 3 Clip, chosen with `model`; `duration_seconds` steers Lyria 3.5's length. (ElevenLabs Music is on the HTTP API, not yet in this tool.) Async: like `blockrun_video`, it returns a job ID after `wait_seconds` (default 50) if the track is not ready; collect it with `blockrun_jobs`. On Base and Arc payment settles only when a finished track is returned; on Solana and the account rail the job is billed when the gateway accepts it. Calling `blockrun_music` again starts and charges a new job.
 
 #### `blockrun_speech`
 
