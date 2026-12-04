@@ -1,11 +1,11 @@
 ---
 title: Intelligence
-description: BlockRun Intelligence gives your agent 92 LLMs through one OpenAI-compatible API, paid per request in USDC — no API keys, no subscriptions.
+description: BlockRun Intelligence gives your agent 93 LLMs through one OpenAI-compatible API, paid per request in USDC — no API keys, no subscriptions.
 ---
 
 # Intelligence
 
-AI accesses any LLM. 92 models, pay-per-request.
+AI accesses any LLM. 93 models, pay-per-request.
 
 BlockRun's Intelligence product gives your AI agent access to models from OpenAI, Anthropic, Google, xAI, DeepSeek, Z.AI, Moonshot, MiniMax, and more — without managing API keys or subscriptions.
 
@@ -53,6 +53,7 @@ Vendor list rates per 1M tokens. Per-token chat is billed at that rate with no p
 | Claude Sonnet 5.5 | $2.00/M | $10.00/M |
 | Claude Sonnet 5 | $2.00/M | $10.00/M |
 | Claude Sonnet 4.6 | $3.00/M | $15.00/M |
+| Claude Haiku 5.5 | $0.10/M | $0.50/M |
 | Claude Haiku 4.5 | $1.00/M | $5.00/M |
 
 ### Google

@@ -9,6 +9,11 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ## [2026-12-04]
 
+### Added — Claude Haiku 5.5
+- **`anthropic/claude-haiku-5.5`** — Anthropic's fastest Claude, at **$0.10 / $0.50 per 1M tokens** (cache read $0.01, write $0.125), a tenth of Haiku 4.5. 1M-token context, 128K output, vision and tools.
+- A prompt over 100K tokens, cache reads and writes included, bills the whole request at $0.50 / $2.50.
+- Adaptive thinking is on by default. `temperature`, `top_p` and `top_k` are dropped; an assistant prefill is refused (400, not charged).
+
 ### Removed — GPT Image 1
 - OpenAI retired **`openai/gpt-image-1`**. A generation or edit that names it now answers `400` with `code: "model_retired"` before any payment, so nothing is charged, and suggests **`openai/gpt-image-2`**, which also supports mask inpainting.
 - Image jobs submitted before the change still poll and deliver as before.

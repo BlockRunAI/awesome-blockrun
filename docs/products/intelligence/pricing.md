@@ -96,7 +96,10 @@ How the cached rate reaches an x402 payment depends on the scheme the client sig
 | Claude Sonnet 5 | $2.00 | $10.00 | $0.20 |
 | Claude Sonnet 4.6 | $3.00 | $15.00 | $0.30 |
 | Claude Sonnet 4.5 | $3.00 | $15.00 | $0.30 |
+| Claude Haiku 5.5 | $0.10 | $0.50 | $0.01 |
 | Claude Haiku 4.5 | $1.00 | $5.00 | $0.10 |
+
+Claude Haiku 5.5 prices a prompt over 100K tokens (cache reads and writes included) at $0.50 / $2.50 for the whole request, cache read $0.05.
 
 ### Google
 
