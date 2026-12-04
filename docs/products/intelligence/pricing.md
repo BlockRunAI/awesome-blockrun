@@ -214,8 +214,6 @@ Image prices are the provider's price with no markup; the flat $0.001 transactio
 
 | Model | Price per Image |
 |-------|-----------------|
-| GPT Image 1 (1024x1024) | $0.02 |
-| GPT Image 1 (wide/tall) | $0.04 |
 | ChatGPT Images 2.0 (1024x1024) | $0.06 |
 | ChatGPT Images 2.0 (wide/tall) | $0.12 |
 | GPT Image 2.5 Flare / Sunburst (1024x1024) | $0.28 |

@@ -392,7 +392,7 @@ res = img.edit("Place this logo on the t-shirt", image=["data:image/png;base64,.
 print(res.data[0].url)
 ```
 
-Models: `google/nano-banana`, `google/nano-banana-2` ($0.091 incl. fee), `google/nano-banana-2-lite`, `google/nano-banana-2.1`, `google/nano-banana-pro`, `bytedance/seedream-5-pro` ($0.046–0.091 incl. fee, by resolution), `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `zai/cogview-4`, `xai/grok-imagine-image`, `xai/grok-imagine-image-2.0`, `xai/grok-imagine-image-pro`. `list_image_models()` returns the live list with pricing.
+Models: `google/nano-banana`, `google/nano-banana-2` ($0.091 incl. fee), `google/nano-banana-2-lite`, `google/nano-banana-2.1`, `google/nano-banana-pro`, `bytedance/seedream-5-pro` ($0.046–0.091 incl. fee, by resolution), `openai/gpt-image-2`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `zai/cogview-4`, `xai/grok-imagine-image`, `xai/grok-imagine-image-2.0`, `xai/grok-imagine-image-pro`. `list_image_models()` returns the live list with pricing.
 
 #### `VideoClient`
 

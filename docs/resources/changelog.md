@@ -9,6 +9,11 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ## [2026-12-04]
 
+### Removed — GPT Image 1
+- OpenAI retired **`openai/gpt-image-1`**. A generation or edit that names it now answers `400` with `code: "model_retired"` before any payment, so nothing is charged, and suggests **`openai/gpt-image-2`**, which also supports mask inpainting.
+- Image jobs submitted before the change still poll and deliver as before.
+- Image models are now **15**.
+
 ### Added — two free models: Step 5 Preview and Inkling 2 Small
 - **`stepfun/step-5-preview`** — StepFun's Step 5 Preview, free with no key and no wallet. Reasons, calls tools and reads images; first streamed token in about half a second on our pool. A preview: if NVIDIA renames or retires it, calls redirect rather than fail.
 - **`thinkingmachines/inkling-2-small`** — Thinking Machines' Inkling 2 Small, free with no key and no wallet. Small and fast (about a second), reasoning, tool calling and image input.

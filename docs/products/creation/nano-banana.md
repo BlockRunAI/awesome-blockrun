@@ -23,7 +23,6 @@ A funded wallet on Base — $5–10 covers roughly 50–100 images. Your private
 | Google Nano Banana 2 | $0.091 | Pro-level quality at Flash speed |
 | Google Nano Banana Pro | $0.171-0.301 | Highest quality, up to 4K |
 | ByteDance Seedream 5.0 Pro | $0.046-0.091 | Up to 4K-class resolution |
-| OpenAI GPT Image 1 | $0.021-0.041 | Native OpenAI image generation |
 | OpenAI ChatGPT Images 2.0 | $0.061-0.121 | Premium quality, text rendering, edits |
 | OpenAI GPT Image 2.5 Flare / Sunburst | $0.281-0.561 | OpenAI's newest; Sunburst for precision edits |
 | Zhipu CogView-4 | $0.016-0.021 | Cheapest, Chinese prompts |
@@ -90,8 +89,6 @@ Billed per image, $0.001 transaction fee included:
 | Nano Banana Pro | 4096x4096 (4K) | $0.301 |
 | Seedream 5.0 Pro | up to 2048x1024 | $0.046 |
 | Seedream 5.0 Pro | 2048x2048 and above | $0.091 |
-| GPT Image 1 | 1024x1024 | $0.021 |
-| GPT Image 1 | wide/tall | $0.041 |
 | ChatGPT Images 2.0 | 1024x1024 | $0.061 |
 | ChatGPT Images 2.0 | wide/tall | $0.121 |
 | GPT Image 2.5 Flare / Sunburst | 1024x1024 | $0.281 |

@@ -393,7 +393,7 @@ ClawRouter has access to all models available through BlockRun Intelligence:
 
 ### Image Generation
 
-- GPT Image 1 / GPT Image 2 / GPT Image 2.5 Flare / GPT Image 2.5 Sunburst
+- GPT Image 2 / GPT Image 2.5 Flare / GPT Image 2.5 Sunburst
 - Nano Banana / Nano Banana 2 / Nano Banana 2 Lite / Nano Banana 2.1 / Nano Banana Pro
 - Seedream 5
 - Grok Imagine / Grok Imagine 2.0 / Grok Imagine Pro
