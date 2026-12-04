@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 123 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
+description: List and price 124 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -68,7 +68,7 @@ Only models that are currently available are returned. Chat rows also carry `ava
 ## Available Models (chat / image / video / music / speech / sound effects)
 
 :::note
-**91 chat / LLM models** are publicly listed on mainnet, plus **14 image**, **7 video**, **3 music**, **5 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
+**91 chat / LLM models** are publicly listed on mainnet, plus **14 image**, **7 video**, **4 music**, **5 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
 :::
 
 All prices shown are the vendor's list rates, with no platform fee on chat and no markup on media. Each paid call adds the flat $0.001/request transaction fee. Live Search is a flat per-call price (see [Search](search.md)).
@@ -334,6 +334,7 @@ Prices are the provider's price with no markup (MiniMax music is a flat $0.199 +
 
 | Model ID | Name | Price |
 |----------|------|-------|
+| `elevenlabs/music-v2.5` | ElevenLabs Music v2.5 | $0.0025 per second of `duration_seconds` (5 to 240s) |
 | `google/lyria-3.5` | Google Lyria 3.5 | $0.08/song |
 | `google/lyria-3-clip` | Google Lyria 3 Clip | $0.04/clip (30s) |
 | `minimax/music-2.5+` | MiniMax Music 2.5+ | $0.199/track |
