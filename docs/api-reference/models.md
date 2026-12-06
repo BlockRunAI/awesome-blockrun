@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 124 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
+description: List and price 125 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -234,8 +234,9 @@ Grok bills a **long-context tier** at 2x the rates above once a request's prompt
 | Model ID | Name | Input Price | Output Price | Context |
 |----------|------|-------------|--------------|---------|
 | `moonshot/kimi-k3.1-pro` | Kimi K3.1 Pro | $2.00/M | $10.00/M | 1M |
+| `moonshot/kimi-k3.1-pro-fast` | Kimi K3.1 Pro Fast | $4.00/M | $20.00/M | 1M |
 
-K3.1 Pro is the current flagship — Moonshot's post-trained successor to K3, built for long-horizon coding and agents, with a **1M-token context window**, image + text input, and `reasoning_content` on completions. Cached input is $0.20/M. K3 ($3.00/$15.00) remains routable but superseded. K2.7 (256K, adds **video** input) remains routable but superseded; K2.6 and K2.5 are earlier multi-modal generations, still routable.
+K3.1 Pro is the current flagship — Moonshot's post-trained successor to K3, built for long-horizon coding and agents, with a **1M-token context window**, image + text input, and `reasoning_content` on completions. Cached input is $0.20/M. K3.1 Pro Fast is the same model on Moonshot's highspeed endpoint, about 6x faster output (in our test, 600 output tokens took 3 to 4 seconds against 24), cached input $0.20/M. It only runs on that endpoint: if it is down, the call fails rather than being served slowly at the fast price. K3 ($3.00/$15.00) remains routable but superseded. K2.7 (256K, adds **video** input) remains routable but superseded; K2.6 and K2.5 are earlier multi-modal generations, still routable.
 
 ### MiniMax
 
