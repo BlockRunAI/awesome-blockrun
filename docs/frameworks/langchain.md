@@ -212,7 +212,7 @@ def get_model_for_task(task_type: str) -> str:
 llm = BlockRunLLM(model=get_model_for_task("simple"))
 ```
 
-Or let the SDK decide: the Python SDK's `smart_chat()` (bundled Router Core V3) picks the cheapest capable model per request — see [Smart Routing](../sdks/python.md#smart-routing-router-core) — and the sidecar accepts `blockrun/auto`, `blockrun/eco` and `blockrun/premium` as model ids.
+Or let the SDK decide: the Python SDK's `smart_chat()` (bundled Router Core V3) picks a model per request, from the ones that can serve it, with the reason attached — see [Smart Routing](../sdks/python.md#smart-routing-router-core) — and the sidecar accepts `blockrun/auto`, `blockrun/eco` and `blockrun/premium` as model ids.
 
 ## Async Support
 

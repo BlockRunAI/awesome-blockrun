@@ -250,11 +250,11 @@ claude mcp add blockrun -s user -- npx -y @blockrun/mcp@latest
 | `blockrun_quote` | Price any call before making it — reserve, signing ceiling, budget fit, balance (free) |
 | `blockrun_jobs` | Collect a video or music job that outlived its call's wait window (free) |
 
-### ClawRouter — Cost Optimizer for Existing API Key Users
+### ClawRouter — Open-Source LLM Router
 
-**[ClawRouter](https://github.com/BlockRunAI/ClawRouter)** is for developers who already have API keys and want to cut costs. It routes each request to the cheapest capable model in <1ms, 100% locally.
+**[ClawRouter](https://github.com/BlockRunAI/ClawRouter)** picks a model for each request, 100% locally, in under 1ms. Hard requirements (tools, vision, context, output length, structured output) remove every model that can't serve the request before anything is ranked; the same request and config always get the same model; and every decision carries its reason.
 
-**Who it's for:** Power users already paying for Claude/GPT/Gemini who want 40-92% cost reduction without changing their workflow.
+**Who it's for:** developers who want a model chosen per request without changing their workflow, and want to see why. It does not promise a saving: the public benchmark, [CostToSolve](https://github.com/BlockRunAI/CostToSolve), is scored as cost per successful task.
 
 > **blockrun-mcp vs ClawRouter:**
 > - New to multi-model access? → Start with **blockrun-mcp** (account API or wallet)
@@ -287,12 +287,12 @@ Full directory with one line per public repo: [Ecosystem docs](./docs/resources/
 
 ## Smart Routing
 
-[ClawRouter](https://github.com/BlockRunAI/ClawRouter) — routes to the cheapest capable model in <1ms, 100% local, no API calls.
+[ClawRouter](https://github.com/BlockRunAI/ClawRouter) — fails closed on hard requirements, decides in <1ms, 100% local, no API calls, reason attached.
 
 | Profile | Strategy | Example Models |
 |---------|----------|----------------|
 | `free` | Free models only | Nemotron 3.5 Lightning (free tier, no wallet needed) |
-| `eco` | Cheapest capable | DeepSeek, Gemini Flash Lite |
+| `eco` | Cost-first | DeepSeek, Gemini Flash Lite |
 | `auto` | Balanced cost/quality | GPT-5 Mini, Gemini Flash |
 | `premium` | Best quality | Claude Opus 5, GPT-5.6 Sol |
 
@@ -305,7 +305,7 @@ Built into both Python and TypeScript SDKs. Also available as standalone: [ClawR
 | Framework | Status | Integration |
 |-----------|:------:|-------------|
 | [Continue](https://github.com/continuedev/continue) | ✅ Released | [Native provider](https://github.com/continuedev/continue/commit/becda53a17be7c8c8a254bc914ff92bb01ba8d9c) — ClawRouter as built-in LLM provider (32K+ ⭐) |
-| [OpenClaw](https://github.com/openclaw/openclaw) | ✅ Released | [ClawRouter](https://github.com/BlockRunAI/ClawRouter) - Smart LLM router, 78% cost savings |
+| [OpenClaw](https://github.com/openclaw/openclaw) | ✅ Released | [ClawRouter](https://github.com/BlockRunAI/ClawRouter) - open-source LLM router, reason attached to every pick |
 | [ElizaOS](https://github.com/elizaOS/eliza) | ✅ Released | [elizaos-plugin-blockrun](https://github.com/BlockRunAI/elizaos-plugin-blockrun) |
 | [Claude Code](https://claude.ai/code) | ✅ Released | [blockrun-mcp](https://github.com/BlockRunAI/blockrun-mcp) · [blockrun-claude-plugin](https://github.com/BlockRunAI/blockrun-claude-plugin) |
 | [OpenAI Codex](https://github.com/openai/codex) | ✅ Released | [clawrouter-codex](https://github.com/BlockRunAI/clawrouter-codex) · [blockrun-codex-plugin](https://github.com/BlockRunAI/blockrun-codex-plugin) |
@@ -457,7 +457,7 @@ With an API key, calls charge the BlockRun account. Register and manage credits 
 AI agents pay using the x402 protocol — an HTTP-native payment standard. When an agent makes a request, BlockRun returns HTTP 402 with the price. The agent signs a USDC payment locally (private key never leaves the machine), retries with the payment header, and receives the response. Settlement is non-custodial and instant on Solana or Base.
 
 ### What is ClawRouter?
-ClawRouter is an open-source (MIT licensed) smart LLM router built for autonomous agents. It analyzes each request across 15 dimensions and routes to the cheapest capable model in under 1ms, entirely locally. ClawRouter reduces LLM API costs by <!-- br:savings.autoVsBaselinePct -->84<!-- /br:savings.autoVsBaselinePct -->% versus pinning one flagship for every request.
+ClawRouter is an open-source (MIT licensed) smart LLM router built for autonomous agents. It analyzes each request across 15 dimensions, removes every model that can't serve it, and picks among the rest in under 1ms, entirely locally. The same request and config always get the same model, and every decision carries its reason. It makes no savings claim; the public benchmark, [CostToSolve](https://github.com/BlockRunAI/CostToSolve), is scored as cost per successful task.
 
 ### How does BlockRun compare to OpenRouter?
 BlockRun is agent-native — it supports account API keys as well as wallet signatures and USDC micropayments. This means AI agents can operate autonomously without human intervention. BlockRun also includes ClawRouter for smart routing, third-party data & runtime services, and multi-chain support (Solana + Base).

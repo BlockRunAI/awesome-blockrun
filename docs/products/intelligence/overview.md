@@ -131,8 +131,8 @@ The flat $0.001 per request covers:
 
 **No subscriptions. No minimums. No prepaid credits.**
 
-:::tip{title="Cut costs automatically"}
-Don't want to pick models by hand? [ClawRouter](../routing/clawrouter.md) routes each request to the cheapest model that can handle it — 84% lower cost than pinning one flagship for every request.
+:::tip{title="Let a router pick"}
+Don't want to pick models by hand? [ClawRouter](../routing/clawrouter.md) drops every model that can't serve the request, picks among the rest locally in about 0.05 ms, and tells you why.
 :::
 
 ## Quick Start
@@ -193,7 +193,7 @@ Process these 500 files using DeepSeek
 
 DeepSeek costs a fraction of the flagship models for similar quality on many routine tasks.
 
-**Want automatic cost optimization?** Try [ClawRouter](../routing/clawrouter.md) — it saves 84% by routing each request to the cheapest model that can handle it.
+**Want a model picked per request?** Try [ClawRouter](../routing/clawrouter.md) — it drops every model that can't serve the request, picks among the rest locally in about 0.05 ms, and tells you why.
 
 ### Second Opinion
 
@@ -247,7 +247,7 @@ Full per-token price list, the free tier, and a what-$1-gets-you breakdown.
 :::
 
 :::card{title="Smart routing" href="../routing/clawrouter.md" icon="Route"}
-Let ClawRouter pick the cheapest capable model on every request.
+Let ClawRouter pick a model per request, from the ones that can serve it, with the reason attached.
 :::
 
 :::card{title="Wallet setup" href="../../getting-started/wallet-setup.md" icon="Wallet"}

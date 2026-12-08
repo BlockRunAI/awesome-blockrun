@@ -386,7 +386,7 @@ Prices are per 1 million tokens. Your actual cost depends on:
 
 The SDK calculates the exact price before each request.
 
-**Want to save 84% automatically?** [ClawRouter](../products/routing/clawrouter.md) routes each request to the cheapest model that can handle it.
+**Don't want to pick by hand?** [ClawRouter](../products/routing/clawrouter.md) drops every model that can't serve the request, picks among the rest locally in about 0.05 ms, and tells you why.
 
 ## Example
 
@@ -434,8 +434,8 @@ Call any model ID from this catalog through the OpenAI-compatible endpoint.
 Generate images with the GPT Image, Nano Banana, and CogView model family.
 :::
 
-:::card{title="Save 84% with ClawRouter" href="../products/routing/clawrouter.md" icon="Route"}
-Route each prompt to the cheapest model that can handle it, automatically.
+:::card{title="Route with ClawRouter" href="../products/routing/clawrouter.md" icon="Route"}
+A model per prompt, picked locally from the ones that can serve it, with the reason attached.
 :::
 
 ::::

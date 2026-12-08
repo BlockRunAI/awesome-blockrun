@@ -5,7 +5,7 @@ description: Franklin is the AI agent with a wallet. It writes code and spends U
 
 # Franklin Agent
 
-**The AI agent with a wallet.** Other coding agents write code; Franklin writes code *and spends money to get the job done* — picking the best model per task, buying data, generating media, paying for search, proposing trades you approve, all autonomously from one USDC wallet.
+**The AI agent with a wallet.** Other coding agents write code; Franklin writes code *and spends money to get the job done* — choosing a model per task, buying data, generating media, paying for search, proposing trades you approve, all autonomously from one USDC wallet.
 
 **Source:** [github.com/BlockRunAI/Franklin](https://github.com/BlockRunAI/Franklin) · [npm: @blockrun/franklin](https://www.npmjs.com/package/@blockrun/franklin) · Apache-2.0 · current npm release **3.49.27** (2026-11-10)
 
@@ -116,7 +116,7 @@ Inside a session: `/model`, `/plan` / `/execute`, `/ultrathink`, `/compact`, `/c
 
 Franklin is the autonomous agent on top of the BlockRun stack — it uses the same pieces you can use directly:
 
-- **Models & routing** — picks the best model per task via [ClawRouter](routing/clawrouter.md)'s scoring, across 94 chat models. Four profiles: `auto`, `eco`, `premium`, `free`.
+- **Models & routing** — chooses a model per task with [ClawRouter](routing/clawrouter.md)'s engine, across 94 chat models, from the ones that can serve it, with the reason attached. Four profiles: `auto`, `eco`, `premium`, `free`.
 - **Paid APIs** — search, market data, media, RPC, prediction markets and more, paid per call over [x402](../x402/how-it-works.md).
 - **One wallet** — the wallet is the identity; fund it on Solana or Base ([Wallet Setup](../getting-started/wallet-setup.md)).
 
@@ -129,7 +129,7 @@ Signals, paper trading, prediction markets, and the trade-plan gate that protect
 :::
 
 :::card{title="ClawRouter" href="routing/clawrouter.md" icon="Route"}
-The router Franklin uses — 15-dimension scoring plus portfolio ranking picks the cheapest capable model.
+The router Franklin uses — hard requirements filter the candidates, portfolio ranking picks among the rest, and every pick carries its reason.
 :::
 
 :::card{title="BlockRun MCP" href="../mcp/blockrun-mcp.md" icon="Terminal"}
