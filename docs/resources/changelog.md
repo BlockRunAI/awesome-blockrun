@@ -9,6 +9,10 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ## [2026-12-08]
 
+### Changed — GPT-5.6 Sol back at OpenAI's list price, $5.00/$30.00
+- **`openai/gpt-5.6-sol`** and **`openai/gpt-5.6-sol-pro`** now cost **$5.00/M in · $30.00/M out, $0.50/M cached, $6.25/M cache write** (was $4.00 / $20.00, $0.40 cached, $5.00 write). Above 272K prompt tokens the whole request is **$10.00/M in · $45.00/M out** (was $8.00 / $30.00).
+- OpenAI's $4.00/$20.00 rate from 2026-08-21 was a promotion, and it has ended; OpenAI lists GPT-5.6 Sol at $5.00/$30.00 again. Per-token chat is billed at the vendor's list price, so ours follows it back up, on every BlockRun gateway. No other OpenAI model's price changes.
+
 ### Changed — Mistral Large 4 price follows Mistral's list down to $0.70/$2.10
 - **`mistral/mistral-large-4`** is now **$0.70/M in · $2.10/M out, $0.07/M cached** (was $1.36 / $4.18, no cached rate). Mistral cut its list price and per-token chat is billed at the vendor's list price, so ours follows it down. On Base, Solana, Arc and api.blockrun.ai.
 - **DeepSeek V4 Pro** and **DeepSeek V4 Flash Vision** keep their prices. Their per-token rates are DeepSeek's peak-hour list rate, charged at all hours; DeepSeek's own off-peak rate is half. The price pages now say so instead of only "the vendor's list price".
