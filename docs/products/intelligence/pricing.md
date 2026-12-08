@@ -295,9 +295,9 @@ print(f"Requests: {usage['calls']}")
 
 ## Cost Optimization Tips
 
-### 0. Use ClawRouter for Automatic Savings
+### 0. Let ClawRouter pick per request
 
-**Save 84% on average** with [ClawRouter](../routing/clawrouter.md) — it automatically routes each request to the cheapest model that can handle it.
+[ClawRouter](../routing/clawrouter.md) drops every model that can't serve the request, picks among the rest locally in about 0.05 ms, and tells you why. It doesn't promise a saving: measure cost per successful task on your own work (the public benchmark is [CostToSolve](https://github.com/BlockRunAI/CostToSolve)).
 
 ```
 /model blockrun/auto
@@ -363,7 +363,7 @@ How the OpenAI-compatible API works and which model fits each task.
 :::
 
 :::card{title="Smart routing" href="../routing/clawrouter.md" icon="Route"}
-Save 84% on average by routing each request to the cheapest capable model.
+A model per request, picked locally from the ones that can serve it, with the reason attached.
 :::
 
 :::card{title="Wallet setup" href="../../getting-started/wallet-setup.md" icon="Wallet"}

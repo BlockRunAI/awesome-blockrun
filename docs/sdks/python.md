@@ -182,7 +182,7 @@ except SpendLimitError as e:
 
 ## Smart Routing (Router Core)
 
-**Save 84% on LLM costs automatically.**
+**Fails closed, decides locally, same request same model, reason attached.**
 
 Routing runs on [Router Core](https://github.com/BlockRunAI/router-core) — the same engine the TypeScript SDK and the BlockRun gateway use, so an identical request routes identically everywhere. Decisions are local (<1ms, no extra model call): your prompts never leave your machine to be routed.
 
@@ -205,7 +205,7 @@ print(result.response)
 print(result.model)              # "google/gemini-2.5-flash"
 print(result.routing.tier)       # "SIMPLE"
 print(result.routing.task_type)  # "chat"
-print(result.routing.savings)    # 0.90 (90% savings vs the baseline flagship)
+print(result.routing.reasoning)  # why this model was picked
 ```
 
 ### Inspect a decision without paying
@@ -252,7 +252,7 @@ response = client.chat_completion("blockrun/auto", messages)
 | Profile | Behavior | Best For |
 |---------|----------|----------|
 | `"free"` | Only $0 free-tier models — no USDC needed | Development, testing |
-| `"eco"` | Cheapest capable model per tier | Bulk processing |
+| `"eco"` | Weights cost highest among the models that can serve the request | Bulk processing |
 | `"auto"` | Balances quality and cost (default) | Production workloads |
 | `"premium"` | Top-tier models | Critical tasks |
 
@@ -262,7 +262,7 @@ result = client.smart_chat("Explain recursion", routing_profile="free")
 print(result.model)                 # "nvidia/nemotron-3.5-lightning"
 print(result.routing.cost_estimate) # 0.0
 
-# Maximum savings
+# Cost-first
 result = client.smart_chat("Summarize this article: ...", routing_profile="eco")
 print(result.model)  # e.g. "zai/glm-5.3-flash"
 
@@ -300,7 +300,7 @@ print(routing.candidates)        # ordered candidate chain
 print(routing.candidate_scores)  # per-model quality / cost / speed / reliability
 print(routing.fallbacks)         # candidates[1:], the runtime retry chain
 print(f"${routing.cost_estimate:.4f} vs ${routing.baseline_cost:.4f}")
-print(f"Savings: {routing.savings:.0%}")
+print(f"Savings: {routing.savings:.0%}")  # price estimate vs the baseline model, not a quality measure
 ```
 
 ### Smart Routing Types

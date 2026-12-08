@@ -138,11 +138,11 @@ def smart_route(task: str, importance: str) -> str:
     return client.chat(model, task)
 ```
 
-Or let the SDK's built-in router classify each request locally and pick the cheapest capable model, with a fallback chain walked on 429/5xx:
+Or let the SDK's built-in router classify each request locally and pick a model from the ones that can serve it, with the reason attached and a fallback chain walked on 429/5xx:
 
 ```python
 result = client.smart_chat(task)                      # routing_profile: "auto" | "eco" | "premium" | "free"
-print(result.model, result.routing.tier, result.routing.savings)
+print(result.model, result.routing.tier, result.routing.reasoning)
 
 # Same thing from any chat call — one string change
 client.chat("blockrun/auto", task)

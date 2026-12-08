@@ -141,11 +141,11 @@ print(result.choices[0].message.content)
 
 ### Smart Routing
 
-Let Router Core pick the cheapest capable model and keep the rest as a fallback chain — or opt in from any chat call with the `blockrun/auto` virtual model id:
+Let Router Core pick a model from the ones that can serve the request, with its reason, and keep the rest as a fallback chain — or opt in from any chat call with the `blockrun/auto` virtual model id:
 
 ```python
 result = client.smart_chat("Summarize this changelog in one line")
-print(result.model, result.routing.savings)
+print(result.model, result.routing.reasoning)
 
 result = client.chat_completion("blockrun/auto", messages)   # also blockrun/eco, blockrun/premium
 ```

@@ -66,7 +66,7 @@ Four product families, one payment layer.
 :::
 
 :::card{title="Routing" href="products/routing/clawrouter.md" icon="Route"}
-ClawRouter scores each prompt and picks the cheapest model that can handle it — **84% lower** LLM cost on the auto profile (98% on eco) versus pinning Claude Opus 5 for every request.
+ClawRouter drops every model that can't serve the request, picks among the rest locally in about 0.05 ms, and tells you why. Same request, same model.
 :::
 
 :::card{title="Creation" href="products/creation/nano-banana.md" icon="Image"}

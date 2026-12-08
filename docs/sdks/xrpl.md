@@ -142,8 +142,6 @@ print(f"Paying from: {client.address}")
 
 ## Smart Routing (ClawRouter)
 
-**Save up to 94% on LLM costs automatically.**
-
 The `smart_chat()` method routes each request with a port of ClawRouter's 14-dimension rule-based classifier — token count, code presence, reasoning markers, technical and creative vocabulary, agentic patterns and more. Decisions run locally in <1ms — your prompts never leave your machine for routing, and no extra model call is made to decide.
 
 :::note{title="Routing tables are frozen at 0.2.0"}
@@ -163,7 +161,7 @@ result = client.smart_chat("What is 2+2?")
 print(result.response)           # "4"
 print(result.model)              # "moonshot/kimi-k2.5" (AUTO profile, SIMPLE tier)
 print(result.routing.tier)       # "SIMPLE"
-print(result.routing.savings)    # 0.94 (94% savings vs baseline)
+print(result.routing.reasoning)  # why this model was picked
 ```
 
 ### Routing Profiles
@@ -171,7 +169,7 @@ print(result.routing.savings)    # 0.94 (94% savings vs baseline)
 | Profile | Behavior | Best For |
 |---------|----------|----------|
 | `"free"` | Always uses free models | Development, testing |
-| `"eco"` | Maximizes cost savings | Bulk processing |
+| `"eco"` | Weights cost highest | Bulk processing |
 | `"auto"` | Balances quality and cost (default) | Production workloads |
 | `"premium"` | Always uses top-tier models | Critical tasks |
 
@@ -183,7 +181,7 @@ result = client.smart_chat(
 )
 print(result.model)  # "nvidia/gpt-oss-120b"
 
-# Maximum savings mode
+# Cost-first mode
 result = client.smart_chat(
     "Summarize this article: ...",
     routing_profile="eco"
@@ -222,7 +220,7 @@ print(f"Method: {routing.method}")         # "rules"
 print(f"Reasoning: {routing.reasoning}")   # "Detected: math proof..."
 print(f"Estimated cost: ${routing.cost_estimate:.4f}")
 print(f"Baseline cost: ${routing.baseline_cost:.4f}")
-print(f"Savings: {routing.savings:.0%}")   # "97%"
+print(f"Savings: {routing.savings:.0%}")   # price estimate vs the baseline model, not a quality measure
 ```
 
 ### Async Smart Routing

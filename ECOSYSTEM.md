@@ -153,12 +153,12 @@ Built an integration? [Open an issue](https://github.com/blockrunai/awesome-bloc
 
 ## Smart Routing
 
-[ClawRouter](https://github.com/BlockRunAI/ClawRouter) — routes to cheapest capable model in <1ms, 100% local.
+[ClawRouter](https://github.com/BlockRunAI/ClawRouter) — fails closed on hard requirements, decides in <1ms, 100% local, reason attached.
 
 | Profile | Strategy | Example Models |
 |---------|----------|----------------|
 | `free` | Free models only | Nemotron 3.5 Lightning (free tier, no wallet needed) |
-| `eco` | Cheapest capable | DeepSeek, Gemini Flash Lite |
+| `eco` | Cost-first | DeepSeek, Gemini Flash Lite |
 | `auto` | Balanced cost/quality | GPT-5 Mini, Gemini Flash |
 | `premium` | Best quality | Claude Opus 5, GPT-5.6 Sol |
 

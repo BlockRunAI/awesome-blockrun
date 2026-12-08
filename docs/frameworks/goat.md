@@ -156,7 +156,7 @@ async function analyzeAndAct() {
 
   console.log('AI Analysis:', analysis.choices[0].message.content);
 
-  // Or let the bundled router pick the cheapest capable model
+  // Or let the bundled router pick a model (routed.routing.reasoning says why)
   const routed = await blockrun.smartChat('Summarize the last 24h of Base DEX volume');
   console.log(routed.model, routed.response);
 }

@@ -15,7 +15,7 @@ BlockRun is economic infrastructure for AI agents. It provides:
 - **Trading** — Franklin's built-in trading tools: live signals, paper trading, Polymarket bets, and a trade-plan gate for real money
 - **Creation** — generate images, video, music, and speech, paid per output
 - **Intelligence** — Access to 94 chat models via x402 micropayments
-- **Routing** — ClawRouter picks the cheapest capable model locally, in under 1ms
+- **Routing** — ClawRouter picks a model locally, in under 1ms, from the ones that can serve the request, and says why
 
 ### What makes BlockRun different?
 
@@ -51,7 +51,7 @@ nano-banana is the image-generation capability — Nano Banana, GPT Image, CogVi
 
 ### What is ClawRouter?
 
-ClawRouter is the open-source LLM router for autonomous agents — it classifies each request locally and routes it to the cheapest capable model in under 1ms, paying per request in USDC on Base or Solana. It ships as an OpenClaw plugin and as ports for Hermes, DeepSeek Harness, Codex and the OKX OnchainOS wallet. See [ClawRouter](../products/routing/clawrouter.md) and the [Ecosystem](ecosystem.md).
+ClawRouter is the open-source LLM router for autonomous agents — it classifies each request locally, drops every model that can't serve it, and picks among the rest in under 1ms with the reason attached, paying per request in USDC on Base or Solana. It ships as an OpenClaw plugin and as ports for Hermes, DeepSeek Harness, Codex and the OKX OnchainOS wallet. See [ClawRouter](../products/routing/clawrouter.md) and the [Ecosystem](ecosystem.md).
 
 ### What is Franklin?
 
