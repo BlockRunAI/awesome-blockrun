@@ -7,6 +7,14 @@ description: All notable changes to BlockRun — gateway endpoints, model lineup
 
 All notable changes to BlockRun, newest first — gateway endpoints, model lineup, pricing, and SDK releases.
 
+## [2026-12-08]
+
+### Changed — Mistral Large 4 price follows Mistral's list down to $0.70/$2.10
+- **`mistral/mistral-large-4`** is now **$0.70/M in · $2.10/M out, $0.07/M cached** (was $1.36 / $4.18, no cached rate). Mistral cut its list price and per-token chat is billed at the vendor's list price, so ours follows it down. On Base, Solana, Arc and api.blockrun.ai.
+- **DeepSeek V4 Pro** and **DeepSeek V4 Flash Vision** keep their prices. Their per-token rates are DeepSeek's peak-hour list rate, charged at all hours; DeepSeek's own off-peak rate is half. The price pages now say so instead of only "the vendor's list price".
+
+---
+
 ## [2026-12-06]
 
 ### Added — Kimi K3.1 Pro Fast

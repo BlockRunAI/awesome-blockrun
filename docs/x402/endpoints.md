@@ -28,7 +28,7 @@ Testnet (`testnet.blockrun.ai`, Base Sepolia) was retired on 2026-10-02; use mai
 
 All live gateways implement [x402 v2](https://x402.org). Facilitators: Coinbase CDP for Base, PayAI for Solana, Circle Gateway for `nano.blockrun.ai`.
 
-Per-token chat (`/chat/completions`, `/messages`, `/responses`) is billed at the vendor's list price with **no platform fee**, plus the flat **$0.001 / request** transaction fee. Media generation is billed at the provider's price with no markup; Live Search is a flat $0.08 per call. Flat prices quoted below already include the transaction fee; per-unit rates (per 1k characters, per second) are shown with the fee separately.
+Per-token chat (`/chat/completions`, `/messages`, `/responses`) is billed at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate) with **no platform fee**, plus the flat **$0.001 / request** transaction fee. Media generation is billed at the provider's price with no markup; Live Search is a flat $0.08 per call. Flat prices quoted below already include the transaction fee; per-unit rates (per 1k characters, per second) are shown with the fee separately.
 
 ## Discovery
 

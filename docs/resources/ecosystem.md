@@ -82,7 +82,7 @@ Projects, integrations, and partners building with BlockRun and x402. Every row 
 
 | Product | Endpoint | Pricing | Status |
 |---------|----------|---------|--------|
-| **LLM Chat** | `/api/v1/chat/completions` | Per token (vendor list price, no platform fee) + $0.001/request | ✅ Live |
+| **LLM Chat** | `/api/v1/chat/completions` | Per token (vendor list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate), no platform fee) + $0.001/request | ✅ Live |
 | **Anthropic-Compat** | `/api/v1/messages` | Per token + $0.001/request | ✅ Live |
 | **Responses API** | `/api/v1/responses` | Per token + $0.001/request | ✅ Live |
 | **Image Generation** | `/api/v1/images/generations` | from about $0.016/image | ✅ Live |
@@ -111,7 +111,7 @@ Projects, integrations, and partners building with BlockRun and x402. Every row 
 | **Pricing** | `/api/pricing` | Free | ✅ Live |
 | **Balance** | `/api/v1/balance` | Free | ✅ Live |
 
-Per-token chat is billed at the vendor's list price with **no platform fee**, and media at the provider's price with no markup, plus the flat $0.001 transaction fee. Live Search is a flat price per call. See [Pricing](../products/intelligence/pricing.md) and the full [x402 endpoint catalog](../x402/endpoints.md).
+Per-token chat is billed at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate) with **no platform fee**, and media at the provider's price with no markup, plus the flat $0.001 transaction fee. Live Search is a flat price per call. See [Pricing](../products/intelligence/pricing.md) and the full [x402 endpoint catalog](../x402/endpoints.md).
 
 ## Framework Integrations
 

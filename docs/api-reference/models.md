@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 125 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, no platform fee, $0.001 per call.
+description: List and price 125 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -71,7 +71,7 @@ Only models that are currently available are returned. Chat rows also carry `ava
 **91 chat / LLM models** are publicly listed on mainnet, plus **14 image**, **7 video**, **4 music**, **4 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
 :::
 
-All prices shown are the vendor's list rates, with no platform fee on chat and no markup on media. Each paid call adds the flat $0.001/request transaction fee. Live Search is a flat per-call price (see [Search](search.md)).
+All prices shown are the vendor's list rates (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate), with no platform fee on chat and no markup on media. Each paid call adds the flat $0.001/request transaction fee. Live Search is a flat per-call price (see [Search](search.md)).
 
 ### OpenAI GPT-6 Family
 
@@ -218,6 +218,8 @@ Grok bills a **long-context tier** at 2x the rates above once a request's prompt
 | `deepseek/deepseek-chat` | DeepSeek Chat (V4.1 Flash) — compatibility id, same model as `deepseek/deepseek-v4.1-flash` | $0.14/M | $0.28/M | 1M |
 | `deepseek/deepseek-reasoner` | DeepSeek Reasoner (V4.1 Flash) — same model with thinking on | $0.14/M | $0.28/M | 1M |
 
+DeepSeek V4 Pro and DeepSeek V4 Flash Vision are priced at DeepSeek's peak-hour list rate at all hours; DeepSeek's own off-peak rate is half.
+
 ### Z.AI
 
 | Model ID | Name | Input Price | Output Price | Context |
@@ -271,7 +273,7 @@ K3.1 Pro is the current flagship — Moonshot's post-trained successor to K3, bu
 
 | Model ID | Name | Input Price | Output Price | Context |
 |----------|------|-------------|--------------|---------|
-| `mistral/mistral-large-4` | Mistral Large 4 (reasoning, image input) | $1.36/M | $4.18/M | 512K |
+| `mistral/mistral-large-4` | Mistral Large 4 (reasoning, image input) | $0.70/M | $2.10/M | 512K |
 
 ### Xiaomi
 

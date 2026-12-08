@@ -177,7 +177,7 @@ Account API and wallet gateways have separate authentication and billing:
 | **Base** | `blockrun.ai` | USDC | ✅ Live (<!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> models) |
 | **Polygon / Arbitrum / Optimism / Unichain** | `nano.blockrun.ai` | USDC via Circle Gateway (gas-free, batched) | ✅ Live |
 
-**Payment protocol:** x402 (HTTP 402 "Payment Required") — wallet signs payment, no accounts or API keys needed. Per-token chat is billed at the vendor's list price with no platform fee, and media at the provider's price with no markup, plus a flat $0.001 transaction fee per request; Live Search is a flat price per call.
+**Payment protocol:** x402 (HTTP 402 "Payment Required") — wallet signs payment, no accounts or API keys needed. Per-token chat is billed at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate) with no platform fee, and media at the provider's price with no markup, plus a flat $0.001 transaction fee per request; Live Search is a flat price per call.
 
 **Account registration is open:** [user.blockrun.ai](https://user.blockrun.ai). Manage [API keys](https://user.blockrun.ai/dashboard/keys) and [credits](https://user.blockrun.ai/dashboard/credits) in the dashboard. See the dashboard for account pricing and usage.
 
@@ -466,7 +466,7 @@ BlockRun is agent-native — it supports account API keys as well as wallet sign
 The x402 protocol is an HTTP-native payment standard based on HTTP status code 402 ("Payment Required"). It allows any HTTP request to include a cryptographic USDC payment, enabling machine-to-machine payments without accounts, credit cards, or identity verification. BlockRun is a leading implementation of x402.
 
 ### How much does BlockRun cost?
-BlockRun uses pay-per-request pricing with no subscriptions. Per-token chat is billed at the vendor's list price with no platform fee, and media at the provider's price with no markup, plus a flat $0.001 transaction fee per request; Live Search is a flat price per call. Prices start at $0.002 per request for the cheapest data endpoints. $5 in USDC is enough for thousands of requests.
+BlockRun uses pay-per-request pricing with no subscriptions. Per-token chat is billed at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate) with no platform fee, and media at the provider's price with no markup, plus a flat $0.001 transaction fee per request; Live Search is a flat price per call. Prices start at $0.002 per request for the cheapest data endpoints. $5 in USDC is enough for thousands of requests.
 
 ---
 
