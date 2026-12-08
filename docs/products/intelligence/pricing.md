@@ -5,7 +5,7 @@ description: BlockRun Intelligence pricing — token prices at the vendor's list
 
 # Intelligence Pricing
 
-Per-token chat is billed at **the vendor's list price, with no platform fee**. The 402 quotes input plus output at your `max_tokens`. An `exact` payment settles that quote, so set `max_tokens` to what you need. Pay with `upto` (Base) or batch settlement (Solana) and you are charged only the tokens produced. See [How the quote is computed](../../api-reference/chat-completions.md#payment-required-402).
+Per-token chat is billed at **the vendor's list price, with no platform fee** (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate). The 402 quotes input plus output at your `max_tokens`. An `exact` payment settles that quote, so set `max_tokens` to what you need. Pay with `upto` (Base) or batch settlement (Solana) and you are charged only the tokens produced. See [How the quote is computed](../../api-reference/chat-completions.md#payment-required-402).
 
 ## Pricing Formula
 
@@ -15,7 +15,7 @@ Your cost = Provider list price    (per-token chat; on exact: input + your
               + $0.001 / request     (flat x402 transaction fee)
 ```
 
-The per-token rates on this page, `/api/pricing` and `/v1/models` are the vendor's list price, and that is what you pay: `chatPlatformFeePercent` and `platform_fee_percent` are 0. Media generation is billed at the provider's price with no markup. The flat $0.001 per-request fee covers:
+The per-token rates on this page, `/api/pricing` and `/v1/models` are the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate), and that is what you pay: `chatPlatformFeePercent` and `platform_fee_percent` are 0. Media generation is billed at the provider's price with no markup. The flat $0.001 per-request fee covers:
 - x402 settlement infrastructure
 - Smart routing and reliability
 - No API key management
@@ -191,7 +191,7 @@ Qwen3.7 Plus reprices to $0.96 in · $3.84 out from 256K prompt tokens; Qwen3.7 
 
 | Model | Input (per 1M) | Output (per 1M) | Cached input (per 1M) |
 |-------|----------------|-----------------|-----------------------|
-| Mistral Large 4 | $1.36 | $4.18 | — |
+| Mistral Large 4 | $0.70 | $2.10 | $0.07 |
 
 ### DeepSeek
 
@@ -202,6 +202,8 @@ Qwen3.7 Plus reprices to $0.96 in · $3.84 out from 256K prompt tokens; Qwen3.7 
 | DeepSeek Reasoner (V4.1 Flash, thinking on) | $0.14 | $0.28 | $0.006 |
 | DeepSeek V4 Flash Vision (image input) | $0.30 | $1.20 | $0.007 |
 | DeepSeek V4 Pro | $1.32 | $3.96 | $0.21 |
+
+DeepSeek V4 Flash Vision and DeepSeek V4 Pro are priced at DeepSeek's peak-hour list rate at all hours (DeepSeek's own off-peak rate is half), and their cached-input rate is ours, above DeepSeek's. DeepSeek's peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday. The V4.1 Flash rows sell below DeepSeek's own off-peak rate.
 
 ### Free Tier (9 models)
 
@@ -344,8 +346,9 @@ Shorter prompts = fewer input tokens = lower cost.
 - **No overage charges**
 - **No rate limit fees**
 
-The rates on this page are the providers' own published prices, and that is
-what you pay: no platform fee on chat and no markup on media, only the flat
+The rates on this page are the providers' own published prices (for DeepSeek
+V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate, and our own
+cached-input rate), and that is what you pay: no platform fee on chat and no markup on media, only the flat
 $0.001 transaction fee per request.
 
 ## Payment Details
