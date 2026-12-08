@@ -133,7 +133,7 @@ def smart_route(task: str, importance: str) -> str:
     elif importance == "medium":
         model = "anthropic/claude-haiku-4.5"  # $1.00/M
     else:
-        model = "deepseek/deepseek-chat"  # $0.14/M
+        model = "deepseek/deepseek-chat"  # $0.093/M
 
     return client.chat(model, task)
 ```
@@ -192,7 +192,7 @@ results = asyncio.run(process_batch(my_items))
 
 ### Cost-Optimized
 - `google/gemini-2.5-flash-lite` — Best value ($0.10/$0.40 per 1M)
-- `deepseek/deepseek-chat` — Great value ($0.14/$0.28 per 1M)
+- `deepseek/deepseek-chat` — Great value ($0.093/$0.186 per 1M)
 - `nvidia/nemotron-3.5-lightning` — Free (open-weight)
 
 ### Quality-Optimized
@@ -213,7 +213,7 @@ Example costs per 1M tokens:
 
 | Model | Input | Output |
 |-------|-------|--------|
-| `deepseek/deepseek-chat` | $0.14 | $0.28 |
+| `deepseek/deepseek-chat` | $0.093 | $0.186 |
 | `openai/gpt-5.4` | $2.50 | $15.00 |
 | `anthropic/claude-opus-5.5` | $4.00 | $20.00 |
 

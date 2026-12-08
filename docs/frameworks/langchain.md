@@ -201,7 +201,7 @@ analysis = analysis_chain.invoke({"text": summary})
 # Use model routing based on task complexity
 def get_model_for_task(task_type: str) -> str:
     if task_type == "simple":
-        return "deepseek/deepseek-chat"  # $0.14/M input tokens
+        return "deepseek/deepseek-chat"  # $0.093/M input tokens
     elif task_type == "complex":
         return "openai/gpt-5.4"  # $2.50/M input tokens
     elif task_type == "reasoning":
@@ -269,7 +269,7 @@ Same as the BlockRun API — no markup on top of the gateway price. Live prices 
 | Model | Cost |
 |-------|------|
 | `openai/gpt-4o` | $2.50 / $10.00 |
-| `deepseek/deepseek-chat` | $0.14 / $0.28 |
+| `deepseek/deepseek-chat` | $0.093 / $0.186 |
 | `anthropic/claude-sonnet-4.6` | $3.00 / $15.00 |
 
 See [Intelligence Pricing](../products/intelligence/pricing.md).

@@ -211,7 +211,7 @@ Full list in [Skills](../mcp/skills.md). [Trading](../products/trading/overview.
 
 ## Pricing
 
-- **Intelligence:** Vendor list price on chat tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate) with no platform fee, plus $0.001 per request (no subscriptions)
+- **Intelligence:** Vendor list price on chat tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list) with no platform fee, plus $0.001 per request (no subscriptions)
 - **Images:** from about $0.016 per image
 - **Free tier:** `mode:"free"` chat, DEX data, crypto/FX/commodity prices, model list, Polymarket reads — $0
 - **Trading tools:** Built into Franklin, free and open source — you pay only for the data they buy

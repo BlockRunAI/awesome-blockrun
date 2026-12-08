@@ -82,7 +82,7 @@ Projects, integrations, and partners building with BlockRun and x402. Every row 
 
 | Product | Endpoint | Pricing | Status |
 |---------|----------|---------|--------|
-| **LLM Chat** | `/api/v1/chat/completions` | Per token (vendor list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate), no platform fee) + $0.001/request | ✅ Live |
+| **LLM Chat** | `/api/v1/chat/completions` | Per token (vendor list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list), no platform fee) + $0.001/request | ✅ Live |
 | **Anthropic-Compat** | `/api/v1/messages` | Per token + $0.001/request | ✅ Live |
 | **Responses API** | `/api/v1/responses` | Per token + $0.001/request | ✅ Live |
 | **Image Generation** | `/api/v1/images/generations` | from about $0.016/image | ✅ Live |
@@ -111,7 +111,7 @@ Projects, integrations, and partners building with BlockRun and x402. Every row 
 | **Pricing** | `/api/pricing` | Free | ✅ Live |
 | **Balance** | `/api/v1/balance` | Free | ✅ Live |
 
-Per-token chat is billed at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate) with **no platform fee**, and media at the provider's price with no markup, plus the flat $0.001 transaction fee. Live Search is a flat price per call. See [Pricing](../products/intelligence/pricing.md) and the full [x402 endpoint catalog](../x402/endpoints.md).
+Per-token chat is billed at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list) with **no platform fee**, and media at the provider's price with no markup, plus the flat $0.001 transaction fee. Live Search is a flat price per call. See [Pricing](../products/intelligence/pricing.md) and the full [x402 endpoint catalog](../x402/endpoints.md).
 
 ## Framework Integrations
 
@@ -186,7 +186,7 @@ BlockRun routes to these providers via x402:
 | OpenAI | GPT-6 Astra, GPT-6 Sol, GPT-6 Luna, GPT-5.6 Sol, GPT-5.5, GPT-5.4, GPT-5.4 Pro, GPT-5.2 | $0.10–$30.00 / $0.50–$180.00 |
 | Anthropic | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 4.5 | $1.00–$10.00 / $5.00–$50.00 |
 | Google | Gemini 3.1 Pro, Gemini 3.5 Flash | $1.50–$2.00 / $9.00–$12.00 |
-| DeepSeek | DeepSeek Chat (V4.1 Flash), DeepSeek Reasoner (V4.1 Flash), DeepSeek V4 Flash Vision, DeepSeek V4 Pro | $0.14–$1.32 / $0.28–$3.96 |
+| DeepSeek | DeepSeek Chat (V4.1 Flash), DeepSeek Reasoner (V4.1 Flash), DeepSeek V4 Flash Vision, DeepSeek V4 Pro | $0.093–$1.32 / $0.186–$3.96 |
 | xAI | Grok 4.7, Grok 4.6, Grok 4.5, Grok 4.3, Grok Build 0.1 | $1.00–$2.00 / $2.00–$6.00 |
 | Z.AI | GLM-5.2 (1M context), GLM-5.1, GLM-5, GLM-5 Turbo | $1.00–$1.40 / $3.20–$4.40 |
 | Moonshot | Kimi K3.1 Pro (1M context, image + text input) | $2.00 / $10.00 |

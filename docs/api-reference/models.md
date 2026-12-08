@@ -71,7 +71,7 @@ Only models that are currently available are returned. Chat rows also carry `ava
 **91 chat / LLM models** are publicly listed on mainnet, plus **14 image**, **7 video**, **4 music**, **4 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
 :::
 
-All prices shown are the vendor's list rates (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate), with no platform fee on chat and no markup on media. Each paid call adds the flat $0.001/request transaction fee. Live Search is a flat per-call price (see [Search](search.md)).
+All prices shown are the vendor's list rates (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list), with no platform fee on chat and no markup on media. Each paid call adds the flat $0.001/request transaction fee. Live Search is a flat per-call price (see [Search](search.md)).
 
 ### OpenAI GPT-6 Family
 
@@ -214,11 +214,11 @@ Grok bills a **long-context tier** at 2x the rates above once a request's prompt
 |----------|------|-------------|--------------|---------|
 | `deepseek/deepseek-v4-pro` | DeepSeek V4 Pro | $1.32/M | $3.96/M | 1M |
 | `deepseek/deepseek-v4-flash-vision-exp` | DeepSeek V4 Flash Vision (image input) | $0.30/M | $1.20/M | 1M |
-| `deepseek/deepseek-v4.1-flash` | DeepSeek V4.1 Flash (non-thinking) | $0.14/M | $0.28/M | 1M |
-| `deepseek/deepseek-chat` | DeepSeek Chat (V4.1 Flash) — compatibility id, same model as `deepseek/deepseek-v4.1-flash` | $0.14/M | $0.28/M | 1M |
-| `deepseek/deepseek-reasoner` | DeepSeek Reasoner (V4.1 Flash) — same model with thinking on | $0.14/M | $0.28/M | 1M |
+| `deepseek/deepseek-v4.1-flash` | DeepSeek V4.1 Flash (non-thinking) | $0.093/M | $0.186/M | 1M |
+| `deepseek/deepseek-chat` | DeepSeek Chat (V4.1 Flash) — compatibility id, same model as `deepseek/deepseek-v4.1-flash` | $0.093/M | $0.186/M | 1M |
+| `deepseek/deepseek-reasoner` | DeepSeek Reasoner (V4.1 Flash) — same model with thinking on | $0.093/M | $0.186/M | 1M |
 
-DeepSeek V4 Pro and DeepSeek V4 Flash Vision are priced at DeepSeek's peak-hour list rate at all hours; DeepSeek's own off-peak rate is half.
+DeepSeek V4 Pro and DeepSeek V4 Flash Vision are priced at DeepSeek's peak-hour list rate at all hours; DeepSeek's own off-peak rate is half. The three V4.1 Flash ids are a BlockRun promotional price, below DeepSeek's list.
 
 ### Z.AI
 
