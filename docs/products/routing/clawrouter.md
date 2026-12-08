@@ -210,7 +210,7 @@ Curated primaries per tier and profile (prices are input/output $/M tokens from 
 | **SIMPLE** | nemotron-3.5-lightning (**FREE**) | gemini-2.5-flash ($0.30/$2.50) | gemini-3.5-flash ($1.50/$9.00) | gpt-4o-mini ($0.15/$0.60) |
 | **MEDIUM** | glm-5.3-flash ($0.15/$0.50) | gemini-3.5-flash ($1.50/$9.00) | gpt-5.3-codex ($1.75/$14.00) | gpt-5-mini ($0.25/$2.00) |
 | **COMPLEX** | glm-5.3-flash ($0.15/$0.50) | gemini-3.1-pro ($2/$12) | claude-fable-5 ($10/$50) | claude-sonnet-5 ($2/$10) |
-| **REASONING** | deepseek-reasoner ($0.14/$0.28) | deepseek-reasoner ($0.14/$0.28) | claude-sonnet-5 ($2/$10) | claude-sonnet-5 ($2/$10) |
+| **REASONING** | deepseek-reasoner ($0.093/$0.186) | deepseek-reasoner ($0.093/$0.186) | claude-sonnet-5 ($2/$10) | claude-sonnet-5 ($2/$10) |
 
 Every primary in this table is listed on `GET /api/v1/models`.
 ‡ Not a profile you pick — auto-selected in any profile when the turn actually needs its attached tools; prefers models that keep going instead of stopping to ask. Force or disable with `routing.overrides.agenticMode`.

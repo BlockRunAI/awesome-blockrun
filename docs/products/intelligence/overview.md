@@ -21,7 +21,7 @@ No API keys. No monthly bills. Just usage-based payments in USDC.
 
 ## Available Models
 
-Vendor list rates per 1M tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate). Per-token chat is billed at that rate with no platform fee, plus the flat $0.001/request transaction fee. See [Pricing](pricing.md).
+Vendor list rates per 1M tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list). Per-token chat is billed at that rate with no platform fee, plus the flat $0.001/request transaction fee. See [Pricing](pricing.md).
 
 ### OpenAI
 | Model | Input | Output |
@@ -104,8 +104,8 @@ Vendor list rates per 1M tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pr
 ### DeepSeek
 | Model | Input | Output |
 |-------|-------|--------|
-| DeepSeek V4.1 Flash | $0.14/M | $0.28/M |
-| DeepSeek Chat / Reasoner (V4.1 Flash, compatibility ids) | $0.14/M | $0.28/M |
+| DeepSeek V4.1 Flash | $0.093/M | $0.186/M |
+| DeepSeek Chat / Reasoner (V4.1 Flash, compatibility ids) | $0.093/M | $0.186/M |
 | DeepSeek V4 Pro | $1.32/M | $3.96/M |
 
 ### Free tier
@@ -121,7 +121,7 @@ See [Pricing](pricing.md) for complete list and calculator.
 Your cost = Vendor list price* + $0.001 per request
 ```
 
-\* For DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate, charged at all hours.
+\* For DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate, charged at all hours. For DeepSeek V4.1 Flash (and its `deepseek-chat` and `deepseek-reasoner` ids), a BlockRun promotional price below DeepSeek's list.
 
 The 402 quotes input plus output at your `max_tokens`. An `exact` payment settles that quote, so set `max_tokens` to what you need. Pay with `upto` (Base) or batch settlement (Solana) and you are charged only the tokens produced.
 

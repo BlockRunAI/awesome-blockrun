@@ -133,7 +133,7 @@ Real-time prediction market data powered by Predexon:
 | **OpenAI** | GPT-6 Astra / Sol / Luna, GPT-5.6 Sol / Sol Pro / Terra / Terra Pro / Luna / Luna Pro, GPT-5.5, GPT-5.5 Pro, GPT-5.4, GPT-5.4 Pro, GPT-5.4 Mini, GPT-5.4 Nano, GPT-5.3 Codex, GPT-5.2, GPT-5.2 Pro, GPT-5.1, GPT-5 Mini, ChatGPT Instant, GPT-4.1 / Mini / Nano, GPT-4o / Mini, o3 | $0.10–$30.00 / $0.40–$180.00 |
 | **Anthropic** | Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5, Claude Haiku 4.5 | $1.00–$10.00 / $5.00–$50.00 |
 | **Google** | Gemini 3.6 Flash, Gemini 3.5 Flash Lite, Gemini 3.1 Pro, Gemini 3.1 Flash Lite, Gemini 3 Flash Preview, Gemini 2.5 Flash Lite | $0.10–$2.00 / $0.40–$12.00 |
-| **DeepSeek** | DeepSeek V4 Flash Chat, DeepSeek V4 Flash Reasoner, DeepSeek V4 Flash Vision, DeepSeek V4 Pro | $0.14–$1.32 / $0.28–$3.96 |
+| **DeepSeek** | DeepSeek V4 Flash Chat, DeepSeek V4 Flash Reasoner, DeepSeek V4 Flash Vision, DeepSeek V4 Pro | $0.093–$1.32 / $0.186–$3.96 |
 | **xAI** | Grok 4.7, Grok 4.6, Grok 4.5, Grok 4.3, Grok Build 0.1 | $1.00–$2.00 / $2.00–$6.00 |
 | **Z.AI** | GLM-5.3, GLM-5.3 Flash, GLM-5.2, GLM-5.1, GLM-5, GLM-5 Turbo | $0.15–$1.40 / $0.50–$4.40 |
 | **Moonshot** | Kimi K3.1 Pro (1M context, vision, reasoning) | $2.00 / $10.00 |
@@ -147,7 +147,7 @@ Real-time prediction market data powered by Predexon:
 | Model | Price (input/output per 1M) |
 |-------|---------------------------|
 | OpenAI o3 | $2.00 / $8.00 |
-| DeepSeek V4 Flash Reasoner | $0.14 / $0.28 |
+| DeepSeek V4 Flash Reasoner | $0.093 / $0.186 |
 
 ### Image Generation
 
@@ -177,7 +177,7 @@ Account API and wallet gateways have separate authentication and billing:
 | **Base** | `blockrun.ai` | USDC | ✅ Live (<!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> models) |
 | **Polygon / Arbitrum / Optimism / Unichain** | `nano.blockrun.ai` | USDC via Circle Gateway (gas-free, batched) | ✅ Live |
 
-**Payment protocol:** x402 (HTTP 402 "Payment Required") — wallet signs payment, no accounts or API keys needed. Per-token chat is billed at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate) with no platform fee, and media at the provider's price with no markup, plus a flat $0.001 transaction fee per request; Live Search is a flat price per call.
+**Payment protocol:** x402 (HTTP 402 "Payment Required") — wallet signs payment, no accounts or API keys needed. Per-token chat is billed at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list) with no platform fee, and media at the provider's price with no markup, plus a flat $0.001 transaction fee per request; Live Search is a flat price per call.
 
 **Account registration is open:** [user.blockrun.ai](https://user.blockrun.ai). Manage [API keys](https://user.blockrun.ai/dashboard/keys) and [credits](https://user.blockrun.ai/dashboard/credits) in the dashboard. See the dashboard for account pricing and usage.
 
@@ -466,7 +466,7 @@ BlockRun is agent-native — it supports account API keys as well as wallet sign
 The x402 protocol is an HTTP-native payment standard based on HTTP status code 402 ("Payment Required"). It allows any HTTP request to include a cryptographic USDC payment, enabling machine-to-machine payments without accounts, credit cards, or identity verification. BlockRun is a leading implementation of x402.
 
 ### How much does BlockRun cost?
-BlockRun uses pay-per-request pricing with no subscriptions. Per-token chat is billed at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate) with no platform fee, and media at the provider's price with no markup, plus a flat $0.001 transaction fee per request; Live Search is a flat price per call. Prices start at $0.002 per request for the cheapest data endpoints. $5 in USDC is enough for thousands of requests.
+BlockRun uses pay-per-request pricing with no subscriptions. Per-token chat is billed at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list) with no platform fee, and media at the provider's price with no markup, plus a flat $0.001 transaction fee per request; Live Search is a flat price per call. Prices start at $0.002 per request for the cheapest data endpoints. $5 in USDC is enough for thousands of requests.
 
 ---
 

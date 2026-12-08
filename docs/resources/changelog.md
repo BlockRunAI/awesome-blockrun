@@ -13,6 +13,10 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 - **`mistral/mistral-large-4`** is now **$0.70/M in · $2.10/M out, $0.07/M cached** (was $1.36 / $4.18, no cached rate). Mistral cut its list price and per-token chat is billed at the vendor's list price, so ours follows it down. On Base, Solana, Arc and api.blockrun.ai.
 - **DeepSeek V4 Pro** and **DeepSeek V4 Flash Vision** keep their prices. Their per-token rates are DeepSeek's peak-hour list rate, charged at all hours; DeepSeek's own off-peak rate is half. The price pages now say so instead of only "the vendor's list price".
 
+### Changed — DeepSeek V4.1 Flash price cut
+- **`deepseek/deepseek-v4.1-flash`**, **`deepseek/deepseek-chat`** and **`deepseek/deepseek-reasoner`** now cost **$0.093/M in · $0.186/M out**, down from $0.14 / $0.28. Cached input is **$0.005/M**, down from $0.006. This is a promotional price with no end date announced yet.
+- **`deepseek/deepseek-reasoner`** no longer falls back to `deepseek/deepseek-v4-pro`. If V4.1 Flash cannot be served, the call returns an error, the same as `deepseek-chat` and `deepseek-v4.1-flash`.
+
 ---
 
 ## [2026-12-06]

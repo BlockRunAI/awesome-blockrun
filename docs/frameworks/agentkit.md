@@ -209,7 +209,7 @@ AgentKit handles gas fees for transactions. BlockRun handles AI costs.
 ```python
 # Use cheap models for routine analysis
 routine_analysis = blockrun.chat(
-    "deepseek/deepseek-chat",  # $0.14/M input tokens
+    "deepseek/deepseek-chat",  # $0.093/M input tokens
     "Quick market check..."
 )
 

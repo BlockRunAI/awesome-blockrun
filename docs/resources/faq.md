@@ -30,7 +30,7 @@ BlockRun is economic infrastructure for AI agents. It provides:
 
 - **Trading (Franklin):** Free and open source — you pay only for the market data and models the tools use
 - **Creation:** Pay-per-use — images from about $0.016, video from $0.05/sec, music $0.0025/s (ElevenLabs) or $0.041–$0.20 per track (Lyria, MiniMax), text-to-speech $0.04–0.08 per 1k chars (Seed Audio $0.003 per second of audio)
-- **Intelligence:** Vendor list price on per-token chat (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate) with **no platform fee**, plus a flat $0.001 transaction fee per request. Media is billed at the provider's price with no markup; Live Search is a flat price per call.
+- **Intelligence:** Vendor list price on per-token chat (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list) with **no platform fee**, plus a flat $0.001 transaction fee per request. Media is billed at the provider's price with no markup; Live Search is a flat price per call.
 - **Free tier:** 9 free chat, reasoning and vision models with no per-token charge
 
 ## Products
@@ -115,7 +115,7 @@ No. Franklin's trading tools are free and open source. You pay only for the paid
 
 ### Is there a per-request fee?
 
-Yes — a flat $0.001 transaction fee on every paid call, which covers on-chain settlement. There is no platform fee on top of the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate).
+Yes — a flat $0.001 transaction fee on every paid call, which covers on-chain settlement. There is no platform fee on top of the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list).
 
 ## Technical
 
