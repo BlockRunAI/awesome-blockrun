@@ -33,7 +33,7 @@ Vendor list rates per 1M tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pr
 | GPT-6.1 Terra | $1.00/M | $5.00/M |
 | GPT-6 Sol | $2.00/M | $10.00/M |
 | GPT-6 Luna | $0.10/M | $0.50/M |
-| GPT-5.6 Sol | $4.00/M | $20.00/M |
+| GPT-5.6 Sol | $5.00/M | $30.00/M |
 | GPT-5.5 | $5.00/M | $30.00/M |
 | GPT-5.4 | $2.50/M | $15.00/M |
 | GPT-5.4 Pro | $30.00/M | $180.00/M |

@@ -57,8 +57,8 @@ How the cached rate reaches an x402 payment depends on the scheme the client sig
 | GPT-6.1 Terra | $1.00 | $5.00 | $0.05 |
 | GPT-6 Sol | $2.00 | $10.00 | $0.20 |
 | GPT-6 Luna | $0.10 | $0.50 | $0.01 |
-| GPT-5.6 Sol | $4.00 | $20.00 | $0.40 |
-| GPT-5.6 Sol Pro | $4.00 | $20.00 | $0.40 |
+| GPT-5.6 Sol | $5.00 | $30.00 | $0.50 |
+| GPT-5.6 Sol Pro | $5.00 | $30.00 | $0.50 |
 | GPT-5.6 Terra | $2.00 | $12.00 | $0.20 |
 | GPT-5.6 Terra Pro | $2.00 | $12.00 | $0.20 |
 | GPT-5.6 Luna | $0.20 | $1.20 | $0.02 |
