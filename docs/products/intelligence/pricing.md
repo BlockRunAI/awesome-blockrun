@@ -1,6 +1,6 @@
 ---
 title: Intelligence Pricing
-description: BlockRun Intelligence pricing — token prices at the vendor's list price with no platform fee, a full price list, image rates, and a free tier of 9 models.
+description: BlockRun Intelligence pricing — token prices with no platform fee, a full price list, image rates, and a free tier of 9 models.
 ---
 
 # Intelligence Pricing
@@ -10,10 +10,12 @@ Per-token chat is billed at **the vendor's list price, with no platform fee** (f
 ## Pricing Formula
 
 ```
-Your cost = Provider list price    (per-token chat; on exact: input + your
+Your cost = Provider list price*   (per-token chat; on exact: input + your
                                      full max_tokens)
               + $0.001 / request     (flat x402 transaction fee)
 ```
+
+\* For DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate, charged at all hours.
 
 The per-token rates on this page, `/api/pricing` and `/v1/models` are the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate), and that is what you pay: `chatPlatformFeePercent` and `platform_fee_percent` are 0. Media generation is billed at the provider's price with no markup. The flat $0.001 per-request fee covers:
 - x402 settlement infrastructure
@@ -261,7 +263,7 @@ Paying per call adds the $0.001 per-call fee to the quoted token cost, and a Gem
 | Anthropic Claude Sonnet 4.6 | $3.00/$15.00 | $3.00/$15.00 | 0% platform fee, +$0.001/request |
 | DeepSeek V4.1 Flash | $0.14/$0.28 | $0.14/$0.28 | 0% platform fee, +$0.001/request |
 
-Chat is billed at the provider's list rate, plus only a flat $0.001 transaction fee per request, and you get:
+Chat is billed at the provider's list rate (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate), plus only a flat $0.001 transaction fee per request, and you get:
 - No API key management
 - No monthly invoices
 - No prepaid credits
