@@ -38,7 +38,7 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 ### Added — Kimi K3.1 Pro Fast
 - **`moonshot/kimi-k3.1-pro-fast`** ($4.00/M in · $20.00/M out, $0.20/M cached, **1M context**, image + text input, returns `reasoning_content`) — the same Kimi K3.1 Pro on Moonshot's highspeed endpoint. In our test, 600 output tokens took 3 to 4 seconds against 24 on the standard endpoint.
 - It only runs on the fast endpoint. If that endpoint is down, the call fails instead of being served slowly at the fast price. `moonshot/kimi-k3.1-pro` is unchanged at $2.00 / $10.00.
-- Visible model counts go up by one: 94 chat models, 125 in total.
+- Visible model counts go up by one. Visible chat models are now **94**; total catalog **125**.
 
 ## [2026-12-04]
 
