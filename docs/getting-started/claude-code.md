@@ -1,6 +1,6 @@
 ---
 title: Claude Code Users
-description: Install BlockRun MCP in Claude Code, fund a wallet with USDC on Base or Solana, and give your agent 89 models, images, and live data.
+description: Install BlockRun MCP in Claude Code, fund a wallet with USDC on Base or Solana, and give your agent 92 models, images, and live data.
 ---
 
 # Claude Code Users
@@ -65,7 +65,7 @@ blockrun_wallet action:"setup"
 Then send USDC (SPL) on the **Solana** network (Coinbase → pick "Solana", or Phantom/Solflare/Backpack). Switch back with `blockrun_wallet action:"chain" chain:"base"`.
 
 :::info
-Music, speech, the Modal sandbox, DeFi data, paid RealFace, and native Anthropic (`claude-*`) settle on Base only. Image and video generation pay on either chain.
+DeFi data, the Modal sandbox, and native Anthropic (`claude-*`) calls with `thinking` settle on Base only; everything else pays on either chain.
 :::
 
 ## What You Can Do Now
@@ -96,7 +96,7 @@ Claude routes to the model you name — or picks one by intent with `mode:"fast"
 Generate a logo for a crypto trading bot
 ```
 
-Claude calls `blockrun_image` — models include `google/nano-banana`, `google/nano-banana-pro`, `openai/gpt-image-2`, `xai/grok-imagine-image`, `zai/cogview-4`, and `bytedance/seedream-5-pro`; edits (img2img, inpaint, fusion) too. From about $0.017 per image. Install the `image-prompting` skill for text-accurate prompts (see [Skills](../mcp/skills.md)).
+Claude calls `blockrun_image` — models include `google/nano-banana`, `google/nano-banana-pro`, `openai/gpt-image-2`, `xai/grok-imagine-image`, `zai/cogview-4`, and `bytedance/seedream-5-pro`; edits (img2img, inpaint, fusion) too. From about $0.016 per image. Install the `image-prompting` skill for text-accurate prompts (see [Skills](../mcp/skills.md)).
 
 ### Video, Music, and Speech
 
@@ -106,7 +106,7 @@ Compose a lo-fi hip-hop track for a coding stream
 Speak this paragraph with the sarah voice
 ```
 
-`blockrun_video` and `blockrun_music` are async and payment-on-completion — if a job fails or times out you are not charged.
+`blockrun_video` and `blockrun_music` run as background jobs: a call waits up to `wait_seconds` (default 50), then returns a `job_id` — collect it with `blockrun_jobs`, never by re-running the tool. On Base and Arc (and on Solana for video) a failed job is not charged; Solana music and the account rail bill when the gateway accepts the job.
 
 ### Live Web Search and Research
 
@@ -211,8 +211,8 @@ Full list in [Skills](../mcp/skills.md). [Trading](../products/trading/overview.
 
 ## Pricing
 
-- **Intelligence:** Vendor list price plus a 5% platform fee on chat tokens, plus $0.001 per request (no subscriptions)
-- **Images:** from about $0.017 per image
+- **Intelligence:** Vendor list price on chat tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list) with no platform fee, plus $0.001 per request (no subscriptions)
+- **Images:** from about $0.016 per image
 - **Free tier:** `mode:"free"` chat, DEX data, crypto/FX/commodity prices, model list, Polymarket reads — $0
 - **Trading tools:** Built into Franklin, free and open source — you pay only for the data they buy
 
@@ -264,7 +264,7 @@ For more help, see [MCP Troubleshooting](../mcp/troubleshooting.md).
 ::::cards
 
 :::card{title="Browse the MCP tools" href="../mcp/blockrun-mcp.md" icon="Boxes"}
-The full list of 19 `blockrun_*` tools — chat, image, video, search, markets, Polymarket trading, RPC, and more.
+The full list of 21 `blockrun_*` tools — chat, image, video, search, markets, Polymarket trading, RPC, and more.
 :::
 
 :::card{title="Generate images" href="../products/creation/nano-banana.md" icon="Image"}
@@ -272,7 +272,7 @@ Create images via micropayments with `blockrun_image`.
 :::
 
 :::card{title="Explore all models" href="../products/intelligence/overview.md" icon="Brain"}
-89 LLMs with live pricing, plus smart routing to cut costs automatically.
+92 LLMs with live pricing, plus smart routing to cut costs automatically.
 :::
 
 ::::

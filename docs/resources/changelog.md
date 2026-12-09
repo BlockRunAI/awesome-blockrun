@@ -13,7 +13,66 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 - **`openai/o3`** — OpenAI shut it down on December 11, 2026. Calls to it (and bare `o3`) now go to **`openai/gpt-5.4-mini`** on chat, messages and responses, like the rest of the o-series, and are quoted and billed at GPT-5.4 Mini's $0.75/M in · $4.50/M out instead of $2.00/$8.00.
 - **`openai/gpt-5-mini`** — shut down the same day. Calls now go to **`openai/gpt-5.6-luna`** at $0.20/M in · $1.20/M out instead of $0.25/$2.00, with a 1M context window and image input.
 - **`openai/gpt-5-nano`** — OpenAI shut it down the same day, but no current OpenAI model is as cheap, so it stays at its own $0.05/M in · $0.40/M out on chat completions until February 9, 2027, when it is retired. It no longer accepts `service_tier: "flex"`, and Base's `/v1/responses` no longer serves it. `openai/gpt-4.1-nano` keeps going to it.
-- Visible chat models are now **89**; total catalog **117**.
+- Visible chat models are now **92**; total catalog **123**.
+
+---
+
+## [2026-12-08]
+
+### Changed — GPT-5.6 Sol back at OpenAI's list price, $5.00/$30.00
+- **`openai/gpt-5.6-sol`** and **`openai/gpt-5.6-sol-pro`** now cost **$5.00/M in · $30.00/M out, $0.50/M cached, $6.25/M cache write** (was $4.00 / $20.00, $0.40 cached, $5.00 write). Above 272K prompt tokens the whole request is **$10.00/M in · $45.00/M out** (was $8.00 / $30.00).
+- OpenAI's $4.00/$20.00 rate from 2026-08-21 was a promotion, and it has ended; OpenAI lists GPT-5.6 Sol at $5.00/$30.00 again. Per-token chat is billed at the vendor's list price, so ours follows it back up, on every BlockRun gateway. No other OpenAI model's price changes.
+
+### Changed — Mistral Large 4 price follows Mistral's list down to $0.70/$2.10
+- **`mistral/mistral-large-4`** is now **$0.70/M in · $2.10/M out, $0.07/M cached** (was $1.36 / $4.18, no cached rate). Mistral cut its list price and per-token chat is billed at the vendor's list price, so ours follows it down. On Base, Solana, Arc and api.blockrun.ai.
+- **DeepSeek V4 Pro** and **DeepSeek V4 Flash Vision** keep their prices. Their per-token rates are DeepSeek's peak-hour list rate, charged at all hours; DeepSeek's own off-peak rate is half. The price pages now say so instead of only "the vendor's list price".
+
+### Changed — DeepSeek V4.1 Flash price cut
+- **`deepseek/deepseek-v4.1-flash`**, **`deepseek/deepseek-chat`** and **`deepseek/deepseek-reasoner`** now cost **$0.093/M in · $0.186/M out**, down from $0.14 / $0.28. Cached input is **$0.005/M**, down from $0.006. This is a promotional price with no end date announced yet.
+- **`deepseek/deepseek-reasoner`** no longer falls back to `deepseek/deepseek-v4-pro`. If V4.1 Flash cannot be served, the call returns an error, the same as `deepseek-chat` and `deepseek-v4.1-flash`.
+
+---
+
+## [2026-12-06]
+
+### Added — Kimi K3.1 Pro Fast
+- **`moonshot/kimi-k3.1-pro-fast`** ($4.00/M in · $20.00/M out, $0.20/M cached, **1M context**, image + text input, returns `reasoning_content`) — the same Kimi K3.1 Pro on Moonshot's highspeed endpoint. In our test, 600 output tokens took 3 to 4 seconds against 24 on the standard endpoint.
+- It only runs on the fast endpoint. If that endpoint is down, the call fails instead of being served slowly at the fast price. `moonshot/kimi-k3.1-pro` is unchanged at $2.00 / $10.00.
+- Visible model counts go up by one: 94 chat models, 125 in total.
+
+## [2026-12-04]
+
+### Added — Claude Haiku 5.5
+- **`anthropic/claude-haiku-5.5`** — Anthropic's fastest Claude, at **$0.10 / $0.50 per 1M tokens** (cache read $0.01, write $0.125), a tenth of Haiku 4.5. 1M-token context, 128K output, vision and tools.
+- A prompt over 100K tokens, cache reads and writes included, bills the whole request at $0.50 / $2.50.
+- Adaptive thinking is on by default. `temperature`, `top_p` and `top_k` are dropped; an assistant prefill is refused (400, not charged).
+
+### Removed — GPT Image 1
+- OpenAI retired **`openai/gpt-image-1`**. A generation or edit that names it now answers `400` with `code: "model_retired"` before any payment, so nothing is charged, and suggests **`openai/gpt-image-2`**, which also supports mask inpainting.
+- Image jobs submitted before the change still poll and deliver as before.
+- Image models are now **15**.
+
+### Added — two free models: Step 5 Preview and Inkling 2 Small
+- **`stepfun/step-5-preview`** — StepFun's Step 5 Preview, free with no key and no wallet. Reasons, calls tools and reads images; first streamed token in about half a second on our pool. A preview: if NVIDIA renames or retires it, calls redirect rather than fail.
+- **`thinkingmachines/inkling-2-small`** — Thinking Machines' Inkling 2 Small, free with no key and no wallet. Small and fast (about a second), reasoning, tool calling and image input.
+- Both are hosted by NVIDIA, accept up to 1M `max_tokens` (32K output listed), and fall back to `nvidia/nemotron-3-super-120b`.
+- Free models are now **9**; visible chat models **92**; total catalog **125**.
+
+---
+
+## [2026-12-03]
+
+### Added — ElevenLabs Music
+- **`elevenlabs/music-v2.5`** — studio-quality instrumentals and songs at exactly the `duration_seconds` you ask for (5 to 240), generated in a few seconds. **$0.0025 per second** + $0.001 fee per call: a 30-second track is $0.076.
+- It writes and sings its own lyrics from the prompt; sending `lyrics` is refused before payment. A prompt ElevenLabs refuses answers `400 content_policy_violation` without a charge.
+- `/api/v1/models` and `/api/v1/audio/models` list it with `billing_mode: "per_second"` and `pricing.per_second`.
+- Music models are now **4**; total catalog **124**.
+
+### Added — Google Lyria music
+- **`google/lyria-3.5`** — Google DeepMind's flagship music model: full songs with vocals and lyrics, or instrumentals, up to a few minutes, usually generated in under a minute. **$0.08 per song** + $0.001 fee.
+- **`google/lyria-3-clip`** — 30-second clips with vocals or instrumental, the cheapest music in the catalog. **$0.04 per clip** + $0.001 fee.
+- Both run on `POST /api/v1/audio/generations` next to `minimax/music-2.5+`, which stays the default. Lyria returns the generated lyrics, and a prompt its content policy refuses answers `400 content_policy_violation` without a charge.
+- Music models are now **3**; total catalog **123**.
 
 ---
 
@@ -23,6 +82,21 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 - **`google/gemini-2.5-flash`** — Google moved it to Gemini 3.5 Flash-Lite on December 1. Calls now go to **`google/gemini-3.5-flash-lite`** at the same $0.30/M in · $2.50/M out, on every API including the native Gemini one. Gemini 3.5 Flash-Lite is now listed with image input.
 - **`google/gemini-2.5-pro`** — Google moved it to Gemini 3.8 Flash. Calls now go to **`google/gemini-3.8-flash`** at $0.75/M in · $3.75/M out instead of $1.25/$10.00, with no long-context surcharge.
 - Visible chat models are now **91**; total catalog **119**.
+
+### Changed — Gemini 4 Argon and Carbon price
+- **`google/gemini-4-argon`** and **`google/gemini-4-carbon`** are now $4.00/M in · $20.00/M out, cached input $0.20/M, up from $2.00/M · $10.00/M (cached $0.10/M). Google's introductory rate for both ended on November 30, and we resell LLM tokens at Google's price, as announced when each model launched. Nothing else about either model changes.
+- Gemini 4 Argon now falls back to **`google/gemini-4-neon`** ($3.00/M · $15.00/M) instead of Gemini 4 Hydrogen, and Gemini 3.1 Pro to **`openai/gpt-5.6-terra`** (the same $2.00/M · $12.00/M) instead of Gemini 4 Carbon, so a fallback stays within the price range of the model you asked for. Gemini 4 Carbon still falls back to Gemini 4 Argon.
+
+---
+
+## [2026-11-30]
+
+### Changed — No platform fee on chat, no markup on media
+- Chat calls no longer carry the 5% platform fee, and image, video, sound-effect and speech generation no longer carry the 5% markup, on Base and Solana. You pay the vendor's list price. Live Search stays a flat price per call.
+- API-key accounts on [api.blockrun.ai](../getting-started/enterprise-api.md) drop the 5% media markup too: image, video, sound-effect and speech generation are billed at the vendor's list price, before any terms your account has agreed. Chat there never carried the platform fee.
+- Per-token chat (`/v1/chat/completions`, `/v1/messages`, `/v1/responses`, `/v1beta`, and Solana batch) is billed at the vendor's list price. `chatPlatformFeePercent` on `/api/pricing` and `platform_fee_percent` on `/v1/models` are now 0.
+- Image, video, speech and sound-effect prices drop by the 5% they used to carry: for example, Nano Banana is $0.051 per image including the fee (was $0.0535), and ElevenLabs Flash v2.5 is $0.05 per 1k characters (was $0.0525). Music stays $0.20 per track.
+- Base's flat $0.001 per-call transaction fee is unchanged. Solana has no per-call fee, only its $0.001 minimum payment.
 
 ---
 

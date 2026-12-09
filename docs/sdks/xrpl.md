@@ -142,8 +142,6 @@ print(f"Paying from: {client.address}")
 
 ## Smart Routing (ClawRouter)
 
-**Save up to 94% on LLM costs automatically.**
-
 The `smart_chat()` method routes each request with a port of ClawRouter's 14-dimension rule-based classifier — token count, code presence, reasoning markers, technical and creative vocabulary, agentic patterns and more. Decisions run locally in <1ms — your prompts never leave your machine for routing, and no extra model call is made to decide.
 
 :::note{title="Routing tables are frozen at 0.2.0"}
@@ -163,7 +161,7 @@ result = client.smart_chat("What is 2+2?")
 print(result.response)           # "4"
 print(result.model)              # "moonshot/kimi-k2.5" (AUTO profile, SIMPLE tier)
 print(result.routing.tier)       # "SIMPLE"
-print(result.routing.savings)    # 0.94 (94% savings vs baseline)
+print(result.routing.reasoning)  # why this model was picked
 ```
 
 ### Routing Profiles
@@ -171,7 +169,7 @@ print(result.routing.savings)    # 0.94 (94% savings vs baseline)
 | Profile | Behavior | Best For |
 |---------|----------|----------|
 | `"free"` | Always uses free models | Development, testing |
-| `"eco"` | Maximizes cost savings | Bulk processing |
+| `"eco"` | Weights cost highest | Bulk processing |
 | `"auto"` | Balances quality and cost (default) | Production workloads |
 | `"premium"` | Always uses top-tier models | Critical tasks |
 
@@ -183,7 +181,7 @@ result = client.smart_chat(
 )
 print(result.model)  # "nvidia/gpt-oss-120b"
 
-# Maximum savings mode
+# Cost-first mode
 result = client.smart_chat(
     "Summarize this article: ...",
     routing_profile="eco"
@@ -222,7 +220,7 @@ print(f"Method: {routing.method}")         # "rules"
 print(f"Reasoning: {routing.reasoning}")   # "Detected: math proof..."
 print(f"Estimated cost: ${routing.cost_estimate:.4f}")
 print(f"Baseline cost: ${routing.baseline_cost:.4f}")
-print(f"Savings: {routing.savings:.0%}")   # "97%"
+print(f"Savings: {routing.savings:.0%}")   # price estimate vs the baseline model, not a quality measure
 ```
 
 ### Async Smart Routing
@@ -399,7 +397,7 @@ The XRPL gateway mirrored the main BlockRun catalog (last catalog sync in the ga
 | **Google** | gemini-3.1-pro, gemini-3-flash-preview, gemini-2.5-flash-lite |
 | **xAI** | grok-4.7, grok-4.5, grok-4.3, grok-build-0.1 |
 | **DeepSeek** | deepseek-chat, deepseek-reasoner, deepseek-v4-pro |
-| **FREE tier** | nemotron-3-ultra-550b, nemotron-3.5-lightning, nemotron-3-nano-omni-30b-a3b-reasoning, nemotron-3-super-120b, nemotron-3.5-bolt, laguna-xs-2.1, muse-glimmer-30b |
+| **FREE tier** | nemotron-3-ultra-550b, nemotron-3.5-lightning, nemotron-3-nano-omni-30b-a3b-reasoning, nemotron-3-super-120b, nemotron-3.5-bolt, laguna-xs-2.1 |
 
 See [Intelligence Pricing](../products/intelligence/pricing.md) for full pricing details.
 
@@ -432,7 +430,7 @@ Fund a wallet with USDC and make your first paid call in under five minutes.
 :::
 
 :::card{title="Models & pricing" href="../api-reference/models.md" icon="Brain"}
-Browse all 89 models with live pricing to pick the right one for each call.
+Browse all 92 models with live pricing to pick the right one for each call.
 :::
 
 :::card{title="How payment works" href="../x402/how-it-works.md" icon="Zap"}

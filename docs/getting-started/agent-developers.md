@@ -1,13 +1,13 @@
 ---
 title: Agent Developers
-description: Build AI agents that pay for their own intelligence — 89 models via x402 micropayments. Use Franklin, the SDKs or the MCP, or the framework you already use.
+description: Build AI agents that pay for their own intelligence — 92 models via x402 micropayments. Use Franklin, the SDKs or the MCP, or the framework you already use.
 ---
 
 # Agent Developers
 
 Build AI agents that pay for their own intelligence.
 
-This guide is for agent developers. The primary paths are **[Franklin](../products/franklin.md)** (our autonomous agent), the **[SDKs](../sdks/python.md)**, and the **[BlockRun MCP](../mcp/blockrun-mcp.md)** — all on one wallet, 89 models via x402 micropayments. Already using a framework (ElizaOS, AgentKit, GOAT, LangChain)? See [Community integrations](../frameworks/elizaos.md).
+This guide is for agent developers. The primary paths are **[Franklin](../products/franklin.md)** (our autonomous agent), the **[SDKs](../sdks/python.md)**, and the **[BlockRun MCP](../mcp/blockrun-mcp.md)** — all on one wallet, 92 models via x402 micropayments. Already using a framework (ElizaOS, AgentKit, GOAT, LangChain)? See [Community integrations](../frameworks/elizaos.md).
 
 :::tip{title="Fastest path: Franklin"}
 Want an agent that already spends autonomously? [Franklin](../products/franklin.md) is one install (`npm install -g @blockrun/franklin`) and runs free out of the box — fund a wallet to unlock everything.
@@ -133,16 +133,16 @@ def smart_route(task: str, importance: str) -> str:
     elif importance == "medium":
         model = "anthropic/claude-haiku-4.5"  # $1.00/M
     else:
-        model = "deepseek/deepseek-chat"  # $0.14/M
+        model = "deepseek/deepseek-chat"  # $0.093/M
 
     return client.chat(model, task)
 ```
 
-Or let the SDK's built-in router classify each request locally and pick the cheapest capable model, with a fallback chain walked on 429/5xx:
+Or let the SDK's built-in router classify each request locally and pick a model from the ones that can serve it, with the reason attached and a fallback chain walked on 429/5xx:
 
 ```python
 result = client.smart_chat(task)                      # routing_profile: "auto" | "eco" | "premium" | "free"
-print(result.model, result.routing.tier, result.routing.savings)
+print(result.model, result.routing.tier, result.routing.reasoning)
 
 # Same thing from any chat call — one string change
 client.chat("blockrun/auto", task)
@@ -192,7 +192,7 @@ results = asyncio.run(process_batch(my_items))
 
 ### Cost-Optimized
 - `google/gemini-2.5-flash-lite` — Best value ($0.10/$0.40 per 1M)
-- `deepseek/deepseek-chat` — Great value ($0.14/$0.28 per 1M)
+- `deepseek/deepseek-chat` — Great value ($0.093/$0.186 per 1M)
 - `nvidia/nemotron-3.5-lightning` — Free (open-weight)
 
 ### Quality-Optimized
@@ -213,7 +213,7 @@ Example costs per 1M tokens:
 
 | Model | Input | Output |
 |-------|-------|--------|
-| `deepseek/deepseek-chat` | $0.14 | $0.28 |
+| `deepseek/deepseek-chat` | $0.093 | $0.186 |
 | `openai/gpt-5.4` | $2.50 | $15.00 |
 | `anthropic/claude-opus-5.5` | $4.00 | $20.00 |
 

@@ -1,6 +1,6 @@
 ---
 title: LangChain Integration
-description: Wrap BlockRun in a custom LangChain LLM class that handles x402 payments automatically — chains, agents, and RAG over 89 models.
+description: Wrap BlockRun in a custom LangChain LLM class that handles x402 payments automatically — chains, agents, and RAG over 92 models.
 ---
 
 # LangChain Integration
@@ -201,7 +201,7 @@ analysis = analysis_chain.invoke({"text": summary})
 # Use model routing based on task complexity
 def get_model_for_task(task_type: str) -> str:
     if task_type == "simple":
-        return "deepseek/deepseek-chat"  # $0.14/M input tokens
+        return "deepseek/deepseek-chat"  # $0.093/M input tokens
     elif task_type == "complex":
         return "openai/gpt-5.4"  # $2.50/M input tokens
     elif task_type == "reasoning":
@@ -212,7 +212,7 @@ def get_model_for_task(task_type: str) -> str:
 llm = BlockRunLLM(model=get_model_for_task("simple"))
 ```
 
-Or let the SDK decide: the Python SDK's `smart_chat()` (bundled Router Core V3) picks the cheapest capable model per request — see [Smart Routing](../sdks/python.md#smart-routing-router-core) — and the sidecar accepts `blockrun/auto`, `blockrun/eco` and `blockrun/premium` as model ids.
+Or let the SDK decide: the Python SDK's `smart_chat()` (bundled Router Core V3) picks a model per request, from the ones that can serve it, with the reason attached — see [Smart Routing](../sdks/python.md#smart-routing-router-core) — and the sidecar accepts `blockrun/auto`, `blockrun/eco` and `blockrun/premium` as model ids.
 
 ## Async Support
 
@@ -269,7 +269,7 @@ Same as the BlockRun API — no markup on top of the gateway price. Live prices 
 | Model | Cost |
 |-------|------|
 | `openai/gpt-4o` | $2.50 / $10.00 |
-| `deepseek/deepseek-chat` | $0.14 / $0.28 |
+| `deepseek/deepseek-chat` | $0.093 / $0.186 |
 | `anthropic/claude-sonnet-4.6` | $3.00 / $15.00 |
 
 See [Intelligence Pricing](../products/intelligence/pricing.md).

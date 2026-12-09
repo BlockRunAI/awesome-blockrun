@@ -1,107 +1,74 @@
 ---
 title: Routing Benchmarks
-description: How much automatic routing saves against pinning one frontier model — the claim, the baseline and the inputs, so you can recompute it rather than trust it.
+description: What the router claims, how to check each claim, and the measurements behind the policy — including the ones that do not clear.
 ---
 
 # Routing Benchmarks
 
-How much does automatic routing actually save? This page states the claim, names
-the baseline, and shows the inputs, so you can recompute it rather than trust it.
+What can you check about the router, and what has been measured? This page
+answers both, and says what the evidence does not support.
 
-## The claim
+## What we claim
 
-Against pinning `anthropic/claude-opus-5` for every request:
+Four properties of [router-core](https://github.com/BlockRunAI/router-core), the
+engine that makes the decision for ClawRouter, the SDKs, Franklin and
+ClawRouter-Hermes. Each one is enforced in code or CI:
 
-| Profile | Cost vs the pinned baseline |
-|---|---|
-| `auto` | save 84% |
-| `eco` | save 98% |
-
-That is the whole claim. It is a statement about **which model runs your
-request**, not about our per-token prices — see [What this does not
-claim](#what-this-does-not-claim) below.
-
-## The baseline is named, not implied
-
-Savings are stated against pinning `anthropic/claude-opus-5` for **100% of
-traffic** — the flagship a developer would otherwise default to for everything.
-
-This matters more than the percentage does. A bare "up to N% cheaper" against an
-unstated baseline is unfalsifiable, and we shipped four different values of
-exactly that shape across four repos before pinning it down. Naming the baseline
-is what makes the figure checkable — including checkable as *wrong*.
-
-## The workload mix
-
-Routing only saves money if most requests do not need the flagship. So the mix
-is an input, and it is an assumption we are stating rather than hiding:
-
-| Tier | Share of requests |
-|---|---|
-| SIMPLE | 55% |
-| MEDIUM | 25% |
-| COMPLEX | 15% |
-| REASONING | 5% |
-
-Weighted toward SIMPLE because real agent traffic is: retries, tool-result
-summarisation, classification and formatting outnumber the calls that genuinely
-need frontier reasoning.
-
-Token shape per request: **8,000 input, 1,200 output** — an input-heavy
-coding-agent workload. Output tokens dominate cost at flagship prices, so this
-ratio moves the result materially. Change it and you should expect a different
-number.
-
-## Which model each profile picks
-
-| Tier | `eco` | `auto` |
+| Property | What it means | Check it |
 |---|---|---|
-| SIMPLE | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | `google/gemini-2.5-flash` |
-| MEDIUM | `google/gemini-3.1-flash-lite` | `deepseek/deepseek-v4-pro` |
-| COMPLEX | `google/gemini-3.1-flash-lite` | `google/gemini-3.1-pro` |
-| REASONING | `deepseek/deepseek-reasoner` | `deepseek/deepseek-reasoner` |
+| **Fails closed** | Tools, vision, context window, output length and structured output are filtered before any scoring. If no model qualifies, the decision shows it instead of inventing a substitute. | router-core, stage 2 (hard eligibility) |
+| **Sub-millisecond** | No model call and no network call to decide. | `node scripts/bench-route.mjs` in router-core |
+| **Deterministic** | Same request and same config, same model, in every product and in both SDK languages. | the 88-request decision snapshot that fails router-core's CI when a pick moves |
+| **Reason attached** | Every decision carries its tier, task type, confidence, ranked candidates and a plain-text reason. | `x-clawrouter-*` response headers; `routing.reasoning` in the SDKs |
 
-`eco` reaches the higher figure because its SIMPLE tier costs nothing — the free
-tier absorbs the majority of traffic. `auto` trades some of that for headroom on
-quality, which is why it is the default.
+The cost of a decision, from router-core's README (Node 22.14.0, Apple M3,
+2026-12-07, the 88 requests the decision snapshot pins, prompts up to 56 KB):
 
-These are the **priced** picks recorded in `src/brand/savings-mix.json`, and
-they are not always the router's current primary: the mix is re-checked by hand
-when ClawRouter's routing config changes. Every priced pick is a model listed on
-`GET /api/v1/models`, because a public claim priced on a model you cannot look
-up is not defensible. The `eco` SIMPLE pick has moved several times as the free
-tier's models were retired; each replacement was also free, so the `eco`
-figure did not change.
+| Regime | Per decision |
+|---|---|
+| Warm | mean **0.049 ms**, p50 0.043 ms, p99 0.14 ms |
+| Warm, one 389 KB prompt | mean 0.15 ms, p99 0.24 ms |
+| First decision in a process (once) | about 37 ms, mostly compiling the keyword matchers |
 
-## Reproduce it
+## What we don't claim
 
-Prices are **not** frozen into the figure. They are read from the live model
-catalog when the number is built, so a price change moves the published
-percentage instead of silently invalidating it.
+That the router picks better models than you would, or that it saves a fixed
+percentage against pinning a flagship. The measurements below do not support
+either, and we stopped publishing a savings figure for the router on
+2026-12-08 for that reason.
 
-1. Fetch current prices from [`GET /api/v1/models`](/docs/api-reference/models).
-2. Cost one request per tier at 8,000 input / 1,200 output tokens, for the
-   baseline and for each profile's pick.
-3. Weight by the mix above and compare.
+The metric we publish is **cost per successful task**: what it cost to get a
+task done, counting the attempts that failed. Its public, reproducible home is
+[CostToSolve](https://github.com/BlockRunAI/CostToSolve) — pinned public agent
+tasks, adapters, validators and scoring code. Each published result carries its
+run id.
 
-The assumptions live in `src/brand/savings-mix.json`, and the published result
-is served at [`/brand/numbers.json`](https://blockrun.ai/brand/numbers.json). If
-your arithmetic disagrees with ours, the inputs are all there to find out why.
+## What has been measured
 
-## Does the router pick *better*, not just cheaper?
+Two experiments stand behind the current policy. V3.5, which ClawRouter ships
+today, is a catalog refresh of V3.4 on the same scorer and weights.
 
-The savings figure above is a price calculation. Whether the router's choices
-actually complete tasks is a separate question, and it is measured separately —
-on full agent sessions, in [router-core](https://github.com/BlockRunAI/router-core),
-the engine that makes the decision for ClawRouter, the SDKs, Franklin and
-ClawRouter-Hermes.
+### The V3.4 release gate — a fixture corpus
 
+2026-07-22, artifact `benchmark-router-v3.4-locale-guard-2026-07-22`: a 62-task
+fixture corpus (structured output, code, reasoning, long context, risk,
+international, tool-agent and vision), run three times in randomized order for
+186 paired outcomes against the previous policy.
+
+| Metric | Point | 95% interval | Gate |
+|---|---:|---:|---|
+| Task success difference | +3.23 points | +0.54 to +6.45 | pass |
+| p95 latency ratio | 0.965x | 0.879x to 1.000x | pass |
+
+A fixture-corpus result, not a claim about production traffic.
+
+### The three-arm agent checkpoint
+
+Experiment `EVO-B5E8-3ARM-300-001`, 100 valid task triples, closed 2026-08-05.
 Three public benchmark families, run through one host framework with their own
-validators, three arms per task — the previous rules router, the constraint-first
-V3.4 router, and a pinned flagship (V3.4 is the last policy benchmarked; V3.5,
-which ClawRouter ships today, is a catalog refresh on the same scorer and
-weights) — sharing a frozen model catalog, pricing
-snapshot, tool surface and scorer:
+validators, three arms per task — the previous rules router, this
+constraint-first router and a pinned flagship — sharing a frozen model catalog,
+pricing snapshot, tool surface and scorer:
 
 | Source family | Share of strict cohort | What it measures |
 |---|---:|---|
@@ -109,23 +76,19 @@ snapshot, tool surface and scorer:
 | BrowseComp | 25% | Multi-hop web research ending in an exact answer |
 | Terminal-Bench | 20% | End-to-end terminal and repository work |
 
-**V3.4 checkpoint:** verified task success **49% → 57%** (+8 points) over the
-previous rules router. Normalized cost per *successful* task fell **6.4%**.
-Against pinning the flagship on every task, the router used **8.9%** of the
-normalized token cost while giving up 10 points of success.
+Verified task success was **49%** for the previous rules router, **57%** for
+this router and **67%** for the pinned flagship. Normalized cost per successful
+task went from $0.1406 to $0.1315 against the previous router.
 
 And the limits, because a benchmark that only publishes wins is not evidence:
 the paired 95% interval on the quality gain is **−1.9 to +15.5 points** and
-crosses zero; the router is *not* statistically proven better across the
-production distribution; it does not match flagship quality; p95 session
-latency regressed. The machine-readable scorecard records
-`releaseEligible: false`. Method, figures and the four failure classes are in
-the [constraint-first router report](https://blockrun.ai/signal/router-v3-4-constraint-first-auto-routing).
-
-The decision itself is cheap: **~0.05 ms warm, ~0.15 ms including JIT warm-up**
-on mixed prompt shapes up to 33KB (Node 22, M-series laptop). Feature extraction
-is bounded, so a 400KB prompt still routes in under 0.1 ms. No network call is
-made to decide.
+crosses zero, so the router is *not* shown to be better; it trails the flagship
+by 10 points (95% interval −19 to −1); p95 session latency regressed from 464 s
+to 706 s. The scorecard records `releaseEligible: false`. Its task pool
+included held-out tasks, so it cannot be rerun from the public corpus. Method,
+figures and the four failure classes are in the
+[constraint-first router report](https://blockrun.ai/signal/router-v3-4-constraint-first-auto-routing)
+(its URL says v3-4; every number in it is from this checkpoint).
 
 ## Per-model latency is a dated snapshot
 
@@ -140,29 +103,12 @@ for current per-model latency, p95, uptime and error rate, use the
 [Observatory](https://blockrun.ai/observatory), which is also the feed
 router-core's `speed` and `reliability` terms are designed to consume.
 
-## What this does not claim
-
-Three things this page is **not** saying:
-
-**Not that our per-token prices are lower than anyone else's.** Per-token chat
-is the vendor's list price plus a 5% platform fee. There is no per-token
-discount to claim.
-
-**Not that every call gets cheaper.** Add the $0.001 per-request fee and a single
-call to a frontier model costs marginally *more* here than buying that model's
-tokens directly. The saving comes from the 80% of requests that never needed the
-frontier model, not from a better rate on the ones that did.
-
-**Not a quality benchmark.** The savings figures are cost figures. A profile that
-routes a COMPLEX request to a smaller model saves money and may answer worse.
-`auto` exists because that trade is real; the agent checkpoint above is the
-closest thing to a quality measurement, and it is published with its confidence
-interval for a reason. Measure it on your own traffic before adopting `eco`.
-
 ## Related
 
 - [ClawRouter](/docs/products/routing/clawrouter) — how constraints pick a model
 - [router-core](https://github.com/BlockRunAI/router-core) — the shared routing
   engine, its benchmark method and the decision-snapshot corpus
+- [CostToSolve](https://github.com/BlockRunAI/CostToSolve) — the public,
+  reproducible benchmark, scored as cost per successful task
 - [Pricing](/docs/products/intelligence/pricing) — per-model rates and the
   per-request fee

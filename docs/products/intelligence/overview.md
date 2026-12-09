@@ -1,11 +1,11 @@
 ---
 title: Intelligence
-description: BlockRun Intelligence gives your agent 89 LLMs through one OpenAI-compatible API, paid per request in USDC — no API keys, no subscriptions.
+description: BlockRun Intelligence gives your agent 92 LLMs through one OpenAI-compatible API, paid per request in USDC — no API keys, no subscriptions.
 ---
 
 # Intelligence
 
-AI accesses any LLM. 89 models, pay-per-request.
+AI accesses any LLM. 92 models, pay-per-request.
 
 BlockRun's Intelligence product gives your AI agent access to models from OpenAI, Anthropic, Google, xAI, DeepSeek, Z.AI, Moonshot, MiniMax, and more — without managing API keys or subscriptions.
 
@@ -21,7 +21,7 @@ No API keys. No monthly bills. Just usage-based payments in USDC.
 
 ## Available Models
 
-Vendor list rates per 1M tokens. Per-token chat paid per call adds a 5% platform fee (since 2026-11-18), then the flat $0.001/request transaction fee. See [Pricing](pricing.md).
+Vendor list rates per 1M tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list). Per-token chat is billed at that rate with no platform fee, plus the flat $0.001/request transaction fee. See [Pricing](pricing.md).
 
 ### OpenAI
 | Model | Input | Output |
@@ -33,7 +33,7 @@ Vendor list rates per 1M tokens. Per-token chat paid per call adds a 5% platform
 | GPT-6.1 Terra | $1.00/M | $5.00/M |
 | GPT-6 Sol | $2.00/M | $10.00/M |
 | GPT-6 Luna | $0.10/M | $0.50/M |
-| GPT-5.6 Sol | $4.00/M | $20.00/M |
+| GPT-5.6 Sol | $5.00/M | $30.00/M |
 | GPT-5.5 | $5.00/M | $30.00/M |
 | GPT-5.4 | $2.50/M | $15.00/M |
 | GPT-5.4 Pro | $30.00/M | $180.00/M |
@@ -53,14 +53,15 @@ Vendor list rates per 1M tokens. Per-token chat paid per call adds a 5% platform
 | Claude Sonnet 5.5 | $2.00/M | $10.00/M |
 | Claude Sonnet 5 | $2.00/M | $10.00/M |
 | Claude Sonnet 4.6 | $3.00/M | $15.00/M |
+| Claude Haiku 5.5 | $0.10/M | $0.50/M |
 | Claude Haiku 4.5 | $1.00/M | $5.00/M |
 
 ### Google
 | Model | Input | Output |
 |-------|-------|--------|
 | Gemini 4 Neon | $3.00/M | $15.00/M |
-| Gemini 4 Carbon | $2.00/M | $10.00/M |
-| Gemini 4 Argon | $2.00/M | $10.00/M |
+| Gemini 4 Carbon | $4.00/M | $20.00/M |
+| Gemini 4 Argon | $4.00/M | $20.00/M |
 | Gemini 4 Hydrogen | $1.50/M | $7.50/M |
 | Gemini 3.1 Pro | $2.00/M | $12.00/M |
 | Gemini 3.5 Flash | $1.50/M | $9.00/M |
@@ -103,12 +104,12 @@ Vendor list rates per 1M tokens. Per-token chat paid per call adds a 5% platform
 ### DeepSeek
 | Model | Input | Output |
 |-------|-------|--------|
-| DeepSeek V4.1 Flash | $0.14/M | $0.28/M |
-| DeepSeek Chat / Reasoner (V4.1 Flash, compatibility ids) | $0.14/M | $0.28/M |
+| DeepSeek V4.1 Flash | $0.093/M | $0.186/M |
+| DeepSeek Chat / Reasoner (V4.1 Flash, compatibility ids) | $0.093/M | $0.186/M |
 | DeepSeek V4 Pro | $1.32/M | $3.96/M |
 
 ### Free tier
-8 free models with no per-token charge (you still need a funded wallet for the x402 handshake, but these calls don't draw it down).
+9 free models with no per-token charge (you still need a funded wallet for the x402 handshake, but these calls don't draw it down).
 
 *M = million tokens. Provider rates, billed with no BlockRun margin on chat tokens; a flat $0.001 transaction fee is added per request.*
 
@@ -117,8 +118,10 @@ See [Pricing](pricing.md) for complete list and calculator.
 ## Pricing Model
 
 ```
-Your cost = Vendor list price × 1.05 (5% platform fee on chat tokens) + $0.001 per request
+Your cost = Vendor list price* + $0.001 per request
 ```
+
+\* For DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate, charged at all hours. For DeepSeek V4.1 Flash (and its `deepseek-chat` and `deepseek-reasoner` ids), a BlockRun promotional price below DeepSeek's list.
 
 The 402 quotes input plus output at your `max_tokens`. An `exact` payment settles that quote, so set `max_tokens` to what you need. Pay with `upto` (Base) or batch settlement (Solana) and you are charged only the tokens produced.
 
@@ -130,8 +133,8 @@ The flat $0.001 per request covers:
 
 **No subscriptions. No minimums. No prepaid credits.**
 
-:::tip{title="Cut costs automatically"}
-Don't want to pick models by hand? [ClawRouter](../routing/clawrouter.md) routes each request to the cheapest model that can handle it — 84% lower cost than pinning one flagship for every request.
+:::tip{title="Let a router pick"}
+Don't want to pick models by hand? [ClawRouter](../routing/clawrouter.md) drops every model that can't serve the request, picks among the rest locally in about 0.05 ms, and tells you why.
 :::
 
 ## Quick Start
@@ -192,7 +195,7 @@ Process these 500 files using DeepSeek
 
 DeepSeek costs a fraction of the flagship models for similar quality on many routine tasks.
 
-**Want automatic cost optimization?** Try [ClawRouter](../routing/clawrouter.md) — it saves 84% by routing each request to the cheapest model that can handle it.
+**Want a model picked per request?** Try [ClawRouter](../routing/clawrouter.md) — it drops every model that can't serve the request, picks among the rest locally in about 0.05 ms, and tells you why.
 
 ### Second Opinion
 
@@ -246,7 +249,7 @@ Full per-token price list, the free tier, and a what-$1-gets-you breakdown.
 :::
 
 :::card{title="Smart routing" href="../routing/clawrouter.md" icon="Route"}
-Let ClawRouter pick the cheapest capable model on every request.
+Let ClawRouter pick a model per request, from the ones that can serve it, with the reason attached.
 :::
 
 :::card{title="Wallet setup" href="../../getting-started/wallet-setup.md" icon="Wallet"}

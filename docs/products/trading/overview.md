@@ -30,7 +30,7 @@ Earlier versions of these pages documented `alpha-mcp`, a standalone MCP server.
 
 - Signals and crypto / FX / commodity prices: free
 - Prediction-market data, on-chain RPC, web search: paid per call from the agent wallet — the tool descriptions show the per-call price before Franklin calls them
-- Model calls: vendor list price plus a 5% platform fee, plus $0.001 per request
+- Model calls: vendor list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list) with no platform fee, plus $0.001 per request
 - Polymarket bets: your own funds on Polygon, plus network fees — bets do **not** draw from the `--max-spend` AI budget
 
 ## Quick Start

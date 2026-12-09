@@ -40,47 +40,51 @@ The body must be `application/json`. A body that is not valid JSON returns `400 
 | `prompt` | string | Yes | Image description |
 | `size` | string | No | Image dimensions (default: `"1024x1024"`). Must be one of the model's listed sizes — anything else returns `400` naming the valid sizes for that model. |
 | `n` | integer | No | Number of images (default: 1, min 1, max 10). Validated before the 402 so an out-of-range value never costs a signed round-trip. |
-| `quality` | string | No | `low` \| `medium` \| `high` \| `xhigh` \| `max` \| `auto`. Accepted **only** by `openai/gpt-image-2.5-flare` and `openai/gpt-image-2.5-sunburst`, whose flat per-size price already covers the top tier — the price does not change with `quality`. Sending it to any other model returns `400` before payment, naming the models that accept it. |
+| `quality` | string | No | `low` \| `medium` \| `high` \| `xhigh` \| `max` \| `auto`. Accepted **only** by `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-flare` and `openai/gpt-image-2.6-sunburst`, whose flat per-size price already covers the top tier — the price does not change with `quality`. Sending it to any other model returns `400` before payment, naming the models that accept it. |
+| `complexity` | string | No | `low` \| `medium` \| `high`. How much GPT Image 2.6 plans before it renders; omitted, OpenAI uses `high`. Accepted **only** by `openai/gpt-image-2.6-flare` and `openai/gpt-image-2.6-sunburst`. It does not change the price. Any other model returns `400` before payment. |
 
 Other unknown fields (for example OpenAI's `style`, `response_format`) are ignored, not rejected.
 
+GPT Image 2.6's SVG and animated GIF output are **not offered yet**: `output_format` of `svg` or `gif`, and the `svg`, `frame_count` and `frame_duration_ms` fields, return `400` before payment on every model. Without the check you would have been charged for a PNG you did not ask for.
+
 ### Available Models
 
-Prices are what the `402` challenge quotes and what is billed for **one** image at that size: the catalog rate + 5% + the flat $0.001 transaction fee. See [Pricing](#pricing) for the formula and every size.
+Prices are what the `402` challenge quotes and what is billed for **one** image at that size: the catalog rate + the flat $0.001 transaction fee. See [Pricing](#pricing) for the formula and every size.
 
 | Model ID | Provider | Sizes | Price (1 image) |
 |----------|----------|-------|-------|
-| `openai/gpt-image-1` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.022 / $0.043 |
-| `openai/gpt-image-2` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.064 / $0.127 |
-| `openai/gpt-image-2.5-flare` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.295 / $0.589 |
-| `openai/gpt-image-2.5-sunburst` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.295 / $0.589 |
-| `google/nano-banana` | Google | 1024x1024 | $0.0535 |
-| `google/nano-banana-2` | Google | 1024x1024 | $0.0955 |
-| `google/nano-banana-2-lite` | Google | 1024x1024 | $0.0535 |
-| `google/nano-banana-2.1` | Google | 1024x1024 | $0.0745 |
-| `google/nano-banana-pro` | Google | 1024x1024, 2048x2048, 4096x4096 | $0.1795 / $0.1795 / $0.316 |
-| `zai/cogview-4` | Zhipu AI | 512x512 – 1440x1440 | $0.01675 / $0.022 |
-| `xai/grok-imagine-image` | xAI | 1024x1024 | $0.022 |
-| `xai/grok-imagine-image-2.0` | xAI | 1024x1024 | $0.043 |
-| `xai/grok-imagine-image-pro` | xAI | 1024x1024 | $0.064 |
-| `bytedance/seedream-5-pro` | ByteDance | 1024x1024 – 2848x1600 (8 sizes) | $0.04825 / $0.0955 |
+| `openai/gpt-image-2` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.061 / $0.121 |
+| `openai/gpt-image-2.5-flare` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
+| `openai/gpt-image-2.5-sunburst` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
+| `openai/gpt-image-2.6-flare` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
+| `openai/gpt-image-2.6-sunburst` | OpenAI | 1024x1024, 1536x1024, 1024x1536 | $0.281 / $0.561 |
+| `google/nano-banana` | Google | 1024x1024 | $0.051 |
+| `google/nano-banana-2` | Google | 1024x1024 | $0.091 |
+| `google/nano-banana-2-lite` | Google | 1024x1024 | $0.051 |
+| `google/nano-banana-2.1` | Google | 1024x1024 | $0.071 |
+| `google/nano-banana-pro` | Google | 1024x1024, 2048x2048, 4096x4096 | $0.171 / $0.171 / $0.301 |
+| `zai/cogview-4` | Zhipu AI | 512x512 – 1440x1440 | $0.016 / $0.021 |
+| `xai/grok-imagine-image` | xAI | 1024x1024 | $0.021 |
+| `xai/grok-imagine-image-2.0` | xAI | 1024x1024 | $0.041 |
+| `xai/grok-imagine-image-pro` | xAI | 1024x1024 | $0.061 |
+| `bytedance/seedream-5-pro` | ByteDance | 1024x1024 – 2848x1600 (8 sizes) | $0.046 / $0.091 |
 
-`GET /api/v1/images/models` returns the same catalog with `pricing.sizes[]` per model (catalog rates, before margin and fee). `openai/dall-e-3` was removed from the catalog and now returns the unknown-model `400`.
+`GET /api/v1/images/models` returns the same catalog with `pricing.sizes[]` per model (catalog rates, before the fee). `openai/dall-e-3` was removed from the catalog and now returns the unknown-model `400`.
 
 #### Seedream 5.0 Pro Sizes
 
 `bytedance/seedream-5-pro` is ByteDance's flagship image model (up to 4K-class
 resolution). Pricing is by output pixel count — sizes at or below ~2.36M pixels
-bill $0.04825, larger sizes bill $0.0955 (catalog $0.045 / $0.09 + 5% + $0.001):
+bill $0.046, larger sizes bill $0.091 (catalog $0.045 / $0.09 + $0.001):
 
 | Size | Price | Use Case |
 |------|-------|----------|
-| `1024x1024` | $0.04825 | Standard (default) |
-| `1280x720` | $0.04825 | HD landscape |
-| `2048x1024` | $0.04825 | Wide banner |
-| `2048x2048` | $0.0955 | High-resolution square |
-| `2304x1728` / `1728x2304` | $0.0955 | 4:3 / 3:4 print-quality |
-| `2848x1600` / `1600x2848` | $0.0955 | 16:9 / 9:16 4K-class |
+| `1024x1024` | $0.046 | Standard (default) |
+| `1280x720` | $0.046 | HD landscape |
+| `2048x1024` | $0.046 | Wide banner |
+| `2048x2048` | $0.091 | High-resolution square |
+| `2304x1728` / `1728x2304` | $0.091 | 4:3 / 3:4 print-quality |
+| `2848x1600` / `1600x2848` | $0.091 | 16:9 / 9:16 4K-class |
 
 Seedream 5.0 Pro generations take **~2 minutes** — calls always resolve through
 the async `202` + poll flow described below, and you are only charged when the
@@ -92,12 +96,12 @@ image completes.
 
 | Size | Price | Use Case |
 |------|-------|----------|
-| `512x512` | $0.01675 | Thumbnails, icons |
-| `768x768` | $0.01675 | Social media |
-| `1024x1024` | $0.01675 | Standard (default) |
-| `768x1344` | $0.01675 | Portrait / mobile |
-| `1344x768` | $0.01675 | Landscape / banner |
-| `1440x1440` | $0.022 | High resolution |
+| `512x512` | $0.016 | Thumbnails, icons |
+| `768x768` | $0.016 | Social media |
+| `1024x1024` | $0.016 | Standard (default) |
+| `768x1344` | $0.016 | Portrait / mobile |
+| `1344x768` | $0.016 | Landscape / banner |
+| `1440x1440` | $0.021 | High resolution |
 
 ## How it works — hybrid sync/async flow & settlement
 
@@ -151,7 +155,7 @@ switch to an async job you poll. The split is purely by elapsed time:
   "model": "openai/gpt-image-2",
   "size": "1024x1024",
   "n": 1,
-  "price": { "amount": "0.064000", "currency": "USD" },
+  "price": { "amount": "0.061000", "currency": "USD" },
   "payment_status": "verified",
   "created": 1706000000,
   "poll_url": "/api/v1/images/generations/img_8f3a…",
@@ -191,7 +195,7 @@ Plain OpenAI SDKs don't understand the `202` envelope. Use a model that complete
       "revised_prompt": "..."
     }
   ],
-  "price": { "amount": "0.016750", "currency": "USD", "basis": "per_image", "pricePerImage": 0.01575, "totalImages": 1 },
+  "price": { "amount": "0.016000", "currency": "USD", "basis": "per_image", "pricePerImage": 0.015, "totalImages": 1 },
   "payment": { "status": "settled", "tx_hash": "0x…", "network": "base" }
 }
 ```
@@ -208,8 +212,8 @@ Headers: `PAYMENT-RESPONSE` (x402 settlement receipt) and `X-Payment-Receipt` (t
 | `data[].url` | string | Permanent BlockRun-hosted proxy URL — for every model, including the ones whose raw output is base64 (`openai/gpt-image-*`, `google/nano-banana*`, `xai/grok-imagine-image*`). The image is mirrored to durable storage **before** the charge: if storage is unavailable at that point, nothing is settled and the call answers `202` (`payment_status: "not_charged"`, `Retry-After: 5`) — poll `poll_url` with the same wallet. Only a job that has already been paid for can hand back an unmirrored copy (the upstream URL or a `data:image/...;base64,` URI), with `backed_up: false` |
 | `data[].backed_up` | boolean | `true` when the image is served from BlockRun's durable storage |
 | `data[].revised_prompt` | string | Expanded prompt (when the model rewrites it) |
-| `price.amount` | string | USD billed for this call (includes the 5% margin and the $0.001 transaction fee) |
-| `price.basis` / `price.pricePerImage` / `price.totalImages` | string / number / integer | How `amount` was derived: `"per_image"`, the per-image price after the 5% margin (before the fee), and `n` |
+| `price.amount` | string | USD billed for this call (includes the $0.001 transaction fee) |
+| `price.basis` / `price.pricePerImage` / `price.totalImages` | string / number / integer | How `amount` was derived: `"per_image"`, the per-image price (before the fee), and `n` |
 | `usage` | object | Only when the model reports token usage. Informational — images are priced per image, not per token |
 | `payment.status` | string | `settled` \| `already_settled` |
 | `payment.tx_hash` | string | On-chain USDC settlement tx (also in `X-Payment-Receipt`) |
@@ -311,33 +315,31 @@ console.log(result2.data[0].url);
 Every price below is the amount quoted in the `402` challenge (`price.amount`) and billed in USDC:
 
 ```
-billed = catalog rate for the size × n × 1.05   (5% platform margin on media)
+billed = catalog rate for the size × n          (no markup on media)
        + $0.001                                 (flat transaction fee, once per call)
 ```
 
-`n` multiplies the margined rate; the transaction fee is charged once per call, not per image. The catalog rates themselves are published by `GET /api/v1/images/models`.
+`n` multiplies the catalog rate; the transaction fee is charged once per call, not per image. The catalog rates themselves are published by `GET /api/v1/images/models`.
 
 | Model | Size | Catalog rate | Billed (n=1) |
 |-------|------|-------|-------|
-| CogView-4 | 512x512 – 1344x768 | $0.015 | **$0.01675** |
-| CogView-4 | 1440x1440 | $0.02 | $0.022 |
-| GPT Image 1 | 1024x1024 | $0.02 | $0.022 |
-| GPT Image 1 | 1536x1024 / 1024x1536 | $0.04 | $0.043 |
-| ChatGPT Images 2.0 | 1024x1024 | $0.06 | $0.064 |
-| ChatGPT Images 2.0 | 1536x1024 / 1024x1536 | $0.12 | $0.127 |
-| GPT Image 2.5 Flare / Sunburst | 1024x1024 | $0.28 | $0.295 |
-| GPT Image 2.5 Flare / Sunburst | 1536x1024 / 1024x1536 | $0.56 | $0.589 |
-| Grok Imagine | 1024x1024 | $0.02 | $0.022 |
-| Grok Imagine 2.0 | 1024x1024 | $0.04 | $0.043 |
-| Grok Imagine Pro | 1024x1024 | $0.06 | $0.064 |
-| Nano Banana | 1024x1024 | $0.05 | $0.0535 |
-| Nano Banana 2 | 1024x1024 | $0.09 | $0.0955 |
-| Nano Banana 2 Lite | 1024x1024 | $0.05 | $0.0535 |
-| Nano Banana 2.1 | 1024x1024 | $0.07 | $0.0745 |
-| Nano Banana Pro | 1024x1024 / 2048x2048 | $0.17 | $0.1795 |
-| Nano Banana Pro 4K | 4096x4096 | $0.30 | $0.316 |
-| Seedream 5.0 Pro | ≤ ~2.36M pixels (1024x1024, 1280x720, 2048x1024) | $0.045 | $0.04825 |
-| Seedream 5.0 Pro | > 2.36M pixels (2048x2048 and larger) | $0.09 | $0.0955 |
+| CogView-4 | 512x512 – 1344x768 | $0.015 | **$0.016** |
+| CogView-4 | 1440x1440 | $0.02 | $0.021 |
+| ChatGPT Images 2.0 | 1024x1024 | $0.06 | $0.061 |
+| ChatGPT Images 2.0 | 1536x1024 / 1024x1536 | $0.12 | $0.121 |
+| GPT Image 2.5 Flare / Sunburst | 1024x1024 | $0.28 | $0.281 |
+| GPT Image 2.5 Flare / Sunburst | 1536x1024 / 1024x1536 | $0.56 | $0.561 |
+| Grok Imagine | 1024x1024 | $0.02 | $0.021 |
+| Grok Imagine 2.0 | 1024x1024 | $0.04 | $0.041 |
+| Grok Imagine Pro | 1024x1024 | $0.06 | $0.061 |
+| Nano Banana | 1024x1024 | $0.05 | $0.051 |
+| Nano Banana 2 | 1024x1024 | $0.09 | $0.091 |
+| Nano Banana 2 Lite | 1024x1024 | $0.05 | $0.051 |
+| Nano Banana 2.1 | 1024x1024 | $0.07 | $0.071 |
+| Nano Banana Pro | 1024x1024 / 2048x2048 | $0.17 | $0.171 |
+| Nano Banana Pro 4K | 4096x4096 | $0.30 | $0.301 |
+| Seedream 5.0 Pro | ≤ ~2.36M pixels (1024x1024, 1280x720, 2048x1024) | $0.045 | $0.046 |
+| Seedream 5.0 Pro | > 2.36M pixels (2048x2048 and larger) | $0.09 | $0.091 |
 
 ## Error Codes
 
@@ -358,16 +360,16 @@ The unpaid `402` is a normal x402 challenge: the signable requirements live in t
 ```json
 {
   "x402Version": 2,
-  "accepts": [{ "scheme": "exact", "network": "eip155:8453", "amount": "53500", "asset": "0x8335…", "payTo": "0x…", "maxTimeoutSeconds": 600 }],
+  "accepts": [{ "scheme": "exact", "network": "eip155:8453", "amount": "51000", "asset": "0x8335…", "payTo": "0x…", "maxTimeoutSeconds": 600 }],
   "error": "Payment Required",
   "message": "This endpoint requires x402 payment",
-  "price": { "amount": "0.053500", "currency": "USD", "basis": "per_image", "pricePerImage": 0.0525, "totalImages": 1 },
+  "price": { "amount": "0.051000", "currency": "USD", "basis": "per_image", "pricePerImage": 0.05, "totalImages": 1 },
   "generation_info": { "generation_time": "~10s-10min upstream depending on model and prompt complexity", "flow": "hybrid", "note": "..." },
   "paymentInfo": { "network": "base", "asset": "USDC", "x402Version": 2 }
 }
 ```
 
-`price.amount` is the billed total; `pricePerImage` is the per-image price after the 5% margin, before the once-per-call fee (`amount = pricePerImage × totalImages + $0.001`).
+`price.amount` is the billed total; `pricePerImage` is the per-image price, before the once-per-call fee (`amount = pricePerImage × totalImages + $0.001`).
 
 When a payment header is present but rejected, the body is `{ "error": "Payment verification failed", "code", "message"?, "details" }` and `code` is machine-readable:
 
@@ -390,11 +392,13 @@ A `402 { "error": "Payment settlement failed" }` (with a `PAYMENT-RESPONSE` head
 | Pro-level quality at Flash speed | `google/nano-banana-2` |
 | Fast & reliable | `google/nano-banana` |
 | Best prompt following | `openai/gpt-image-2` |
-| OpenAI's most capable / precision editing | `openai/gpt-image-2.5-sunburst` (accepts `quality`) |
+| OpenAI's newest, detailed work and editing | `openai/gpt-image-2.6-sunburst` (accepts `quality` and `complexity`) |
+| GPT Image 2.6 at lower latency | `openai/gpt-image-2.6-flare` (generation only, accepts `quality` and `complexity`) |
+| OpenAI precision editing, previous generation | `openai/gpt-image-2.5-sunburst` (accepts `quality`) |
 | GPT Image 2.5 at lower latency | `openai/gpt-image-2.5-flare` (generation only, accepts `quality`) |
 | Largest output (up to 2848x1600 / 4K-class) | `bytedance/seedream-5-pro` (async, ~2 min) |
-| Image editing (img2img) | `openai/gpt-image-1`, `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst`, `google/nano-banana`, `google/nano-banana-2`, `google/nano-banana-2-lite`, `google/nano-banana-2.1`, or `google/nano-banana-pro` |
-| Multi-image fusion (ref + logo → 1 image) | any edit-capable `google/nano-banana*` (≤3) or `openai/gpt-image-1/2/2.5-sunburst` (≤4) — see [Image Editing](image-editing.md) |
+| Image editing (img2img) | `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-sunburst`, `google/nano-banana`, `google/nano-banana-2`, `google/nano-banana-2-lite`, `google/nano-banana-2.1`, or `google/nano-banana-pro` |
+| Multi-image fusion (ref + logo → 1 image) | any edit-capable `google/nano-banana*` (≤3) or `openai/gpt-image-2/2.5-sunburst/2.6-sunburst` (≤4) — see [Image Editing](image-editing.md) |
 | Multilingual text in images / character consistency | `openai/gpt-image-2` |
 | xAI-style stylization | `xai/grok-imagine-image-pro` |
 

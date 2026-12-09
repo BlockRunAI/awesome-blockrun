@@ -38,7 +38,7 @@ Solana batch funding challenges identify the configured public resource URL, not
 ## Discover supported requests before paying
 
 - Read the current model list. `openai/gpt-4.1-nano` was retired by OpenAI on October 23, 2026, and on Base chat requests for it now route to `openai/gpt-5-nano`. `openai/gpt-4.1-mini` is available, though OpenAI has scheduled its dated snapshot for removal on January 14, 2027.
-- Music costs **$0.20 per track including the transaction fee**. Read the live `402` quote before signing.
+- Music is priced per model, transaction fee included: ElevenLabs Music **$0.0025 per second** of `duration_seconds` plus $0.001 per call, Lyria 3 Clip **$0.041** per 30-second clip, Lyria 3.5 **$0.081** per song, MiniMax **$0.20** per track. Read the live `402` quote before signing.
 - Crypto, FX and commodity spot prices are free daily closes (`realtime: false`). FX and commodity history is unsupported (`501`). US stock prices are on-chain and paid ($0.005): each gateway prices its own chain (Base or Solana), and a ticker with no on-chain market there answers `404` before payment — check `onchain` in the US list, or `?covered=true`. US history and non-US price/history answer `501` before any payment. See [Market Data](market-data.md).
 - UMA markets requires `state`. Kalshi trades requires `ticker` or `event_ticker`.
 - Smart activity requires at least one meaningful threshold: PnL of 5000, ROI of 0.15, 100 trades, or volume of 10000. Per-market smart money uses a PnL threshold of 1000; the alternative thresholds remain valid.

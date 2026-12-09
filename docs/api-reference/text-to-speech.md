@@ -44,14 +44,15 @@ GET  https://blockrun.ai/api/v1/audio/voices           # list voices (free)
 
 | Model ID | Price | Max input | Best for |
 |----------|-------|-----------|----------|
-| `elevenlabs/flash-v2.5` | $0.0525 / 1k chars | 40,000 | Real-time voice agents (~75ms) |
-| `elevenlabs/turbo-v2.5` | $0.0525 / 1k chars | 40,000 | Balanced quality/latency |
-| `elevenlabs/multilingual-v2` | $0.105 / 1k chars | 10,000 | Studio-grade narration |
-| `elevenlabs/v3` | $0.105 / 1k chars | 5,000 | Maximum expressiveness |
+| `elevenlabs/flash-v2.5` | $0.04 / 1k chars | 40,000 | Real-time voice agents (~75ms) |
+| `elevenlabs/multilingual-v2` | $0.08 / 1k chars | 10,000 | Studio-grade narration |
+| `elevenlabs/v3` | $0.08 / 1k chars | 5,000 | Maximum expressiveness |
 | `bytedance/seed-audio-1.0` | $0.003 / second of audio | 3,000 | Prompt-directed audio creation (voice, emotion, staging) |
 
+`elevenlabs/turbo-v2.5` is deprecated by ElevenLabs and no longer listed; it still works at the Flash price. Use `elevenlabs/flash-v2.5`.
+
 :::info
-ElevenLabs models: price = `(characters / 1000) × rate`, where the rate above already includes the 5% BlockRun media margin (catalog $0.05 / $0.10 × 1.05), floored at $0.001, **plus the flat $0.001 transaction fee** charged on every paid call — so the minimum quote is **$0.002** per request and 1,000 characters on `flash-v2.5` is **$0.0535**. The price is quoted up front in the 402 challenge and settlement only fires after the audio is generated and stored — a failed generation is never charged.
+ElevenLabs models: price = `(characters / 1000) × rate`, where the rate above is ElevenLabs' own price with no markup, floored at $0.001, **plus the flat $0.001 transaction fee** charged on every paid call — so the minimum quote is **$0.002** per request and 1,000 characters on `flash-v2.5` is **$0.041**. The price is quoted up front in the 402 challenge and settlement only fires after the audio is generated and stored — a failed generation is never charged.
 :::
 
 #### Seed Audio 1.0 (ByteDance)
@@ -70,8 +71,8 @@ inside `input`, and the model performs it. Example:
 
 Differences from the ElevenLabs models:
 
-- **Billing is per second of output audio** ($0.003/second, a final rate — the
-  5% margin is *not* added on top; only the $0.001 transaction fee is). Since
+- **Billing is per second of output audio** ($0.003/second, the provider's rate with
+  no markup; only the $0.001 transaction fee is added). Since
   the exact duration isn't known before synthesis, the 402 quote prices an
   **estimated duration** derived from your input length (CJK text estimates
   slower speech than Latin text). The 402 body reports the estimate in
@@ -88,10 +89,10 @@ An unpaid POST returns `402` with the x402 requirement in the `X-Payment-Require
 ```json
 {
   "x402Version": 2,
-  "accepts": [{ "scheme": "exact", "network": "eip155:8453", "amount": "53500", "asset": "0x8335…", "payTo": "0x…", "maxTimeoutSeconds": 300 }],
+  "accepts": [{ "scheme": "exact", "network": "eip155:8453", "amount": "51000", "asset": "0x8335…", "payTo": "0x…", "maxTimeoutSeconds": 300 }],
   "error": "Payment Required",
   "message": "This endpoint requires x402 payment",
-  "price": { "amount": "0.053500", "currency": "USD" },
+  "price": { "amount": "0.051000", "currency": "USD" },
   "generation_info": {
     "characters": 1000,
     "model": "elevenlabs/flash-v2.5",
@@ -136,11 +137,13 @@ POST /api/v1/audio/sound-effects
 |-----------|------|----------|-------------|
 | `model` | string | No | `elevenlabs/sound-effects` (the only model; default) |
 | `text` | string | Yes | Description of the sound effect (1–1,000 chars) |
-| `duration_seconds` | number | No | 0.5–22s (auto if omitted) |
+| `duration_seconds` | number | No | 0.5–22s (defaults to 10) |
 | `prompt_influence` | number | No | 0–1, how strictly to follow the prompt |
 | `response_format` | string | No | `mp3` (default), `opus`, `pcm`, `wav` |
 
-Flat price: **$0.0535 / generation** ($0.05 base + 5% margin + the $0.001 transaction fee), regardless of duration. The 402 body is `{ error, message, price: { amount, currency }, paymentInfo }`.
+Generated with ElevenLabs' v3 sound model. `duration_seconds` defaults to 10.
+
+Flat price: **$0.051 / generation** ($0.05 base + the $0.001 transaction fee), regardless of duration. The 402 body is `{ error, message, price: { amount, currency }, paymentInfo }`.
 
 Response:
 
@@ -148,7 +151,7 @@ Response:
 {
   "created": 1733443200,
   "model": "elevenlabs/sound-effects",
-  "data": [{ "url": "https://blockrun.ai/api/media/audios/2026/06/05/....mp3", "format": "mp3" }]
+  "data": [{ "url": "https://blockrun.ai/api/media/audios/2026/06/05/....mp3", "format": "mp3", "duration_seconds": 5 }]
 }
 ```
 

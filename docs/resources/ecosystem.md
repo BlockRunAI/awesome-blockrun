@@ -13,7 +13,7 @@ Projects, integrations, and partners building with BlockRun and x402. Every row 
 
 | Project | What it is | Install |
 |---------|------------|---------|
-| [blockrun-mcp](https://github.com/BlockRunAI/blockrun-mcp) | MCP server for Claude Code and any MCP client — 19 tools: chat across the full model catalog, image / video / music / speech, web + neural search, prediction markets (read **and** trade Polymarket), crypto data, Pyth prices, multi-chain RPC, DeFi data, sandboxed code exec, phone calls, wallet | `claude mcp add blockrun -s user -- npx -y @blockrun/mcp@latest` |
+| [blockrun-mcp](https://github.com/BlockRunAI/blockrun-mcp) | MCP server for Claude Code and any MCP client — 21 tools: chat across the full model catalog, image / video / music / speech, web + neural search, prediction markets (read **and** trade Polymarket), crypto data, Pyth prices, multi-chain RPC, DeFi data, sandboxed code exec, phone calls, wallet | `claude mcp add blockrun -s user -- npx -y @blockrun/mcp@latest` |
 | [blockrun-cli](https://github.com/BlockRunAI/blockrun-cli) | Umbrella CLI (`blockrun`) + `@blockrun/core` shared kernel — one wallet, one x402 payment path, one `{ok,data\|error}` output contract. ~40 commands: wallet, inference, multimodal, data, generic `api` / `pay` for any x402 endpoint, spending guardrails, agent skills; prefix discovery routes to ClawRouter, Franklin, MCP and the Codex bridge | `npm install -g @blockrun/cli` |
 | [ClawRouter](https://github.com/BlockRunAI/ClawRouter) | The agent-native LLM router — every frontier model behind one wallet, <1ms local routing, USDC on Base & Solana via x402. OpenClaw plugin; free models need no wallet | `npm install -g @blockrun/clawrouter` |
 | [router-core](https://github.com/BlockRunAI/router-core) | The routing engine underneath ClawRouter, Franklin, ClawRouter-Hermes and dsh-clawrouter. Deterministic, constraint-first model routing — classify, hard-filter, rank — locally in <1ms, with no inference call. Product-neutral: no wallet, gateway, or telemetry | Library (`@blockrun/router-core`, consumed from GitHub) |
@@ -82,15 +82,15 @@ Projects, integrations, and partners building with BlockRun and x402. Every row 
 
 | Product | Endpoint | Pricing | Status |
 |---------|----------|---------|--------|
-| **LLM Chat** | `/api/v1/chat/completions` | Per token (vendor list price + 5% platform fee) + $0.001/request | ✅ Live |
+| **LLM Chat** | `/api/v1/chat/completions` | Per token (vendor list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list), no platform fee) + $0.001/request | ✅ Live |
 | **Anthropic-Compat** | `/api/v1/messages` | Per token + $0.001/request | ✅ Live |
 | **Responses API** | `/api/v1/responses` | Per token + $0.001/request | ✅ Live |
-| **Image Generation** | `/api/v1/images/generations` | from about $0.017/image | ✅ Live |
+| **Image Generation** | `/api/v1/images/generations` | from about $0.016/image | ✅ Live |
 | **Image Editing** | `/api/v1/images/image2image` · `/api/v1/images/edits` | Per image (same as generation) | ✅ Live |
 | **Video Generation** | `/api/v1/videos/generations` | Per second / per M tokens | ✅ Live |
-| **Music Generation** | `/api/v1/audio/generations` | $0.20/track | ✅ Live |
-| **Text-to-Speech** | `/api/v1/audio/speech` | $0.0525–0.105/1k chars; Seed Audio $0.003/sec | ✅ Live |
-| **Sound Effects** | `/api/v1/audio/sound-effects` | $0.0535/generation | ✅ Live |
+| **Music Generation** | `/api/v1/audio/generations` | from $0.0135 (ElevenLabs, 5s); $0.041–$0.20/track | ✅ Live |
+| **Text-to-Speech** | `/api/v1/audio/speech` | $0.04–0.08/1k chars; Seed Audio $0.003/sec | ✅ Live |
+| **Sound Effects** | `/api/v1/audio/sound-effects` | $0.051/generation | ✅ Live |
 | **Voice Calls** | `/api/v1/voice/call` | $0.541 flat | ✅ Live |
 | **Phone Numbers** | `/api/v1/phone/numbers/*` | $5.001/30 days | ✅ Live |
 | **Search** | `/api/v1/search` | $0.081/call | ✅ Live |
@@ -111,7 +111,7 @@ Projects, integrations, and partners building with BlockRun and x402. Every row 
 | **Pricing** | `/api/pricing` | Free | ✅ Live |
 | **Balance** | `/api/v1/balance` | Free | ✅ Live |
 
-Per-token chat carries a **5% platform fee** on the vendor's list price, then the flat $0.001 transaction fee. Most media generation carries a 5% margin; Live Search is a flat price per call. See [Pricing](../products/intelligence/pricing.md) and the full [x402 endpoint catalog](../x402/endpoints.md).
+Per-token chat is billed at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list) with **no platform fee**, and media at the provider's price with no markup, plus the flat $0.001 transaction fee. Live Search is a flat price per call. See [Pricing](../products/intelligence/pricing.md) and the full [x402 endpoint catalog](../x402/endpoints.md).
 
 ## Framework Integrations
 
@@ -186,25 +186,24 @@ BlockRun routes to these providers via x402:
 | OpenAI | GPT-6 Astra, GPT-6 Sol, GPT-6 Luna, GPT-5.6 Sol, GPT-5.5, GPT-5.4, GPT-5.4 Pro, GPT-5.2 | $0.10–$30.00 / $0.50–$180.00 |
 | Anthropic | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 4.5 | $1.00–$10.00 / $5.00–$50.00 |
 | Google | Gemini 3.1 Pro, Gemini 3.5 Flash | $1.50–$2.00 / $9.00–$12.00 |
-| DeepSeek | DeepSeek Chat (V4.1 Flash), DeepSeek Reasoner (V4.1 Flash), DeepSeek V4 Flash Vision, DeepSeek V4 Pro | $0.14–$1.32 / $0.28–$3.96 |
+| DeepSeek | DeepSeek Chat (V4.1 Flash), DeepSeek Reasoner (V4.1 Flash), DeepSeek V4 Flash Vision, DeepSeek V4 Pro | $0.093–$1.32 / $0.186–$3.96 |
 | xAI | Grok 4.7, Grok 4.6, Grok 4.5, Grok 4.3, Grok Build 0.1 | $1.00–$2.00 / $2.00–$6.00 |
 | Z.AI | GLM-5.2 (1M context), GLM-5.1, GLM-5, GLM-5 Turbo | $1.00–$1.40 / $3.20–$4.40 |
 | Moonshot | Kimi K3.1 Pro (1M context, image + text input) | $2.00 / $10.00 |
 | MiniMax | MiniMax M3 (1M context) | $0.30 / $1.20 |
 | Qwen | Qwen3.8 Max (flagship), Qwen3.7 Max (1M context) | $1.48–2.00 / $4.43–6.00 |
-| Free tier | 8 free reasoning, coding, and vision models | **Free** |
+| Free tier | 9 free reasoning, coding, and vision models | **Free** |
 
 ### Image Models
 
 | Model | Price per image |
 |-------|----------------|
-| OpenAI GPT Image 1 | $0.022–0.043 |
-| OpenAI ChatGPT Images 2.0 | $0.064–0.127 |
-| OpenAI GPT Image 2.5 Flare / Sunburst | $0.295–0.589 |
-| Nano Banana | $0.0535 |
-| Nano Banana Pro | $0.1795–0.316 |
-| CogView-4 | $0.01675–0.022 |
-| Grok Imagine / Grok Imagine Pro | $0.022 / $0.064 |
+| OpenAI ChatGPT Images 2.0 | $0.061–0.121 |
+| OpenAI GPT Image 2.5 Flare / Sunburst | $0.281–0.561 |
+| Nano Banana | $0.051 |
+| Nano Banana Pro | $0.171–0.301 |
+| CogView-4 | $0.016–0.021 |
+| Grok Imagine / Grok Imagine Pro | $0.021 / $0.061 |
 
 Prices include the $0.001 transaction fee and vary by size; every model and size is in [Image Generation](../api-reference/image-generation.md).
 

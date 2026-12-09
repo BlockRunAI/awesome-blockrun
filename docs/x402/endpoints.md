@@ -24,9 +24,11 @@ The same paths are available on each gateway. The 402 response advertises which 
 | `nano.blockrun.ai` | Polygon / Arbitrum / Optimism / Unichain via Circle Gateway | USDC | Batched (Nanopayments) | Gas-free, sub-cent floor, batched onchain settlement. Base buyers use `blockrun.ai` (native x402). See [the Nanopayments launch post](https://blockrun.ai/signal/nanopayments-mainnet-circle-gateway). |
 | `xrpl.blockrun.ai` | XRP Ledger | RLUSD (Ripple-issued USD) | — | **Sunset — the gateway no longer serves requests** (returns 404 as of 2026-08-29). Use Base or Solana. See the [XRPL SDK notice](../sdks/xrpl.md). |
 
+Testnet (`testnet.blockrun.ai`, Base Sepolia) was retired on 2026-10-02; use mainnet.
+
 All live gateways implement [x402 v2](https://x402.org). Facilitators: Coinbase CDP for Base, PayAI for Solana, Circle Gateway for `nano.blockrun.ai`.
 
-Per-token chat (`/chat/completions`, `/messages`, `/responses`) is billed at the vendor's list price plus a **5% platform fee**, then the flat **$0.001 / request** transaction fee. Media generation carries a 5% margin; Live Search is a flat $0.08 per call. Flat prices quoted below already include the transaction fee; per-unit rates (per 1k characters, per second) are shown with the fee separately.
+Per-token chat (`/chat/completions`, `/messages`, `/responses`) is billed at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list) with **no platform fee**, plus the flat **$0.001 / request** transaction fee. Media generation is billed at the provider's price with no markup; Live Search is a flat $0.08 per call. Flat prices quoted below already include the transaction fee; per-unit rates (per 1k characters, per second) are shown with the fee separately.
 
 ## Discovery
 
@@ -40,7 +42,7 @@ Replace `blockrun.ai` with `sol.blockrun.ai` or `nano.blockrun.ai` to discover t
 
 ## AI Model Gateway
 
-OpenAI-compatible. 89 models across chat, reasoning, coding, and vision — plus image, video, music, and speech generation. Per-model pricing is published live at `/api/v1/models`.
+OpenAI-compatible. 92 models across chat, reasoning, coding, and vision — plus image, video, music, and speech generation. Per-model pricing is published live at `/api/v1/models`.
 
 | Method | Path | Purpose | Pricing |
 |---|---|---|---|
@@ -60,10 +62,10 @@ OpenAI-compatible. 89 models across chat, reasoning, coding, and vision — plus
 | GET  | `/api/v1/videos/generations/{id}` | Async video poll (settlement happens here on completion) | Free |
 | POST | `/api/v1/videos` | Standard multimodal `content[]` body — delegates to `/videos/generations` | Per second / token-metered |
 | GET  | `/api/v1/videos/{id}` | Poll a job created via `/api/v1/videos` | Free |
-| POST | `/api/v1/audio/speech` | Text-to-speech (ElevenLabs voices, `bytedance/seed-audio-1.0`) | $0.0525–$0.105 / 1k chars (ElevenLabs) or $0.003 / second of audio (Seed Audio), + $0.001 per call |
-| POST | `/api/v1/audio/generations` | Music generation (MiniMax Music) | $0.20 / track |
+| POST | `/api/v1/audio/speech` | Text-to-speech (ElevenLabs voices, `bytedance/seed-audio-1.0`) | $0.04–$0.08 / 1k chars (ElevenLabs) or $0.003 / second of audio (Seed Audio), + $0.001 per call |
+| POST | `/api/v1/audio/generations` | Music generation (ElevenLabs Music, Google Lyria 3.5 and 3 Clip, MiniMax Music) | $0.0025/second + $0.001 (ElevenLabs), $0.041 / clip (Lyria 3 Clip), $0.081 / song (Lyria 3.5), $0.20 / track (MiniMax) |
 | GET  | `/api/v1/audio/generations/{id}` | Poll a music job | Free |
-| POST | `/api/v1/audio/sound-effects` | Sound-effect generation | $0.0535 / generation |
+| POST | `/api/v1/audio/sound-effects` | Sound-effect generation | $0.051 / generation |
 | GET  | `/api/v1/audio/voices` | List available TTS voices | Free |
 | POST | `/api/v1/portrait/enroll` | Enroll AI character as a Virtual Portrait (`ta_xxx`) for Seedance | **$0.011 / enrollment** |
 | GET  | `/api/v1/wallet/{address}/portraits` | List a wallet's enrolled Virtual Portraits | Free (rate-limited) |

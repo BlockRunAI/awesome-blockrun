@@ -14,8 +14,8 @@ Frequently asked questions about BlockRun — payments, products, models, wallet
 BlockRun is economic infrastructure for AI agents. It provides:
 - **Trading** — Franklin's built-in trading tools: live signals, paper trading, Polymarket bets, and a trade-plan gate for real money
 - **Creation** — generate images, video, music, and speech, paid per output
-- **Intelligence** — Access to 89 chat models via x402 micropayments
-- **Routing** — ClawRouter picks the cheapest capable model locally, in under 1ms
+- **Intelligence** — Access to 92 chat models via x402 micropayments
+- **Routing** — ClawRouter picks a model locally, in under 1ms, from the ones that can serve the request, and says why
 
 ### What makes BlockRun different?
 
@@ -29,9 +29,9 @@ BlockRun is economic infrastructure for AI agents. It provides:
 ### Is BlockRun free?
 
 - **Trading (Franklin):** Free and open source — you pay only for the market data and models the tools use
-- **Creation:** Pay-per-use — images from about $0.017, video from $0.05/sec, music $0.20/track, text-to-speech $0.0525–0.105 per 1k chars (Seed Audio $0.003 per second of audio)
-- **Intelligence:** Vendor list price plus a **5% platform fee** on per-token chat (since 2026-11-18), then a flat $0.001 transaction fee per request. Most media generation carries a 5% margin; Live Search is a flat price per call.
-- **Free tier:** 8 free chat, reasoning and vision models with no per-token charge
+- **Creation:** Pay-per-use — images from about $0.016, video from $0.05/sec, music $0.0025/s (ElevenLabs) or $0.041–$0.20 per track (Lyria, MiniMax), text-to-speech $0.04–0.08 per 1k chars (Seed Audio $0.003 per second of audio)
+- **Intelligence:** Vendor list price on per-token chat (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list) with **no platform fee**, plus a flat $0.001 transaction fee per request. Media is billed at the provider's price with no markup; Live Search is a flat price per call.
+- **Free tier:** 9 free chat, reasoning and vision models with no per-token charge
 
 ## Products
 
@@ -51,7 +51,7 @@ nano-banana is the image-generation capability — Nano Banana, GPT Image, CogVi
 
 ### What is ClawRouter?
 
-ClawRouter is the open-source LLM router for autonomous agents — it classifies each request locally and routes it to the cheapest capable model in under 1ms, paying per request in USDC on Base or Solana. It ships as an OpenClaw plugin and as ports for Hermes, DeepSeek Harness, Codex and the OKX OnchainOS wallet. See [ClawRouter](../products/routing/clawrouter.md) and the [Ecosystem](ecosystem.md).
+ClawRouter is the open-source LLM router for autonomous agents — it classifies each request locally, drops every model that can't serve it, and picks among the rest in under 1ms with the reason attached, paying per request in USDC on Base or Solana. It ships as an OpenClaw plugin and as ports for Hermes, DeepSeek Harness, Codex and the OKX OnchainOS wallet. See [ClawRouter](../products/routing/clawrouter.md) and the [Ecosystem](ecosystem.md).
 
 ### What is Franklin?
 
@@ -115,13 +115,13 @@ No. Franklin's trading tools are free and open source. You pay only for the paid
 
 ### Is there a per-request fee?
 
-Yes — a flat $0.001 transaction fee on every paid call, which covers on-chain settlement, and on per-token chat a 5% platform fee on the vendor's list price.
+Yes — a flat $0.001 transaction fee on every paid call, which covers on-chain settlement. There is no platform fee on top of the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list).
 
 ## Technical
 
 ### Which AI models are available?
 
-89 models including:
+92 models including:
 - OpenAI (GPT-6 Astra, GPT-6 Sol, GPT-6 Luna, GPT-5.6 Sol, GPT-5.5, GPT-5.4, GPT-5.4 Pro, GPT-5.2)
 - Anthropic (Claude Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 4.5)
 - Google (Gemini 3.1 Pro, Gemini 3.5 Flash)
@@ -131,7 +131,7 @@ Yes — a flat $0.001 transaction fee on every paid call, which covers on-chain 
 - MiniMax (MiniMax M3)
 - Qwen (Qwen3.8 Max, Qwen3.7 Max — 1M context)
 - xAI (Grok 4.7, Grok 4.6, Grok 4.5, Grok 4.3, Grok Build 0.1)
-- Plus 8 free reasoning, coding, and vision models
+- Plus 9 free reasoning, coding, and vision models
 
 Full list: [Models](../api-reference/models.md)
 

@@ -1,6 +1,6 @@
 ---
 title: AgentKit Integration
-description: Pair Coinbase AgentKit with BlockRun so your agents both hold on-chain assets and pay per request for 117 AI models.
+description: Pair Coinbase AgentKit with BlockRun so your agents both hold on-chain assets and pay per request for 123 AI models.
 ---
 
 # AgentKit Integration
@@ -21,7 +21,7 @@ AgentKit provides:
 - Framework extensions (`coinbase-agentkit-langchain`, …)
 
 BlockRun adds:
-- 89 chat models (121 in the full catalog)
+- 92 chat models (121 in the full catalog)
 - Pay-per-request intelligence
 - No API key management
 
@@ -209,7 +209,7 @@ AgentKit handles gas fees for transactions. BlockRun handles AI costs.
 ```python
 # Use cheap models for routine analysis
 routine_analysis = blockrun.chat(
-    "deepseek/deepseek-chat",  # $0.14/M input tokens
+    "deepseek/deepseek-chat",  # $0.093/M input tokens
     "Quick market check..."
 )
 

@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 117 models — chat, image, video, music and speech — from one BlockRun API — vendor list prices, a 5% platform fee on chat, $0.001 per call.
+description: List and price 123 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -68,10 +68,10 @@ Only models that are currently available are returned. Chat rows also carry `ava
 ## Available Models (chat / image / video / music / speech / sound effects)
 
 :::note
-**93 chat / LLM models** are publicly listed on mainnet, plus **14 image**, **7 video**, **1 music**, **5 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
+**91 chat / LLM models** are publicly listed on mainnet, plus **14 image**, **7 video**, **4 music**, **4 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
 :::
 
-All prices shown are the vendor's list rates. Per-token chat paid per call adds a **5% platform fee** on the token amount, then the flat $0.001/request transaction fee. Media carries a 5% platform margin; Live Search is a flat per-call price (see [Search](search.md)).
+All prices shown are the vendor's list rates (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list), with no platform fee on chat and no markup on media. Each paid call adds the flat $0.001/request transaction fee. Live Search is a flat per-call price (see [Search](search.md)).
 
 ### OpenAI GPT-6 Family
 
@@ -95,8 +95,8 @@ Released 2026-07-09 — three fixed tiers (Sol / Terra / Luna) replacing the sin
 
 | Model ID | Name | Input Price | Output Price | Context |
 |----------|------|-------------|--------------|---------|
-| `openai/gpt-5.6-sol` | GPT-5.6 Sol | $4.00/M | $20.00/M | 1M |
-| `openai/gpt-5.6-sol-pro` | GPT-5.6 Sol Pro | $4.00/M | $20.00/M | 1M |
+| `openai/gpt-5.6-sol` | GPT-5.6 Sol | $5.00/M | $30.00/M | 1M |
+| `openai/gpt-5.6-sol-pro` | GPT-5.6 Sol Pro | $5.00/M | $30.00/M | 1M |
 | `openai/gpt-5.6-terra` | GPT-5.6 Terra | $2.00/M | $12.00/M | 1M |
 | `openai/gpt-5.6-terra-pro` | GPT-5.6 Terra Pro | $2.00/M | $12.00/M | 1M |
 | `openai/gpt-5.6-luna` | GPT-5.6 Luna | $0.20/M | $1.20/M | 1M |
@@ -160,6 +160,7 @@ Released 2026-04-23 — first fully retrained base since GPT-4.5.
 | `anthropic/claude-sonnet-4.6` | Claude Sonnet 4.6 | $3.00/M | $15.00/M | 1M |
 | `anthropic/claude-sonnet-5` | Claude Sonnet 5 | $2.00/M | $10.00/M | 1M |
 | `anthropic/claude-sonnet-5.5` | Claude Sonnet 5.5 | $2.00/M | $10.00/M | 1M |
+| `anthropic/claude-haiku-5.5` | Claude Haiku 5.5 | $0.10/M | $0.50/M | 1M |
 | `anthropic/claude-haiku-4.5` | Claude Haiku 4.5 | $1.00/M | $5.00/M | 200K |
 
 :::warning{title="Claude Opus 4.7 / 4.8 / 5 / 5.5, Fable 5 / 5.1 and Sonnet 5 / 5.5 behavior"}
@@ -171,6 +172,8 @@ These models reject all sampling parameters (`temperature`, `top_p`, `top_k`); t
 - **Forced tool choice.** Both — and Fable 5.1 and 5.2 — reject `tool_choice: "required"` / a named tool (Anthropic `any` / `tool`). The gateway serves it as `auto`; name the tool in your prompt if the call must happen.
 - **Turning thinking off.** Opus 5.5 cannot turn thinking off at all — a `{"type": "disabled"}` block is dropped and the model thinks adaptively; use a low `output_config.effort` to keep it short. Sonnet 5.5 calls "off" `between_tools`; the gateway translates `disabled` for you and caps effort at `high`, the most that mode allows.
 - **Cache reads on Opus 5.5** are $0.20/M — 0.05x input, where other Claude models read at 0.1x.
+
+**Haiku 5.5** runs adaptive thinking by default, drops `temperature` / `top_p` / `top_k`, and rejects assistant prefill (400, not charged). It accepts a forced tool choice. A prompt over 100K tokens, cache reads and writes included, bills the whole request at $0.50/M in and $2.50/M out.
 :::
 
 ### Google Gemini
@@ -178,8 +181,8 @@ These models reject all sampling parameters (`temperature`, `top_p`, `top_k`); t
 | Model ID | Name | Input Price | Output Price | Context |
 |----------|------|-------------|--------------|---------|
 | `google/gemini-4-neon` | Gemini 4 Neon | $3.00/M | $15.00/M | 1M |
-| `google/gemini-4-carbon` | Gemini 4 Carbon | $2.00/M | $10.00/M | 1M |
-| `google/gemini-4-argon` | Gemini 4 Argon | $2.00/M | $10.00/M | 1M |
+| `google/gemini-4-carbon` | Gemini 4 Carbon | $4.00/M | $20.00/M | 1M |
+| `google/gemini-4-argon` | Gemini 4 Argon | $4.00/M | $20.00/M | 1M |
 | `google/gemini-4-hydrogen` | Gemini 4 Hydrogen | $1.50/M | $7.50/M | 1M |
 | `google/gemini-3.1-pro` | Gemini 3.1 Pro | $2.00/M | $12.00/M | 1M |
 | `google/gemini-3.8-flash` | Gemini 3.8 Flash | $0.75/M | $3.75/M | 1M |
@@ -209,9 +212,11 @@ Grok bills a **long-context tier** at 2x the rates above once a request's prompt
 |----------|------|-------------|--------------|---------|
 | `deepseek/deepseek-v4-pro` | DeepSeek V4 Pro | $1.32/M | $3.96/M | 1M |
 | `deepseek/deepseek-v4-flash-vision-exp` | DeepSeek V4 Flash Vision (image input) | $0.30/M | $1.20/M | 1M |
-| `deepseek/deepseek-v4.1-flash` | DeepSeek V4.1 Flash (non-thinking) | $0.14/M | $0.28/M | 1M |
-| `deepseek/deepseek-chat` | DeepSeek Chat (V4.1 Flash) — compatibility id, same model as `deepseek/deepseek-v4.1-flash` | $0.14/M | $0.28/M | 1M |
-| `deepseek/deepseek-reasoner` | DeepSeek Reasoner (V4.1 Flash) — same model with thinking on | $0.14/M | $0.28/M | 1M |
+| `deepseek/deepseek-v4.1-flash` | DeepSeek V4.1 Flash (non-thinking) | $0.093/M | $0.186/M | 1M |
+| `deepseek/deepseek-chat` | DeepSeek Chat (V4.1 Flash) — compatibility id, same model as `deepseek/deepseek-v4.1-flash` | $0.093/M | $0.186/M | 1M |
+| `deepseek/deepseek-reasoner` | DeepSeek Reasoner (V4.1 Flash) — same model with thinking on | $0.093/M | $0.186/M | 1M |
+
+DeepSeek V4 Pro and DeepSeek V4 Flash Vision are priced at DeepSeek's peak-hour list rate at all hours; DeepSeek's own off-peak rate is half. The three V4.1 Flash ids are a BlockRun promotional price, below DeepSeek's list.
 
 ### Z.AI
 
@@ -229,8 +234,9 @@ Grok bills a **long-context tier** at 2x the rates above once a request's prompt
 | Model ID | Name | Input Price | Output Price | Context |
 |----------|------|-------------|--------------|---------|
 | `moonshot/kimi-k3.1-pro` | Kimi K3.1 Pro | $2.00/M | $10.00/M | 1M |
+| `moonshot/kimi-k3.1-pro-fast` | Kimi K3.1 Pro Fast | $4.00/M | $20.00/M | 1M |
 
-K3.1 Pro is the current flagship — Moonshot's post-trained successor to K3, built for long-horizon coding and agents, with a **1M-token context window**, image + text input, and `reasoning_content` on completions. Cached input is $0.20/M. K3 ($3.00/$15.00) remains routable but superseded. K2.7 (256K, adds **video** input) remains routable but superseded; K2.6 and K2.5 are earlier multi-modal generations, still routable.
+K3.1 Pro is the current flagship — Moonshot's post-trained successor to K3, built for long-horizon coding and agents, with a **1M-token context window**, image + text input, and `reasoning_content` on completions. Cached input is $0.20/M. K3.1 Pro Fast is the same model on Moonshot's highspeed endpoint, about 6x faster output (in our test, 600 output tokens took 3 to 4 seconds against 24), cached input $0.20/M. It only runs on that endpoint: if it is down, the call fails rather than being served slowly at the fast price. K3 ($3.00/$15.00) remains routable but superseded. K2.7 (256K, adds **video** input) remains routable but superseded; K2.6 and K2.5 are earlier multi-modal generations, still routable.
 
 ### MiniMax
 
@@ -265,7 +271,7 @@ K3.1 Pro is the current flagship — Moonshot's post-trained successor to K3, bu
 
 | Model ID | Name | Input Price | Output Price | Context |
 |----------|------|-------------|--------------|---------|
-| `mistral/mistral-large-4` | Mistral Large 4 (reasoning, image input) | $1.36/M | $4.18/M | 512K |
+| `mistral/mistral-large-4` | Mistral Large 4 (reasoning, image input) | $0.70/M | $2.10/M | 512K |
 
 ### Xiaomi
 
@@ -286,29 +292,31 @@ Open-weight models served free of charge (no x402 payment), subject to a small p
 | `nvidia/nemotron-3-super-120b` | Nemotron 3.5 Super 120B (reasoning, vision) | **FREE** | **FREE** |
 | `nvidia/nemotron-3.5-bolt` | Nemotron 3.5 Bolt (fast, vision) | **FREE** | **FREE** |
 | `nvidia/minimax-m3.1-flash` | MiniMax M3.1 Flash (reasoning, tools) | **FREE** | **FREE** |
+| `stepfun/step-5-preview` | StepFun Step 5 Preview (reasoning, tools, vision) | **FREE** | **FREE** |
+| `thinkingmachines/inkling-2-small` | Thinking Machines Inkling 2 Small (fast, reasoning, vision) | **FREE** | **FREE** |
 | `poolside/laguna-xs-2.1` | Poolside Laguna XS 2.1 (coding) | **FREE** | **FREE** |
-| `nvidia/muse-glimmer-30b` | Muse Glimmer 30B (Meta, reasoning) | **FREE** | **FREE** |
 
 ### Image Generation
 
-Media prices below include the 5% media margin; the flat $0.001 transaction fee is added per call.
+Media prices below are the provider's price with no markup; the flat $0.001 transaction fee is added per call.
 
 | Model ID | Name | Price |
 |----------|------|-------|
-| `openai/gpt-image-1` | GPT Image 1 | $0.021-0.042/image |
-| `openai/gpt-image-2` | ChatGPT Images 2.0 | $0.063-0.126/image |
-| `openai/gpt-image-2.5-flare` | GPT Image 2.5 Flare | $0.294-0.588/image |
-| `openai/gpt-image-2.5-sunburst` | GPT Image 2.5 Sunburst | $0.294-0.588/image |
-| `google/nano-banana` | Nano Banana | $0.0525/image |
-| `google/nano-banana-2` | Nano Banana 2 | $0.0945/image |
-| `google/nano-banana-2-lite` | Nano Banana 2 Lite | $0.0525/image |
-| `google/nano-banana-2.1` | Nano Banana 2.1 | $0.0735/image |
-| `google/nano-banana-pro` | Nano Banana Pro | $0.1785-0.315/image |
-| `xai/grok-imagine-image` | Grok Imagine | $0.021/image |
-| `xai/grok-imagine-image-2.0` | Grok Imagine 2.0 | $0.042/image |
-| `xai/grok-imagine-image-pro` | Grok Imagine Pro | $0.063/image |
-| `zai/cogview-4` | CogView-4 | $0.01575-0.021/image |
-| `bytedance/seedream-5-pro` | Seedream 5.0 Pro | $0.047-0.095/image (async, ~2 min) |
+| `openai/gpt-image-2` | ChatGPT Images 2.0 | $0.06-0.12/image |
+| `openai/gpt-image-2.5-flare` | GPT Image 2.5 Flare | $0.28-0.56/image |
+| `openai/gpt-image-2.5-sunburst` | GPT Image 2.5 Sunburst | $0.28-0.56/image |
+| `openai/gpt-image-2.6-flare` | GPT Image 2.6 Flare | $0.28-0.56/image |
+| `openai/gpt-image-2.6-sunburst` | GPT Image 2.6 Sunburst | $0.28-0.56/image |
+| `google/nano-banana` | Nano Banana | $0.05/image |
+| `google/nano-banana-2` | Nano Banana 2 | $0.09/image |
+| `google/nano-banana-2-lite` | Nano Banana 2 Lite | $0.05/image |
+| `google/nano-banana-2.1` | Nano Banana 2.1 | $0.07/image |
+| `google/nano-banana-pro` | Nano Banana Pro | $0.17-0.30/image |
+| `xai/grok-imagine-image` | Grok Imagine | $0.02/image |
+| `xai/grok-imagine-image-2.0` | Grok Imagine 2.0 | $0.04/image |
+| `xai/grok-imagine-image-pro` | Grok Imagine Pro | $0.06/image |
+| `zai/cogview-4` | CogView-4 | $0.015-0.02/image |
+| `bytedance/seedream-5-pro` | Seedream 5.0 Pro | $0.045-0.09/image (async, ~2 min) |
 
 ### Video Generation
 
@@ -318,25 +326,27 @@ Seedance defaults to **720p with synced audio** on every clip, whatever the inpu
 |----------|------|--------------------------|--------------|
 | `xai/grok-imagine-video` | Grok Imagine Video | $0.05/sec @480p default · $0.07/sec @720p, + $0.001/generation (8s 480p = $0.401) | 15s |
 | `xai/grok-imagine-video-1.5` | Grok Imagine Video 1.5 | $0.08/sec @480p default · $0.14/sec @720p · $0.25/sec @1080p, + $0.001/generation (8s 480p = $0.641) | 15s |
-| `bytedance/seedance-1.5-pro` | Seedance 1.5 Pro | ~$0.070/sec ($0.35 / 5s clip) | 12s |
-| `bytedance/seedance-2.0-mini` | Seedance 2.0 Mini | ~$0.080/sec ($0.40 / 5s clip) | 15s |
-| `bytedance/seedance-2.0-fast` | Seedance 2.0 Fast | ~$0.165/sec ($0.83 / 5s clip) | 15s |
-| `bytedance/seedance-2.0` | Seedance 2.0 Pro | ~$0.227/sec ($1.14 / 5s clip) | 15s |
-| `bytedance/seedance-2.5` | Seedance 2.5 | ~$0.315/sec ($1.58 / 5s clip) | 30s |
+| `bytedance/seedance-1.5-pro` | Seedance 1.5 Pro | ~$0.067/sec ($0.34 / 5s clip) | 12s |
+| `bytedance/seedance-2.0-mini` | Seedance 2.0 Mini | ~$0.076/sec ($0.38 / 5s clip) | 15s |
+| `bytedance/seedance-2.0-fast` | Seedance 2.0 Fast | ~$0.157/sec ($0.79 / 5s clip) | 15s |
+| `bytedance/seedance-2.0` | Seedance 2.0 Pro | ~$0.216/sec ($1.08 / 5s clip) | 15s |
+| `bytedance/seedance-2.5` | Seedance 2.5 | ~$0.301/sec ($1.50 / 5s clip) | 30s |
 
 ### Music, Speech and Sound Effects
 
-Prices include the 5% media margin; the flat $0.001 transaction fee is added per call.
+Prices are the provider's price with no markup (MiniMax music is a flat $0.199 + the fee = $0.20); the flat $0.001 transaction fee is added per call.
 
 | Model ID | Name | Price |
 |----------|------|-------|
+| `elevenlabs/music-v2.5` | ElevenLabs Music v2.5 | $0.0025 per second of `duration_seconds` (5 to 240s) |
+| `google/lyria-3.5` | Google Lyria 3.5 | $0.08/song |
+| `google/lyria-3-clip` | Google Lyria 3 Clip | $0.04/clip (30s) |
 | `minimax/music-2.5+` | MiniMax Music 2.5+ | $0.199/track |
-| `elevenlabs/flash-v2.5` | ElevenLabs Flash v2.5 | $0.0525 per 1k characters (up to 40,000 per call) |
-| `elevenlabs/turbo-v2.5` | ElevenLabs Turbo v2.5 | $0.0525 per 1k characters (up to 40,000 per call) |
-| `elevenlabs/multilingual-v2` | ElevenLabs Multilingual v2 | $0.105 per 1k characters (up to 10,000 per call) |
-| `elevenlabs/v3` | ElevenLabs v3 | $0.105 per 1k characters (up to 5,000 per call) |
+| `elevenlabs/flash-v2.5` | ElevenLabs Flash v2.5 | $0.04 per 1k characters (up to 40,000 per call) |
+| `elevenlabs/multilingual-v2` | ElevenLabs Multilingual v2 | $0.08 per 1k characters (up to 10,000 per call) |
+| `elevenlabs/v3` | ElevenLabs v3 | $0.08 per 1k characters (up to 5,000 per call) |
 | `bytedance/seed-audio-1.0` | Seed Audio 1.0 | $0.003 per second of audio, estimated from input length (about $0.315 per 1k characters; up to 120s) |
-| `elevenlabs/sound-effects` | ElevenLabs Sound Effects | $0.0525/generation (up to 22s) |
+| `elevenlabs/sound-effects` | ElevenLabs Sound Effects | $0.05/generation (up to 22s) |
 
 For character consistency across multiple Seedance videos, enroll a [Virtual Portrait](virtual-portrait.md) ($0.011 one-time, no government ID) for AI characters, or a [RealFace](realface.md) ($0.011 one-time, no government ID, requires brief on-phone liveness check) for real people. Pass the returned `ta_xxx` as `real_face_asset_id`.
 
@@ -372,11 +382,11 @@ Prices are per 1 million tokens. Your actual cost depends on:
 
 1. **Input tokens** - Length of your prompt and context
 2. **Output tokens** - Length of the model's response
-3. **Transaction fee** - a flat $0.001 per request; per-token chat also carries a 5% platform fee (most media carries a 5% margin; Live Search is a flat price)
+3. **Transaction fee** - a flat $0.001 per request; there is no platform fee on chat and no markup on media (Live Search is a flat price)
 
 The SDK calculates the exact price before each request.
 
-**Want to save 84% automatically?** [ClawRouter](../products/routing/clawrouter.md) routes each request to the cheapest model that can handle it.
+**Don't want to pick by hand?** [ClawRouter](../products/routing/clawrouter.md) drops every model that can't serve the request, picks among the rest locally in about 0.05 ms, and tells you why.
 
 ## Example
 
@@ -424,12 +434,12 @@ Call any model ID from this catalog through the OpenAI-compatible endpoint.
 Generate images with the GPT Image, Nano Banana, and CogView model family.
 :::
 
-:::card{title="Save 84% with ClawRouter" href="../products/routing/clawrouter.md" icon="Route"}
-Route each prompt to the cheapest model that can handle it, automatically.
+:::card{title="Route with ClawRouter" href="../products/routing/clawrouter.md" icon="Route"}
+A model per prompt, picked locally from the ones that can serve it, with the reason attached.
 :::
 
 ::::
 
-`openai/o1`, `openai/o1-mini`, `openai/o3-mini` and `openai/o4-mini` were retired by OpenAI on October 23, 2026; requests for them now route to `openai/gpt-5.4-mini` and are billed at its price. `google/gemini-3.5-flash` now routes to `google/gemini-3.6-flash`, which Google already served under that name, at 3.6 Flash's price. Since December 1, 2026, `google/gemini-2.5-flash` routes to `google/gemini-3.5-flash-lite` (same price) and `google/gemini-2.5-pro` to `google/gemini-3.8-flash`, the models Google moved them to. Since December 11, 2026, when OpenAI shut them down, `openai/o3` routes to `openai/gpt-5.4-mini` and `openai/gpt-5-mini` to `openai/gpt-5.6-luna`, each billed at the new model's price. OpenAI shut down `openai/gpt-5-nano` the same day, but no current OpenAI model is as cheap, so it is still served at its own price on chat completions until February 9, 2027; it no longer accepts `service_tier: "flex"`. The free `cohere/north-mini-code` routes to `poolside/laguna-xs-2.1`.
+`openai/o1`, `openai/o1-mini`, `openai/o3-mini` and `openai/o4-mini` were retired by OpenAI on October 23, 2026; requests for them now route to `openai/gpt-5.4-mini` and are billed at its price. `google/gemini-3.5-flash` now routes to `google/gemini-3.6-flash`, which Google already served under that name, at 3.6 Flash's price. Since December 1, 2026, `google/gemini-2.5-flash` routes to `google/gemini-3.5-flash-lite` (same price) and `google/gemini-2.5-pro` to `google/gemini-3.8-flash`, the models Google moved them to. Since December 11, 2026, when OpenAI shut them down, `openai/o3` routes to `openai/gpt-5.4-mini` and `openai/gpt-5-mini` to `openai/gpt-5.6-luna`, each billed at the new model's price. OpenAI shut down `openai/gpt-5-nano` the same day, but no current OpenAI model is as cheap, so it is still served at its own price on chat completions until February 9, 2027; it no longer accepts `service_tier: "flex"`. The free `cohere/north-mini-code` routes to `poolside/laguna-xs-2.1`. Since December 4, 2026, when NVIDIA retired it, the free `nvidia/muse-glimmer-30b` routes to `nvidia/nemotron-3-super-120b`.
 
 `openai/gpt-4.1-nano` was retired by OpenAI on October 23, 2026 and is no longer advertised as available. On Base, chat requests for it now route to `openai/gpt-5-nano`. `openai/gpt-4.1-mini` is available, though OpenAI has scheduled its dated snapshot for removal on January 14, 2027.

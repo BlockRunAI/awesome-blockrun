@@ -1,16 +1,16 @@
 ---
 title: Franklin Agent
-description: Franklin is the AI agent with a wallet. It writes code and spends USDC autonomously across 89 models and paid APIs, settling per outcome over x402. No API keys.
+description: Franklin is the AI agent with a wallet. It writes code and spends USDC autonomously across 92 models and paid APIs, settling per outcome over x402. No API keys.
 ---
 
 # Franklin Agent
 
-**The AI agent with a wallet.** Other coding agents write code; Franklin writes code *and spends money to get the job done* — picking the best model per task, buying data, generating media, paying for search, proposing trades you approve, all autonomously from one USDC wallet.
+**The AI agent with a wallet.** Other coding agents write code; Franklin writes code *and spends money to get the job done* — choosing a model per task, buying data, generating media, paying for search, proposing trades you approve, all autonomously from one USDC wallet.
 
 **Source:** [github.com/BlockRunAI/Franklin](https://github.com/BlockRunAI/Franklin) · [npm: @blockrun/franklin](https://www.npmjs.com/package/@blockrun/franklin) · Apache-2.0 · current npm release **3.49.27** (2026-11-10)
 
 :::tip{title="YOPO — You Only Pay Outcome"}
-Not a subscription (pay for access), not generic pay-per-call (pay for trying). You set an outcome and a budget; Franklin decides what to call, what to pay for, and when to stop. Vendor list rates plus a 5% platform fee on chat tokens and a flat $0.001 per request (most media generation carries a 5% margin; Live Search is a flat price), settled per action in USDC — no monthly fees, no rate limits, and no overdraft: when the wallet is empty, Franklin stops.
+Not a subscription (pay for access), not generic pay-per-call (pay for trying). You set an outcome and a budget; Franklin decides what to call, what to pay for, and when to stop. Vendor list rates on chat tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list) and media with no platform fee or markup, plus a flat $0.001 per request (Live Search is a flat price), settled per action in USDC — no monthly fees, no rate limits, and no overdraft: when the wallet is empty, Franklin stops.
 :::
 
 ## Quick start
@@ -116,7 +116,7 @@ Inside a session: `/model`, `/plan` / `/execute`, `/ultrathink`, `/compact`, `/c
 
 Franklin is the autonomous agent on top of the BlockRun stack — it uses the same pieces you can use directly:
 
-- **Models & routing** — picks the best model per task via [ClawRouter](routing/clawrouter.md)'s scoring, across 89 chat models. Four profiles: `auto`, `eco`, `premium`, `free`.
+- **Models & routing** — chooses a model per task with [ClawRouter](routing/clawrouter.md)'s engine, across 92 chat models, from the ones that can serve it, with the reason attached. Four profiles: `auto`, `eco`, `premium`, `free`.
 - **Paid APIs** — search, market data, media, RPC, prediction markets and more, paid per call over [x402](../x402/how-it-works.md).
 - **One wallet** — the wallet is the identity; fund it on Solana or Base ([Wallet Setup](../getting-started/wallet-setup.md)).
 
@@ -129,7 +129,7 @@ Signals, paper trading, prediction markets, and the trade-plan gate that protect
 :::
 
 :::card{title="ClawRouter" href="routing/clawrouter.md" icon="Route"}
-The router Franklin uses — 15-dimension scoring plus portfolio ranking picks the cheapest capable model.
+The router Franklin uses — hard requirements filter the candidates, portfolio ranking picks among the rest, and every pick carries its reason.
 :::
 
 :::card{title="BlockRun MCP" href="../mcp/blockrun-mcp.md" icon="Terminal"}

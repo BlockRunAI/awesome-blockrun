@@ -1,13 +1,13 @@
 ---
 title: ClawRouter
-description: ClawRouter is a smart LLM router for OpenClaw that picks the optimal model per prompt — materially lower cost with no API keys.
+description: Open-source LLM router for OpenClaw. Drops every model that can't serve a request, decides locally in about 0.05 ms, and says why. No API keys.
 ---
 
 # ClawRouter
 
-**84% cheaper than pinning one flagship for every request — 98% on `eco`. Automatically.**
+**Fails closed. Decides locally in about 0.05 ms. Same request, same model. The reason comes with every pick.**
 
-ClawRouter is a smart LLM router for OpenClaw that routes every request to the cheapest model that can handle it. One wallet, 89 models, zero API keys.
+ClawRouter is an open-source LLM router for OpenClaw. Hard requirements remove every model that can't serve a request before anything is ranked, and the pick comes with its reason. One wallet, 92 models, zero API keys.
 
 :::tip{title="In a hurry?"}
 Install, fund a wallet, then run `/model blockrun/auto` in any OpenClaw conversation — that's it. Current release: **v0.12.314** (November 12, 2026).
@@ -15,7 +15,7 @@ Install, fund a wallet, then run `/model blockrun/auto` in any OpenClaw conversa
 
 ## Overview
 
-ClawRouter analyzes your prompt and automatically picks the right model tier:
+ClawRouter classifies your prompt into a tier and a task type, then ranks the models that can serve it. Where each tier starts on each profile:
 
 - **Simple questions** → Cheap models (Gemini 2.5 Flash on `auto`; a free model on `eco`)
 - **Medium complexity** → Balanced models (Gemini 3.5 Flash on `auto`; GLM-5.3 Flash on `eco`)
@@ -23,7 +23,18 @@ ClawRouter analyzes your prompt and automatically picks the right model tier:
 - **Math, logic, proofs** → Reasoning models (DeepSeek Reasoner on `auto` and `eco`; Claude Sonnet 5 on `premium`)
 - **Turns that need their tools** → Agent-tuned models (GPT-5 Mini, Claude Sonnet 5) — selected automatically in any profile
 
-**Result:** 84% average cost savings on the auto profile (98% on eco) versus pinning Claude Opus 5, with no quality loss.
+### What we claim, and what we don't
+
+Four properties of [router-core](https://github.com/BlockRunAI/router-core), the engine ClawRouter runs. Each one is in code or CI, so you can check it:
+
+| Property | What it means | Check it |
+|---|---|---|
+| **Fails closed** | Tools, vision, context window, output length and structured output are filtered before any scoring. If no model qualifies, the decision shows it instead of inventing a substitute. | router-core, stage 2 (hard eligibility) |
+| **Sub-millisecond** | No model call and no network call to decide. About 0.05 ms per warm decision, p99 0.14 ms; the first decision in a process takes about 37 ms. | `node scripts/bench-route.mjs` in router-core |
+| **Deterministic** | Same request and same config, same model — in every BlockRun product that routes and in both SDK languages. | the 88-request decision snapshot that fails router-core's CI when a pick moves |
+| **Reason attached** | Every decision carries its tier, task type, confidence, ranked candidates and a plain-text reason. | `x-clawrouter-*` response headers; `routing.reasoning` in the SDKs |
+
+What we don't claim: that it picks better models than you would, or that it saves a fixed percentage. Our own agent checkpoint found a quality gain whose 95% interval crosses zero. The number we publish is cost per successful task, on [CostToSolve](https://github.com/BlockRunAI/CostToSolve), a benchmark you can rerun. See [Routing Benchmarks](./benchmarks.md).
 
 ## Quick Start
 
@@ -57,7 +68,7 @@ In any OpenClaw conversation:
 /model blockrun/auto
 ```
 
-ClawRouter will now automatically route all requests to the optimal model.
+ClawRouter now picks a model for each request, and every decision carries its reason (see [View Routing Decision](#view-routing-decision)).
 
 ### Standalone (no OpenClaw)
 
@@ -97,7 +108,7 @@ For the full technical deep-dive, see [Inside ClawRouter's Decision Layer](https
 4. Recover   → winner + the whole ranked list as an ordered fallback chain
 ```
 
-No external API calls. No LLM inference in the classification step. Pure keyword matching and arithmetic — a warm decision costs about 0.05 ms.
+No external API calls. No LLM inference in the classification step. Pure keyword matching and arithmetic — a warm decision costs about 0.05 ms (p99 0.14 ms); the first decision in a fresh process takes about 37 ms while the keyword matchers compile.
 
 Steps 1 and 3 are the V3 portfolio layer: the tier says how much capability the request needs, the task type says what *kind* of work it is, and the portfolio ranks the eligible models against calibrated per-task evidence. The tier primary is a starting point, not the answer — a code-agent turn and a multiple-choice question in the same tier get different models.
 
@@ -199,16 +210,21 @@ Curated primaries per tier and profile (prices are input/output $/M tokens from 
 | **SIMPLE** | nemotron-3.5-lightning (**FREE**) | gemini-2.5-flash ($0.30/$2.50) | gemini-3.5-flash ($1.50/$9.00) | gpt-4o-mini ($0.15/$0.60) |
 | **MEDIUM** | glm-5.3-flash ($0.15/$0.50) | gemini-3.5-flash ($1.50/$9.00) | gpt-5.3-codex ($1.75/$14.00) | gpt-5-mini ($0.25/$2.00) |
 | **COMPLEX** | glm-5.3-flash ($0.15/$0.50) | gemini-3.1-pro ($2/$12) | claude-fable-5 ($10/$50) | claude-sonnet-5 ($2/$10) |
-| **REASONING** | deepseek-reasoner ($0.14/$0.28) | deepseek-reasoner ($0.14/$0.28) | claude-sonnet-5 ($2/$10) | claude-sonnet-5 ($2/$10) |
+| **REASONING** | deepseek-reasoner ($0.093/$0.186) | deepseek-reasoner ($0.093/$0.186) | claude-sonnet-5 ($2/$10) | claude-sonnet-5 ($2/$10) |
 
 Every primary in this table is listed on `GET /api/v1/models`.
 ‡ Not a profile you pick — auto-selected in any profile when the turn actually needs its attached tools; prefers models that keep going instead of stopping to ask. Force or disable with `routing.overrides.agenticMode`.
 
 The primary is where the tier starts, not where the request necessarily lands: the portfolio ranks every capability-eligible candidate for the detected task, so a tool-calling turn and a proof in the same tier resolve to different models. `/model free` is an alias rather than a routed profile: it pins the free default (`free/nemotron-3.5-lightning`, the same model that opens ECO SIMPLE) and walks the other free models as fallbacks, for $0 routing.
 
-### Router Core V3.4: measured, with limits
+### Measured, with limits
 
-V3.4 is the last policy benchmarked; V3.5, which ClawRouter ships today, is a catalog refresh on the same scorer and weights. On router-core's frozen three-arm agent benchmark (τ-bench, BrowseComp, Terminal-Bench — three arms per task: the previous rules router, the constraint-first router, and a pinned flagship) the V3.4 policy completed **57%** of tasks vs **49%** for the previous rules router, at **6.4%** lower cost per successful task, and spent **8.9%** of the tokens a pinned flagship would have — while giving up 10 points of success against that flagship. The paired 95% interval on the quality gain is −1.9 to +15.5 points and crosses zero, so the router is not statistically proven better across the production distribution; the scorecard records `releaseEligible: false`. See [Routing Benchmarks](./benchmarks.md).
+V3.5, which ClawRouter ships today, is a catalog refresh of V3.4 on the same scorer and weights. Two experiments stand behind the policy, and neither says it picks better than you would:
+
+- **V3.4 release gate** (2026-07-22, artifact `benchmark-router-v3.4-locale-guard-2026-07-22`): a 62-task fixture corpus, 186 paired outcomes against the previous policy. Task success +3.23 points, 95% interval +0.54 to +6.45. A fixture-corpus result, not a production claim.
+- **Three-arm agent checkpoint** (`EVO-B5E8-3ARM-300-001`, closed 2026-08-05): τ-bench, BrowseComp and Terminal-Bench, three arms per task — the previous rules router, this router and a pinned flagship. Verified task success 49% for the previous router and 57% for this one, but the paired 95% interval on that gain is −1.9 to +15.5 points and crosses zero. It trails the flagship by 10 points, and the scorecard records `releaseEligible: false`.
+
+The public benchmark you can rerun is [CostToSolve](https://github.com/BlockRunAI/CostToSolve), scored as cost per successful task. See [Routing Benchmarks](./benchmarks.md).
 
 Two levers exist if you disagree with the new policy: `routing.strategy: "rules"` restores the V2 primary-first selector, and `routing.shadow` compares both strategies locally on a sample of requests without a second paid call.
 
@@ -233,7 +249,7 @@ Note the second row: the REASONING primary is DeepSeek Reasoner, but the portfol
 - The routing decision runs locally: your prompt is not sent anywhere to choose a model
 - The request itself then goes to the BlockRun gateway that serves the chosen model. blockrun.ai (Base) stores request and response content; sol.blockrun.ai (Solana) stores none. Free models run on third-party free tiers whose terms may let the host use prompts, so don't send sensitive data to a free model
 
-### 89 Models
+### 92 Models
 
 Access all major providers through one wallet:
 
@@ -297,7 +313,7 @@ Shortcuts also work: `/model grok`, `/model br-sonnet`, `/model gpt5`, `/model o
 /wallet solana          # Switch to Solana USDC payments
 /wallet base            # Switch to Base (EVM) USDC payments
 /wallet arc             # Switch to Arc (EVM) USDC payments — same address as Base
-/stats                  # View usage and savings
+/stats                  # View usage and spend
 /exclude add <model>    # Block a model from routing (aliases work: "grok-4", "free")
 /exclude remove <model> # Unblock a model
 ```
@@ -317,6 +333,8 @@ openclaw logs --follow
 [plugins] [MEDIUM] deepseek/deepseek-chat $0.0003 (saved 99%)
 [plugins] [REASONING] deepseek/deepseek-reasoner $0.0005 (saved 99%)
 ```
+
+`saved` compares that call's price with the same call on Claude Opus. It is arithmetic on list prices, not a measure of the answer.
 
 Non-streaming responses also carry `x-clawrouter-profile`, `x-clawrouter-tier`, `x-clawrouter-model`, `x-clawrouter-confidence` and `x-clawrouter-reasoning` headers (set `CLAWROUTER_DEBUG_HEADERS=off` to suppress them).
 
@@ -348,30 +366,9 @@ The same wallet pays for the rest of the gateway through the proxy. Live per-mod
 - Agents can fund their own wallets
 - Cryptographic authentication (no shared secrets)
 
-## Cost Comparison
+## Cost
 
-### Without ClawRouter
-
-Using Claude Opus 5 for everything:
-
-```
-100 requests × 1000 tokens = 100K tokens
-100K / 1M × $25 = $2.50
-```
-
-### With ClawRouter
-
-Smart routing to appropriate models:
-
-```
-70 simple requests → DeepSeek ($0.28/M) = $0.02
-20 medium requests → DeepSeek V4 Pro ($3.96/M) = $0.08
-10 complex requests → Claude Opus 5 ($25.00/M) = $0.25
-
-Total: $0.35 (saved $2.15 = 86% savings)
-```
-
-This mix is illustrative. The published 84% figure is computed from a stated workload mix priced on the live catalog — see [Routing Benchmarks](./benchmarks.md).
+Every call is priced before it runs and paid per request from the wallet; `/stats` shows what you spent. We don't publish a routing saving: whether a smaller model holds up depends on your work. The number we publish is cost per successful task, on [CostToSolve](https://github.com/BlockRunAI/CostToSolve).
 
 ## Supported Models
 
@@ -393,7 +390,7 @@ ClawRouter has access to all models available through BlockRun Intelligence:
 
 ### Image Generation
 
-- GPT Image 1 / GPT Image 2 / GPT Image 2.5 Flare / GPT Image 2.5 Sunburst
+- GPT Image 2 / GPT Image 2.5 Flare / GPT Image 2.5 Sunburst
 - Nano Banana / Nano Banana 2 / Nano Banana 2 Lite / Nano Banana 2.1 / Nano Banana Pro
 - Seedream 5
 - Grok Imagine / Grok Imagine 2.0 / Grok Imagine Pro
@@ -413,12 +410,12 @@ from blockrun_llm import LLMClient
 
 client = LLMClient()
 
-# Auto-route to optimal model
+# Let Router Core pick, and read why
 result = client.smart_chat("What is the capital of France?")
-print(result.response)        # "Paris"
-print(result.model)           # "google/gemini-2.5-flash"
-print(result.routing.tier)    # "SIMPLE"
-print(result.routing.savings) # ~0.9 (vs the pinned baseline)
+print(result.response)          # "Paris"
+print(result.model)             # "google/gemini-2.5-flash"
+print(result.routing.tier)      # "SIMPLE"
+print(result.routing.reasoning) # why this model was picked
 
 # Use routing profiles
 result = client.smart_chat("Complex reasoning task...", routing_profile="premium")
@@ -433,12 +430,12 @@ import { LLMClient } from '@blockrun/llm';
 
 const client = new LLMClient({ privateKey: '0x...' });
 
-// Auto-route to optimal model
+// Let Router Core pick, and read why
 const result = await client.smartChat('What is the capital of France?');
-console.log(result.response);        // "Paris"
-console.log(result.model);           // "google/gemini-2.5-flash"
-console.log(result.routing.tier);    // "SIMPLE"
-console.log(result.routing.savings); // ~0.9
+console.log(result.response);          // "Paris"
+console.log(result.model);             // "google/gemini-2.5-flash"
+console.log(result.routing.tier);      // "SIMPLE"
+console.log(result.routing.reasoning); // why this model was picked
 
 // Use routing profiles
 const result2 = await client.smartChat('Complex reasoning task...', {
@@ -457,7 +454,7 @@ All SDKs support the same routing profiles:
 
 | Profile | Behavior | Best For |
 |---------|----------|----------|
-| `eco` | Maximizes cost savings — opens on the free tier | Bulk processing |
+| `eco` | Weights cost highest — opens on the free tier | Bulk processing |
 | `auto` | Balances quality and cost (default) | Production workloads |
 | `premium` | Always uses top-tier models | Critical tasks |
 
@@ -569,7 +566,7 @@ openclaw gateway restart
 
 ### Do I need API keys?
 
-No. ClawRouter uses x402 micropayments with USDC on Solana, Base or Arc. Just fund your wallet — or stay on the 8 free models with no wallet at all. Prefer a card? Sign up at [user.blockrun.ai](https://user.blockrun.ai) and run `clawrouter login brk_live_…`.
+No. ClawRouter uses x402 micropayments with USDC on Solana, Base or Arc. Just fund your wallet — or stay on the 9 free models with no wallet at all. Prefer a card? Sign up at [user.blockrun.ai](https://user.blockrun.ai) and run `clawrouter login brk_live_…`.
 
 ### How much should I fund my wallet?
 
@@ -596,7 +593,7 @@ No. AI model access requires internet. But routing decisions are made locally.
 ::::cards
 
 :::card{title="View all models" href="../intelligence/overview.md" icon="Brain"}
-89 LLMs across OpenAI, Anthropic, Google, xAI, DeepSeek, Z.AI, Moonshot, MiniMax, and the free tier.
+92 LLMs across OpenAI, Anthropic, Google, xAI, DeepSeek, Z.AI, Moonshot, MiniMax, and the free tier.
 :::
 
 :::card{title="Check pricing" href="../intelligence/pricing.md" icon="Zap"}

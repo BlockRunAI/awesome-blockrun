@@ -1,6 +1,6 @@
 ---
 title: Chat Completions
-description: OpenAI-compatible Chat Completions endpoint for 89 LLMs, paid per request in USDC over x402 — no API keys, no subscriptions.
+description: OpenAI-compatible Chat Completions endpoint for 92 LLMs, paid per request in USDC over x402 — no API keys, no subscriptions.
 ---
 
 # Chat Completions
@@ -150,7 +150,7 @@ The model-swap headers above are listed in `Access-Control-Expose-Headers` whene
 - Or pass `"prompt_cache": true` and the gateway places breakpoints for you (end of the system prompt and the last turns). It adds none when your request carries its own markers.
 - Prefixes shorter than the model's minimum cacheable length are simply not cached.
 
-Pricing: a request that writes a cache (your markers, or `prompt_cache`) is quoted with the whole estimated prompt at the model's cache-write rate, because the payment is signed before anyone knows whether the cache will be written or read. With `upto` (non-streaming Claude), the settlement then charges cache reads at the cache-read rate and cache writes at the cache-write rate, on the share of the prompt the upstream reports for each, plus the 5% platform fee. With `exact` (every stream), the quoted amount is what you pay.
+Pricing: a request that writes a cache (your markers, or `prompt_cache`) is quoted with the whole estimated prompt at the model's cache-write rate, because the payment is signed before anyone knows whether the cache will be written or read. With `upto` (non-streaming Claude), the settlement then charges cache reads at the cache-read rate and cache writes at the cache-write rate, on the share of the prompt the upstream reports for each. With `exact` (every stream), the quoted amount is what you pay.
 
 :::note{title="No phantom identity tokens in your billed input"}
 BlockRun does **not** prepend a hidden identity/system directive to your prompt by default. The `input_tokens` (`prompt_tokens`) you are billed for reflect exactly the messages you sent — there are no extra phantom input tokens added by the gateway.
@@ -210,10 +210,10 @@ WWW-Authenticate: X402 requirements="<same value>"
 ```json
 {
   "x402Version": 2,
-  "accepts": [{"scheme": "exact", "network": "eip155:8453", "amount": "259143", "asset": "0x8335…", "payTo": "0x…", "maxTimeoutSeconds": 300}],
+  "accepts": [{"scheme": "exact", "network": "eip155:8453", "amount": "246850", "asset": "0x8335…", "payTo": "0x…", "maxTimeoutSeconds": 300}],
   "error": "Payment Required",
   "message": "This endpoint requires x402 payment",
-  "price": {"amount": "0.259143", "currency": "USD"},
+  "price": {"amount": "0.246850", "currency": "USD"},
   "paymentInfo": {"network": "base", "asset": "USDC", "x402Version": 2}
 }
 ```
@@ -226,7 +226,7 @@ WWW-Authenticate: X402 requirements="<same value>"
   "accepts": [{
     "scheme": "exact",
     "network": "eip155:8453",
-    "amount": "259143",
+    "amount": "246850",
     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     "payTo": "0x…",
     "maxTimeoutSeconds": 300,
@@ -243,8 +243,8 @@ WWW-Authenticate: X402 requirements="<same value>"
 
 **How the quote is computed.** The 402 quotes input plus output at your `max_tokens`. An `exact` payment settles that quote, so set `max_tokens` to what you need. Pay with `upto` (Base) or batch settlement (Solana) and you are charged only the tokens produced.
 
-- **The quote** is the estimated input tokens at the model's input rate, plus the **full `max_tokens`** at the output rate (8192 when you send none, capped at the model's maximum output). Token prices are at the vendor's list price, plus a **5% platform fee** on the token total. The quote is floored at $0.001, then the flat **$0.001 per-request transaction fee** is added. `upto` and batch settlement apply the same fee to the tokens produced. `amount` is in micro-USDC (6 decimals).
-- **Worked example.** The quote above is GPT-5.5 at $5 / $30 per 1M tokens: 18 input tokens ($0.00009) + 8192 output tokens ($0.24576) = $0.24585, × 1.05 platform fee = $0.2581425, + the $0.001 fee = **$0.259143** (`"259143"`, rounded up to the micro-USDC). The same request with `"max_tokens": 1000` is quoted at **$0.032595** (`"32595"`).
+- **The quote** is the estimated input tokens at the model's input rate, plus the **full `max_tokens`** at the output rate (8192 when you send none, capped at the model's maximum output). Token prices are at the vendor's list price (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list), with no platform fee. The quote is floored at $0.001, then the flat **$0.001 per-request transaction fee** is added. `upto` and batch settlement apply the same fee to the tokens produced. `amount` is in micro-USDC (6 decimals).
+- **Worked example.** The quote above is GPT-5.5 at $5 / $30 per 1M tokens: 18 input tokens ($0.00009) + 8192 output tokens ($0.24576) = $0.24585, + the $0.001 fee = **$0.24685** (`"246850"`, rounded up to the micro-USDC). The same request with `"max_tokens": 1000` is quoted at **$0.03109** (`"31090"`).
 - **`exact`** (every paid model, both chains) settles the signed amount, whatever the reply's length. There is no refund for tokens the model did not produce.
 - **`upto`** (Base) is offered as a second `accepts` entry on the models whose payments support it, currently the DeepSeek and Anthropic models. You authorize the same ceiling, and the gateway settles only the tokens produced.
 - **Batch settlement** (`batch-settlement`, on `sol.blockrun.ai`) also charges only the tokens produced.
@@ -379,7 +379,7 @@ console.log(result.choices[0].message.content);
 ::::cards
 
 :::card{title="Browse all models" href="models.md" icon="Brain"}
-89 chat models with live pricing — pick the right model and ID for your call.
+92 chat models with live pricing — pick the right model and ID for your call.
 :::
 
 :::card{title="Error handling" href="errors.md" icon="Code"}

@@ -17,19 +17,18 @@ A funded wallet on Base — $5–10 covers roughly 50–100 images. Your private
 
 | Model | Price per image | Best For |
 |-------|-------|----------|
-| Google Nano Banana | $0.0535 | Fast, affordable generation |
-| Google Nano Banana 2 Lite | $0.0535 | Lowest-cost Nano Banana |
-| Google Nano Banana 2.1 | $0.0745 | Newer Flash-tier model with thinking |
-| Google Nano Banana 2 | $0.0955 | Pro-level quality at Flash speed |
-| Google Nano Banana Pro | $0.1795-0.316 | Highest quality, up to 4K |
-| ByteDance Seedream 5.0 Pro | $0.04825-0.0955 | Up to 4K-class resolution |
-| OpenAI GPT Image 1 | $0.022-0.043 | Native OpenAI image generation |
-| OpenAI ChatGPT Images 2.0 | $0.064-0.127 | Premium quality, text rendering, edits |
-| OpenAI GPT Image 2.5 Flare / Sunburst | $0.295-0.589 | OpenAI's newest; Sunburst for precision edits |
-| Zhipu CogView-4 | $0.01675-0.022 | Cheapest, Chinese prompts |
-| xAI Grok Imagine (base / 2.0 / Pro) | $0.022-0.064 | Stylized generation |
+| Google Nano Banana | $0.051 | Fast, affordable generation |
+| Google Nano Banana 2 Lite | $0.051 | Lowest-cost Nano Banana |
+| Google Nano Banana 2.1 | $0.071 | Newer Flash-tier model with thinking |
+| Google Nano Banana 2 | $0.091 | Pro-level quality at Flash speed |
+| Google Nano Banana Pro | $0.171-0.301 | Highest quality, up to 4K |
+| ByteDance Seedream 5.0 Pro | $0.046-0.091 | Up to 4K-class resolution |
+| OpenAI ChatGPT Images 2.0 | $0.061-0.121 | Premium quality, text rendering, edits |
+| OpenAI GPT Image 2.5 Flare / Sunburst | $0.281-0.561 | OpenAI's newest; Sunburst for precision edits |
+| Zhipu CogView-4 | $0.016-0.021 | Cheapest, Chinese prompts |
+| xAI Grok Imagine (base / 2.0 / Pro) | $0.021-0.061 | Stylized generation |
 
-Prices are what one image costs at the cheapest–largest size, including the 5% media margin and the $0.001 per-call transaction fee — the same figures as the [Image Generation API](../../api-reference/image-generation.md#pricing), which lists every size.
+Prices are what one image costs at the cheapest–largest size, including the $0.001 per-call transaction fee (no markup on the provider's price) — the same figures as the [Image Generation API](../../api-reference/image-generation.md#pricing), which lists every size.
 
 ## Installation
 
@@ -79,28 +78,26 @@ Generate a 16:9 banner image of blockchain nodes
 
 ## Pricing Details
 
-Billed per image, 5% margin and $0.001 transaction fee included:
+Billed per image, $0.001 transaction fee included:
 
 | Model | Resolution | Price |
 |-------|------------|-------|
-| Nano Banana / Nano Banana 2 Lite | 1024x1024 | $0.0535 |
-| Nano Banana 2.1 | 1024x1024 | $0.0745 |
-| Nano Banana 2 | 1024x1024 | $0.0955 |
-| Nano Banana Pro | up to 2048x2048 | $0.1795 |
-| Nano Banana Pro | 4096x4096 (4K) | $0.316 |
-| Seedream 5.0 Pro | up to 2048x1024 | $0.04825 |
-| Seedream 5.0 Pro | 2048x2048 and above | $0.0955 |
-| GPT Image 1 | 1024x1024 | $0.022 |
-| GPT Image 1 | wide/tall | $0.043 |
-| ChatGPT Images 2.0 | 1024x1024 | $0.064 |
-| ChatGPT Images 2.0 | wide/tall | $0.127 |
-| GPT Image 2.5 Flare / Sunburst | 1024x1024 | $0.295 |
-| GPT Image 2.5 Flare / Sunburst | wide/tall | $0.589 |
-| CogView-4 | up to 1344px | $0.01675 |
-| CogView-4 | 1440x1440 | $0.022 |
-| Grok Imagine | 1024x1024 | $0.022 |
-| Grok Imagine 2.0 | 1024x1024 | $0.043 |
-| Grok Imagine Pro | 1024x1024 | $0.064 |
+| Nano Banana / Nano Banana 2 Lite | 1024x1024 | $0.051 |
+| Nano Banana 2.1 | 1024x1024 | $0.071 |
+| Nano Banana 2 | 1024x1024 | $0.091 |
+| Nano Banana Pro | up to 2048x2048 | $0.171 |
+| Nano Banana Pro | 4096x4096 (4K) | $0.301 |
+| Seedream 5.0 Pro | up to 2048x1024 | $0.046 |
+| Seedream 5.0 Pro | 2048x2048 and above | $0.091 |
+| ChatGPT Images 2.0 | 1024x1024 | $0.061 |
+| ChatGPT Images 2.0 | wide/tall | $0.121 |
+| GPT Image 2.5 Flare / Sunburst | 1024x1024 | $0.281 |
+| GPT Image 2.5 Flare / Sunburst | wide/tall | $0.561 |
+| CogView-4 | up to 1344px | $0.016 |
+| CogView-4 | 1440x1440 | $0.021 |
+| Grok Imagine | 1024x1024 | $0.021 |
+| Grok Imagine 2.0 | 1024x1024 | $0.041 |
+| Grok Imagine Pro | 1024x1024 | $0.061 |
 
 ## Example Session
 
@@ -115,7 +112,7 @@ Claude: I'll generate this using Nano Banana.
 Here's your logo:
 [Image displayed]
 
-Cost: $0.0535 USDC
+Cost: $0.051 USDC
 Transaction: 0x...
 
 Want me to try variations or a different style?

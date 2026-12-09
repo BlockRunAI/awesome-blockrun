@@ -1,6 +1,6 @@
 ---
 title: TypeScript SDK
-description: The official BlockRun TypeScript/JavaScript SDK — call 89 LLMs, smart routing, and prediction markets over x402 micropayments with no API keys.
+description: The official BlockRun TypeScript/JavaScript SDK — call 92 LLMs, smart routing, and prediction markets over x402 micropayments with no API keys.
 ---
 
 # TypeScript SDK
@@ -56,7 +56,7 @@ const client = new LLMClient({
   privateKey: process.env.BASE_CHAIN_WALLET_KEY as `0x${string}`
 });
 
-// Recommended: let the bundled router pick the cheapest capable model
+// Recommended: let the bundled router pick (routed.routing.reasoning says why)
 const routed = await client.smartChat('Hello!');
 console.log(routed.response, routed.model);
 
@@ -187,7 +187,7 @@ const { url } = await client.onramp(client.getWalletAddress());
 
 ## Smart Routing (Router Core V3)
 
-**Save 84% on LLM costs automatically.**
+**Fails closed, decides locally, same request same model, reason attached.**
 
 `smartChat()` routes each request on [Router Core V3](https://github.com/BlockRunAI/router-core) — the same deterministic portfolio router that drives [ClawRouter](../products/routing/clawrouter.md), **bundled into the SDK** since v3.12.0. 15 weighted dimensions classify the request, capability constraints (tools, vision, structured output, context) are applied as hard filters, and the surviving candidates are ranked on task affinity, cost, speed and reliability. Decisions run locally in <1ms — your prompts never leave your machine for routing, and no extra model call is made to decide.
 
@@ -200,13 +200,13 @@ const client = new LLMClient({
   privateKey: process.env.BASE_CHAIN_WALLET_KEY as `0x${string}`
 });
 
-// Let the router pick the best model automatically
+// Let the router pick, and read why
 const result = await client.smartChat('What is 2+2?');
 
 console.log(result.response);           // "4"
 console.log(result.model);              // "google/gemini-2.5-flash"
 console.log(result.routing.tier);       // "SIMPLE"
-console.log(result.routing.savings);    // e.g. 0.88 (88% below the premium baseline)
+console.log(result.routing.reasoning);  // why this model was picked
 ```
 
 ### Three ways to route
@@ -233,7 +233,7 @@ The aliases are resolved locally by `LLMClient`, `SolanaLLMClient` and the OpenA
 
 | Profile | Behavior | Best For |
 |---------|----------|----------|
-| `"eco"` | Cheapest capable model — ranks the free tier first, so simple requests cost $0 | Bulk processing, zero-cost testing |
+| `"eco"` | Weights cost highest — ranks the free tier first, so simple requests cost $0 | Bulk processing, zero-cost testing |
 | `"auto"` | Balances quality and cost (default) | Production workloads |
 | `"premium"` | Always uses top-tier models | Critical tasks |
 
@@ -248,7 +248,7 @@ const result = await client.smartChat('What is 2+2?', {
   routingProfile: 'eco'
 });
 console.log(result.model);  // "nvidia/nemotron-3.5-lightning" (a live $0 model; the free lineup rotates as NVIDIA retires SKUs)
-console.log(result.routing.savings);  // 1 (100%)
+console.log(result.routing.costEstimate);  // 0
 
 // Premium mode for critical tasks
 const result3 = await client.smartChat('Review this contract for legal issues...', {
@@ -291,7 +291,7 @@ console.log(`Confidence: ${routing.confidence}`);   // 0–1
 console.log(`Reasoning: ${routing.reasoning}`);     // "Detected: math proof..."
 console.log(`Cost: $${routing.costEstimate.toFixed(4)}`);
 console.log(`Baseline: $${routing.baselineCost.toFixed(4)}`);
-console.log(`Savings: ${(routing.savings * 100).toFixed(0)}%`);
+console.log(`Savings: ${(routing.savings * 100).toFixed(0)}%`); // price estimate vs the baseline model, not a quality measure
 console.log(`Router: ${routing.routerVersion}`);    // "v3-portfolio"
 ```
 
@@ -623,7 +623,7 @@ Works on both `LLMClient` (Base) and `SolanaLLMClient`.
 
 ## Testing without spending
 
-The Base Sepolia testnet (`testnet.blockrun.ai`) was retired on 2026-10-02 and no longer answers. A client pointed at `https://testnet.blockrun.ai/api` cannot connect. To try the API without spending, call a free model on mainnet: free models take no payment, subject to a per-IP rate limit (see [Rate limits](../api-reference/rate-limits.md#free-tier-limits)). List them with `GET https://blockrun.ai/api/v1/models` and filter on `"billing_mode": "free"`.
+The Base Sepolia testnet (`testnet.blockrun.ai`) was retired on 2026-10-02 and no longer answers. A client pointed at `https://testnet.blockrun.ai/api` cannot connect. Use mainnet. To try the API without spending, call a free model on mainnet: free models take no payment, subject to a per-IP rate limit (see [Rate limits](../api-reference/rate-limits.md#free-tier-limits)). List them with `GET https://blockrun.ai/api/v1/models` and filter on `"billing_mode": "free"`.
 
 ## Error Handling
 
@@ -908,7 +908,7 @@ Fund a wallet with USDC and make your first paid call in under five minutes.
 :::
 
 :::card{title="Models & pricing" href="../api-reference/models.md" icon="Brain"}
-Browse all 89 models with live pricing to pick the right one for each call.
+Browse all 92 models with live pricing to pick the right one for each call.
 :::
 
 :::card{title="How payment works" href="../x402/how-it-works.md" icon="Zap"}
