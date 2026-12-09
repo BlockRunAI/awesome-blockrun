@@ -357,6 +357,7 @@ Built into both Python and TypeScript SDKs. Also available as standalone: [ClawR
 
 ### x402 Facilitators
 
+- [OLEG x402 Tools (x402.fored.id)](https://x402.fored.id) - Live Base USDC x402 v2.18 security & verification API (89 paid routes, 173 MCP tools) covering Clarity/Solidity/Soroban audits, x402 facilitator conformance, and OSV CVE scanning. ([GitHub](https://github.com/foredstudio/oleg-x402-tools))
 BlockRun settles x402 payments through these facilitators:
 
 | Facilitator | Gateway | Network |
