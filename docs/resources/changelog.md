@@ -7,6 +7,16 @@ description: All notable changes to BlockRun — gateway endpoints, model lineup
 
 All notable changes to BlockRun, newest first — gateway endpoints, model lineup, pricing, and SDK releases.
 
+## [2026-12-11]
+
+### Retired — o3, GPT-5 Mini
+- **`openai/o3`** — OpenAI shut it down on December 11, 2026. Calls to it (and bare `o3`) now go to **`openai/gpt-5.4-mini`** on chat, messages and responses, like the rest of the o-series, and are quoted and billed at GPT-5.4 Mini's $0.75/M in · $4.50/M out instead of $2.00/$8.00.
+- **`openai/gpt-5-mini`** — shut down the same day. Calls now go to **`openai/gpt-5.6-luna`** at $0.20/M in · $1.20/M out instead of $0.25/$2.00, with a 1M context window and image input.
+- **`openai/gpt-5-nano`** — OpenAI shut it down the same day, but no current OpenAI model is as cheap, so it stays at its own $0.05/M in · $0.40/M out on chat completions until February 9, 2027, when it is retired. It no longer accepts `service_tier: "flex"`, and Base's `/v1/responses` no longer serves it. `openai/gpt-4.1-nano` keeps going to it.
+- Visible chat models are now **92**; total catalog **123**.
+
+---
+
 ## [2026-12-08]
 
 ### Changed — GPT-5.6 Sol back at OpenAI's list price, $5.00/$30.00
@@ -28,7 +38,7 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 ### Added — Kimi K3.1 Pro Fast
 - **`moonshot/kimi-k3.1-pro-fast`** ($4.00/M in · $20.00/M out, $0.20/M cached, **1M context**, image + text input, returns `reasoning_content`) — the same Kimi K3.1 Pro on Moonshot's highspeed endpoint. In our test, 600 output tokens took 3 to 4 seconds against 24 on the standard endpoint.
 - It only runs on the fast endpoint. If that endpoint is down, the call fails instead of being served slowly at the fast price. `moonshot/kimi-k3.1-pro` is unchanged at $2.00 / $10.00.
-- Visible model counts go up by one: 94 chat models, 125 in total.
+- Visible model counts go up by one. Visible chat models are now **94**; total catalog **125**.
 
 ## [2026-12-04]
 
