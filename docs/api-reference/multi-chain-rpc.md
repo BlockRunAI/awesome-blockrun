@@ -7,6 +7,10 @@ description: Standard JSON-RPC 2.0 access to every supported blockchain through 
 
 Standard JSON-RPC 2.0 access to 40 blockchains through a single endpoint. No account, no API key, no monthly plan — pay **$0.003 per call** in USDC over x402. Built for AI agents that read on-chain data across many chains from one wallet.
 
+:::tip{title="Have an API key?"}
+Call the same path on `https://api.blockrun.ai/v1/…` with `Authorization: Bearer brk_live_...`. No wallet, no signature, and no $0.001 fee. See [Enterprise API](../getting-started/enterprise-api.md#services).
+:::
+
 BlockRun proxies upstream RPC gateways with x402 settlement, so an agent can query any supported chain without onboarding to a node provider.
 
 ## The problem it solves

@@ -7,6 +7,10 @@ description: Generate short AI videos with Grok Imagine or Seedance — async su
 
 Generate short AI videos with **xAI Grok Imagine** or **ByteDance Seedance**. Text (or image) prompt in, MP4 URL out — paid per call with USDC on Base via x402.
 
+:::tip{title="Have an API key?"}
+Call the same path on `https://api.blockrun.ai/v1/…` with `Authorization: Bearer brk_live_...`. No wallet, no signature, and no $0.001 fee. See [Enterprise API](../getting-started/enterprise-api.md#services).
+:::
+
 - **Endpoint:** `POST https://blockrun.ai/api/v1/videos/generations`
 - **Poll:** `GET https://blockrun.ai/api/v1/videos/generations/{id}?model=…&duration=…&i2v=…&sig=…` — always use the `poll_url` the POST returns, verbatim
 - **Payment:** x402, **USDC on Base** mainnet (`paymentInfo.network: "base"`, `x402Version: 2`; the signed requirement names the chain as `eip155:8453`). Every paid call carries a flat **$0.001 transaction fee** on top of the media price; the `price.amount` in the 402 body already includes it. The signed authorization window is 600s (`maxTimeoutSeconds`).
