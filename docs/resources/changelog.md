@@ -19,6 +19,10 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ## [2026-12-10]
 
+### Added — Nano Banana 3
+- **`google/nano-banana-3`** — Google's newest image model, for generation and image editing on blockrun.ai: $0.07 at 1024x1024 and $0.09 at 2048x2048, plus the $0.001 transaction fee. It thinks before it draws.
+- Total catalog is now **124** models.
+
 ### Added — for API keys (`api.blockrun.ai`)
 - **Every service is on the dashboard.** [Tools](https://user.blockrun.ai/dashboard/tools) now lists phone numbers, AI calls, Exa, prediction markets, DefiLlama, market prices, RPC, Modal, 0x, audio and video, with prices. The [Enterprise API](../getting-started/enterprise-api.md#services) page does too.
 - **A credit limit for one key.** In **API Keys → Edit**, cap what a key may spend. A call it cannot cover returns `402 KEY_CREDIT_LIMIT_REACHED`.

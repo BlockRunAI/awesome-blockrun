@@ -227,6 +227,8 @@ Image prices are the provider's price with no markup; the flat $0.001 transactio
 | Nano Banana 2 | $0.09 |
 | Nano Banana 2 Lite | $0.05 |
 | Nano Banana 2.1 | $0.07 |
+| Nano Banana 3 (1024²) | $0.07 |
+| Nano Banana 3 (2048²) | $0.09 |
 | Nano Banana Pro (up to 2048²) | $0.17 |
 | Nano Banana Pro (4K) | $0.30 |
 | Seedream 5.0 Pro (up to 2048x1024) | $0.045 |

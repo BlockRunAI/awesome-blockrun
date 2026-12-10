@@ -20,6 +20,7 @@ A funded wallet on Base — $5–10 covers roughly 50–100 images. Your private
 | Google Nano Banana | $0.051 | Fast, affordable generation |
 | Google Nano Banana 2 Lite | $0.051 | Lowest-cost Nano Banana |
 | Google Nano Banana 2.1 | $0.071 | Newer Flash-tier model with thinking |
+| Google Nano Banana 3 | $0.071-0.091 | Google's newest, with thinking, up to 2K |
 | Google Nano Banana 2 | $0.091 | Pro-level quality at Flash speed |
 | Google Nano Banana Pro | $0.171-0.301 | Highest quality, up to 4K |
 | ByteDance Seedream 5.0 Pro | $0.046-0.091 | Up to 4K-class resolution |
@@ -84,6 +85,8 @@ Billed per image, $0.001 transaction fee included:
 |-------|------------|-------|
 | Nano Banana / Nano Banana 2 Lite | 1024x1024 | $0.051 |
 | Nano Banana 2.1 | 1024x1024 | $0.071 |
+| Nano Banana 3 | 1024x1024 | $0.071 |
+| Nano Banana 3 | 2048x2048 | $0.091 |
 | Nano Banana 2 | 1024x1024 | $0.091 |
 | Nano Banana Pro | up to 2048x2048 | $0.171 |
 | Nano Banana Pro | 4096x4096 (4K) | $0.301 |

@@ -66,6 +66,7 @@ Prices are what the `402` challenge quotes and what is billed for **one** image 
 | `google/nano-banana-2` | Google | 1024x1024 | $0.091 |
 | `google/nano-banana-2-lite` | Google | 1024x1024 | $0.051 |
 | `google/nano-banana-2.1` | Google | 1024x1024 | $0.071 |
+| `google/nano-banana-3` | Google | 1024x1024, 2048x2048 | $0.071 / $0.091 |
 | `google/nano-banana-pro` | Google | 1024x1024, 2048x2048, 4096x4096 | $0.171 / $0.171 / $0.301 |
 | `zai/cogview-4` | Zhipu AI | 512x512 – 1440x1440 | $0.016 / $0.021 |
 | `xai/grok-imagine-image` | xAI | 1024x1024 | $0.021 |
@@ -340,6 +341,8 @@ billed = catalog rate for the size × n          (no markup on media)
 | Nano Banana 2 | 1024x1024 | $0.09 | $0.091 |
 | Nano Banana 2 Lite | 1024x1024 | $0.05 | $0.051 |
 | Nano Banana 2.1 | 1024x1024 | $0.07 | $0.071 |
+| Nano Banana 3 | 1024x1024 | $0.07 | $0.071 |
+| Nano Banana 3 | 2048x2048 | $0.09 | $0.091 |
 | Nano Banana Pro | 1024x1024 / 2048x2048 | $0.17 | $0.171 |
 | Nano Banana Pro 4K | 4096x4096 | $0.30 | $0.301 |
 | Seedream 5.0 Pro | ≤ ~2.36M pixels (1024x1024, 1280x720, 2048x1024) | $0.045 | $0.046 |
@@ -401,7 +404,7 @@ A `402 { "error": "Payment settlement failed" }` (with a `PAYMENT-RESPONSE` head
 | OpenAI precision editing, previous generation | `openai/gpt-image-2.5-sunburst` (accepts `quality`) |
 | GPT Image 2.5 at lower latency | `openai/gpt-image-2.5-flare` (generation only, accepts `quality`) |
 | Largest output (up to 2848x1600 / 4K-class) | `bytedance/seedream-5-pro` (async, ~2 min) |
-| Image editing (img2img) | `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-sunburst`, `google/nano-banana`, `google/nano-banana-2`, `google/nano-banana-2-lite`, `google/nano-banana-2.1`, or `google/nano-banana-pro` |
+| Image editing (img2img) | `openai/gpt-image-2`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-sunburst`, `google/nano-banana`, `google/nano-banana-2`, `google/nano-banana-2-lite`, `google/nano-banana-2.1`, `google/nano-banana-3`, or `google/nano-banana-pro` |
 | Multi-image fusion (ref + logo → 1 image) | any edit-capable `google/nano-banana*` (≤3) or `openai/gpt-image-2/2.5-sunburst/2.6-sunburst` (≤4) — see [Image Editing](image-editing.md) |
 | Multilingual text in images / character consistency | `openai/gpt-image-2` |
 | xAI-style stylization | `xai/grok-imagine-image-pro` |
