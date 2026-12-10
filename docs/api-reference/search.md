@@ -7,6 +7,10 @@ description: Real-time search across web and news via Grok Live Search — one f
 
 Real-time search across web and news using Grok AI.
 
+:::tip{title="Have an API key?"}
+Call the same path on `https://api.blockrun.ai/v1/…` with `Authorization: Bearer brk_live_...`. No wallet, no signature, and no $0.001 fee. See [Enterprise API](../getting-started/enterprise-api.md#services).
+:::
+
 ## Endpoint
 
 ```

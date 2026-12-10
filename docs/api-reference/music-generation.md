@@ -7,6 +7,10 @@ description: Generate songs, clips and full-length tracks from a prompt via Elev
 
 Generate songs, 30-second clips and full-length tracks with lyrics, instrumental, or custom style prompts — four models on one endpoint:
 
+:::tip{title="Have an API key?"}
+Call the same path on `https://api.blockrun.ai/v1/…` with `Authorization: Bearer brk_live_...`. No wallet, no signature, and no $0.001 fee. See [Enterprise API](../getting-started/enterprise-api.md#services).
+:::
+
 - **`elevenlabs/music-v2.5`** — ElevenLabs Music: studio-quality instrumentals and songs at exactly the `duration_seconds` you ask for, generated in a few seconds. Priced per second.
 - **`google/lyria-3.5`** — Google DeepMind's flagship: full songs with vocals, up to a few minutes, usually back in under a minute.
 - **`google/lyria-3-clip`** — 30-second clips, the cheapest music in the catalog. Good for jingles, intros and loops.
