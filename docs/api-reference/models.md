@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 123 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
+description: List and price 124 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -68,7 +68,7 @@ Only models that are currently available are returned. Chat rows also carry `ava
 ## Available Models (chat / image / video / music / speech / sound effects)
 
 :::note
-**91 chat / LLM models** are publicly listed on mainnet, plus **14 image**, **7 video**, **4 music**, **4 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
+**92 chat / LLM models** are publicly listed on mainnet, plus **16 image**, **7 video**, **4 music**, **4 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
 :::
 
 All prices shown are the vendor's list rates (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list), with no platform fee on chat and no markup on media. Each paid call adds the flat $0.001/request transaction fee. Live Search is a flat per-call price (see [Search](search.md)).
@@ -311,6 +311,7 @@ Media prices below are the provider's price with no markup; the flat $0.001 tran
 | `google/nano-banana-2` | Nano Banana 2 | $0.09/image |
 | `google/nano-banana-2-lite` | Nano Banana 2 Lite | $0.05/image |
 | `google/nano-banana-2.1` | Nano Banana 2.1 | $0.07/image |
+| `google/nano-banana-3` | Nano Banana 3 | $0.07-0.09/image |
 | `google/nano-banana-pro` | Nano Banana Pro | $0.17-0.30/image |
 | `xai/grok-imagine-image` | Grok Imagine | $0.02/image |
 | `xai/grok-imagine-image-2.0` | Grok Imagine 2.0 | $0.04/image |

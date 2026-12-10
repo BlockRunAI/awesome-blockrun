@@ -17,6 +17,14 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ---
 
+## [2026-12-10]
+
+### Added — Nano Banana 3
+- **`google/nano-banana-3`** — Google's newest image model, for generation and image editing on blockrun.ai: $0.07 at 1024x1024 and $0.09 at 2048x2048, plus the $0.001 transaction fee. It thinks before it draws.
+- Total catalog is now **124** models.
+
+---
+
 ## [2026-12-08]
 
 ### Changed — GPT-5.6 Sol back at OpenAI's list price, $5.00/$30.00
