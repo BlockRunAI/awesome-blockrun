@@ -7,6 +7,10 @@ description: ElevenLabs voice synthesis, ByteDance Seed Audio prompt-directed au
 
 Ultra-realistic voice synthesis (ElevenLabs models), prompt-directed audio creation (ByteDance Seed Audio), and cinematic sound effects, behind x402. Pay per call in USDC — no subscriptions, no API keys.
 
+:::tip{title="Have an API key?"}
+Call the same path on `https://api.blockrun.ai/v1/…` with `Authorization: Bearer brk_live_...`. No wallet, no signature, and no $0.001 fee. See [Enterprise API](../getting-started/enterprise-api.md#services).
+:::
+
 ElevenLabs models are billed **per input character**; ByteDance Seed Audio is billed **per second of output audio** (quoted from an estimate of your input). Either way the price is quoted up front in the 402 challenge and settlement only happens after the audio is generated **and stored**. A failed generation is never charged. All three endpoints are **synchronous** — one paid POST returns the finished audio URL.
 
 ## Endpoints

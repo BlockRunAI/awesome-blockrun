@@ -7,6 +7,10 @@ description: Best-execution DEX aggregation for AI agents — a free public pass
 
 Best-execution DEX aggregation for AI agents. BlockRun proxies the [0x V2 Swap API](https://docs.0x.org/evm/0x-swap-api/introduction) — Permit2 swaps and Gasless V2 — as a **free public passthrough**. No API key required from the caller. No x402 payment.
 
+:::tip{title="Have an API key?"}
+Call the same path on `https://api.blockrun.ai/v1/…` with `Authorization: Bearer brk_live_...`. No wallet, no signature, and no $0.001 fee. See [Enterprise API](../getting-started/enterprise-api.md#services).
+:::
+
 BlockRun monetizes via the upstream **0x affiliate program**: a fixed **20 bps** (0.20%) fee, taken in the `sellToken` at swap settlement and routed to the BlockRun treasury on-chain. The fee is paid out by 0x at trade time, not by your end user beyond the spread.
 
 ## What this is good for

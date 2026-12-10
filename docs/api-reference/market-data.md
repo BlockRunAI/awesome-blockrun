@@ -9,6 +9,10 @@ Spot prices for crypto, FX and commodities, historical OHLC bars for crypto,
 on-chain prices for US stocks, and symbol catalogs for US and international
 equities.
 
+:::tip{title="Have an API key?"}
+Call the same path on `https://api.blockrun.ai/v1/…` with `Authorization: Bearer brk_live_...`. No wallet, no signature, and no $0.001 fee. See [Enterprise API](../getting-started/enterprise-api.md#services).
+:::
+
 **Crypto, FX and commodity prices are free** — no payment header, no wallet.
 They are **daily closes, not realtime ticks**: every response carries
 `realtime: false` and a `note` saying so. Realtime feeds and full global

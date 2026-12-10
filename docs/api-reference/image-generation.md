@@ -7,6 +7,10 @@ description: Generate images with GPT Image, Nano Banana, Seedream, CogView-4, o
 
 Generate images using GPT Image (including ChatGPT Images 2.0 and GPT Image 2.5 Flare / Sunburst), Google Nano Banana (including Nano Banana 2, 2.1, 2 Lite and Pro), ByteDance Seedream 5.0 Pro, CogView-4, or xAI Grok Imagine.
 
+:::tip{title="Have an API key?"}
+Call the same path on `https://api.blockrun.ai/v1/…` with `Authorization: Bearer brk_live_...`. No wallet, no signature, and no $0.001 fee. See [Enterprise API](../getting-started/enterprise-api.md#services).
+:::
+
 ## Endpoint
 
 ```

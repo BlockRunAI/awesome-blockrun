@@ -7,6 +7,10 @@ description: Real-time prediction market data across Polymarket, Kalshi, and mor
 
 Access real-time prediction market data via x402 micropayments. Powered by [Predexon](https://predexon.com).
 
+:::tip{title="Have an API key?"}
+Call the same path on `https://api.blockrun.ai/v1/…` with `Authorization: Bearer brk_live_...`. No wallet, no signature, and no $0.001 fee. See [Enterprise API](../getting-started/enterprise-api.md#services).
+:::
+
 Unified access to Polymarket, Kalshi, Binance, Limitless, Opinion and Predict.Fun, plus UMA Oracle resolution data and on-chain wallet identity & clustering — all through a single API.
 
 :::note

@@ -9,6 +9,10 @@ DeFi's reference dataset — every protocol DefiLlama tracks, TVL by chain, ever
 yield pool, and token prices across chains. Pay per call in USDC over x402; no
 account and no API key.
 
+:::tip{title="Have an API key?"}
+Call the same path on `https://api.blockrun.ai/v1/…` with `Authorization: Bearer brk_live_...`. No wallet, no signature, and no $0.001 fee. See [Enterprise API](../getting-started/enterprise-api.md#services).
+:::
+
 DefiLlama publishes under Apache 2.0 with explicit free-for-commercial-use
 terms. BlockRun wraps it with metering, timeouts and a single payment rail so an
 agent can budget a call the same way it budgets any other endpoint.
