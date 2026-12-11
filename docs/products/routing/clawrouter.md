@@ -7,7 +7,7 @@ description: Open-source LLM router for OpenClaw. Drops every model that can't s
 
 **Fails closed. Decides locally in about 0.05 ms. Same request, same model. The reason comes with every pick.**
 
-ClawRouter is an open-source LLM router for OpenClaw. Hard requirements remove every model that can't serve a request before anything is ranked, and the pick comes with its reason. One wallet, 92 models, zero API keys.
+ClawRouter is an open-source LLM router for OpenClaw. Hard requirements remove every model that can't serve a request before anything is ranked, and the pick comes with its reason. One wallet, 90 models, zero API keys.
 
 :::tip{title="In a hurry?"}
 Install, fund a wallet, then run `/model blockrun/auto` in any OpenClaw conversation — that's it. Current release: **v0.12.314** (November 12, 2026).
@@ -249,7 +249,7 @@ Note the second row: the REASONING primary is DeepSeek Reasoner, but the portfol
 - The routing decision runs locally: your prompt is not sent anywhere to choose a model
 - The request itself then goes to the BlockRun gateway that serves the chosen model. blockrun.ai (Base) stores request and response content; sol.blockrun.ai (Solana) stores none. Free models run on third-party free tiers whose terms may let the host use prompts, so don't send sensitive data to a free model
 
-### 92 Models
+### 90 Models
 
 Access all major providers through one wallet:
 
@@ -262,7 +262,7 @@ Access all major providers through one wallet:
 - **Moonshot**: Kimi K3.1 Pro (flagship, 1M context)
 - **Qwen**: Qwen3.8 Max, Qwen3.8 Flash, Qwen3.7 Max, Qwen3.7 Plus, Qwen3.7 Flash
 - **MiniMax**: MiniMax M3, MiniMax M2.7
-- **Tencent / Xiaomi**: Hy4 Preview, MiMo-V2.5, MiMo-V2.5 Pro
+- **Tencent**: Hy4 Preview
 - **Free tier (all FREE)**: free chat, reasoning and vision models with no per-token charge
 
 [View all models →](../intelligence/pricing.md)
@@ -385,7 +385,7 @@ ClawRouter has access to all models available through BlockRun Intelligence:
 - **Moonshot**: Kimi K3.1 Pro flagship (1M context)
 - **Qwen**: Qwen3.8 Max, Qwen3.8 Flash, Qwen3.7 Max, Plus, Flash
 - **MiniMax**: MiniMax M3, M2.7
-- **Tencent / Xiaomi**: Hy4 Preview, MiMo-V2.5, MiMo-V2.5 Pro
+- **Tencent**: Hy4 Preview
 - **Free tier**: 9 models, no per-token charge
 
 ### Image Generation
@@ -593,7 +593,7 @@ No. AI model access requires internet. But routing decisions are made locally.
 ::::cards
 
 :::card{title="View all models" href="../intelligence/overview.md" icon="Brain"}
-92 LLMs across OpenAI, Anthropic, Google, xAI, DeepSeek, Z.AI, Moonshot, MiniMax, and the free tier.
+90 LLMs across OpenAI, Anthropic, Google, xAI, DeepSeek, Z.AI, Moonshot, MiniMax, and the free tier.
 :::
 
 :::card{title="Check pricing" href="../intelligence/pricing.md" icon="Zap"}
