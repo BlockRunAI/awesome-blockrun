@@ -9,6 +9,10 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ## [2026-12-11]
 
+### Retired — MiMo V2.5, MiMo V2.5 Pro
+- **`xiaomi/mimo-v2.5`** and **`xiaomi/mimo-v2.5-pro`** — no provider serves them any more. On blockrun.ai, calls to them (and their bare names) now go to **`deepseek/deepseek-v4.1-flash`** on chat and messages, and are quoted and billed at its $0.093/M in · $0.186/M out instead of $0.14/$0.28 and $0.435/$0.87. It also has a 1M context and takes images. It runs in non-thinking mode, and its longest answer is 65,536 tokens instead of 131,072.
+- Visible chat models are now **90**; total catalog **122**.
+
 ### Retired — o3, GPT-5 Mini
 - **`openai/o3`** — OpenAI shut it down on December 11, 2026. Calls to it (and bare `o3`) now go to **`openai/gpt-5.4-mini`** on chat, messages and responses, like the rest of the o-series, and are quoted and billed at GPT-5.4 Mini's $0.75/M in · $4.50/M out instead of $2.00/$8.00.
 - **`openai/gpt-5-mini`** — shut down the same day. Calls now go to **`openai/gpt-5.6-luna`** at $0.20/M in · $1.20/M out instead of $0.25/$2.00, with a 1M context window and image input.

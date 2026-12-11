@@ -180,13 +180,6 @@ Qwen3.7 Plus reprices to $0.96 in · $3.84 out from 256K prompt tokens; Qwen3.7 
 |-------|----------------|-----------------|-----------------------|
 | Laguna S 2.1 | $0.09 | $0.18 | — |
 
-### Xiaomi
-
-| Model | Input (per 1M) | Output (per 1M) | Cached input (per 1M) |
-|-------|----------------|-----------------|-----------------------|
-| MiMo V2.5 | $0.14 | $0.28 | — |
-| Xiaomi MiMo-V2.5 Pro | $0.435 | $0.87 | — |
-
 ### Mistral
 
 | Model | Input (per 1M) | Output (per 1M) | Cached input (per 1M) |
