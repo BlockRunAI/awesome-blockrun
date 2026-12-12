@@ -63,7 +63,7 @@ Gateway errors use the OpenAI envelope, with `message` and `code` mirrored at th
 | `PAYMENT_NOT_SETTLED` | 402 | The payment verified but did not settle, so the request was stopped and nothing was delivered. Sign a fresh payment to retry |
 | `REQUEST_TOO_LARGE` | 413 | Body over 25 MB |
 | `RATE_LIMITED` | 429 | Upstream capacity for that model exhausted; `Retry-After` + `X-RateLimit-Source` set |
-| `FREE_TIER_RATE_LIMITED` | 429 | Per-IP free-tier limit (30/min, 300/hour) |
+| `FREE_TIER_RATE_LIMITED` | 429 | Per-IP free-tier limit (10/min, 100/hour) |
 | `STREAM_FAILED`, `FREE_MODEL_FAILED` | 429 | Free-model capacity exhausted; `Retry-After: 30` |
 | `INTERNAL_ERROR` | 500 | Anything unclassified |
 | `UPSTREAM_FAILED_AFTER_SETTLE` | 502 | The upstream failed after your payment settled. You were charged; do not pay again. The call is booked for a manual refund |

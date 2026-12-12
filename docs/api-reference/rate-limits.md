@@ -16,7 +16,7 @@ There is **no per-wallet quota, no daily cap, no TPM/RPM limit** imposed by Bloc
 | Surface | Platform quota | Notes |
 |---------|----------------|-------|
 | `POST /v1/chat/completions` (paid LLMs) | none | upstream limit applies |
-| `POST /v1/chat/completions` (**free** models, `billing_mode: "free"`) | **30 req / minute and 300 req / hour per IP** | `429` + `FREE_TIER_RATE_LIMITED`, see below |
+| `POST /v1/chat/completions` (**free** models, `billing_mode: "free"`) | **10 req / minute and 100 req / hour per IP** | `429` + `FREE_TIER_RATE_LIMITED`, see below |
 | `POST /v1/messages` (Anthropic-compatible) | none | upstream limit applies |
 | `POST /v1/responses` | none | upstream limit applies |
 | `POST /v1/images/generations`, `/v1/images/image2image` | none | upstream limit applies |
@@ -34,7 +34,7 @@ There is **no per-wallet quota, no daily cap, no TPM/RPM limit imposed by BlockR
 
 ## Free-tier limits
 
-Free chat models (the ones `GET /v1/models` lists with `"billing_mode": "free"`) need no wallet and no payment, so they are the one place BlockRun throttles per source IP: **30 requests per minute** (burst) and **300 requests per hour** (sustained). Paid requests are never counted against these buckets, even from the same IP.
+Free chat models (the ones `GET /v1/models` lists with `"billing_mode": "free"`) need no wallet and no payment, so they are the one place BlockRun throttles per source IP: **10 requests per minute** (burst) and **100 requests per hour** (sustained). Paid requests are never counted against these buckets, even from the same IP.
 
 Over the limit you get:
 
@@ -49,7 +49,7 @@ X-RateLimit-Reset: 1756486200000
 ```json
 {
   "error": {
-    "message": "Free tier rate limit reached (30 requests/minute per IP). Retry after 42s, or use a paid model — pricing starts at $0.002/request with no signup.",
+    "message": "Free tier rate limit reached (10 requests/minute per IP). Retry after 42s, or use a paid model — pricing starts at $0.002/request with no signup.",
     "type": "rate_limit_error",
     "code": "FREE_TIER_RATE_LIMITED",
     "param": null
@@ -121,7 +121,7 @@ These are the orders of magnitude BlockRun's shared capacity currently runs at, 
 |---|---|---|---|
 | Flagship chat (`openai/*`, `anthropic/*`, `google/*`) | thousands / model | hundreds of K–millions / model | shared capacity across all paid traffic |
 | Cost-efficient chat (`deepseek/*`, `xai/*`, `moonshot/*`, `minimax/*`, `zai/*`) | thousands+ / model | generous | usually no observed throttling at current traffic |
-| Free tier (`billing_mode: "free"` open-weight models) | 30 RPM / 300 per hour per IP | varies | gateway-enforced per-IP limit (above); high-concurrency callers should use a paid model |
+| Free tier (`billing_mode: "free"` open-weight models) | 10 RPM / 100 per hour per IP | varies | gateway-enforced per-IP limit (above); high-concurrency callers should use a paid model |
 | Video (`bytedance/*`, `xai/grok-imagine-video*`) | varies per model | varies | generation jobs are async; throttling typically surfaces as long queue waits, not `429` |
 | Music / speech / voice | per-job | n/a | per-job or per-account concurrency caps |
 
