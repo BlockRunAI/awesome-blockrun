@@ -286,7 +286,7 @@ The first request returns `402 Payment Required` with a price quote. Sign it and
 | 400 | — | Unknown model: `{"error":"Unknown model: <id>. Try one of: …. Full list: GET /v1/models"}` |
 | 413 | `REQUEST_TOO_LARGE` | Body over 25 MB (by `Content-Length`), refused before anything else |
 | 429 | `RATE_LIMITED` | Upstream capacity exhausted for that model — `Retry-After` (at most 60) and `X-RateLimit-Source` set; see [Rate Limits](rate-limits.md) |
-| 429 | `FREE_TIER_RATE_LIMITED` | Free models only: per-IP limit of 30 requests/minute or 300 requests/hour hit — `Retry-After`, `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` set |
+| 429 | `FREE_TIER_RATE_LIMITED` | Free models only: per-IP limit of 10 requests/minute or 100 requests/hour hit — `Retry-After`, `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` set |
 | 429 | `FREE_MODEL_FAILED`, `STREAM_FAILED` | Free models only: the free pool is out of capacity — `Retry-After: 30` |
 | 500 | `INTERNAL_ERROR` | Anything unclassified. Not settled |
 | 503 | `MODEL_UNAVAILABLE` | The model is paused or the upstream is down or over capacity. Not settled. When the gateway can tell how long, `Retry-After` and `retry_after_seconds` say when to retry — a model the gateway has paused after repeated failures carries the seconds until it reopens (1–300); an upstream 502/503 carries 30 |

@@ -163,7 +163,7 @@ export BLOCKRUN_WALLET_KEY=0x...
 
 ### "Rate limited"
 
-**Cause:** Too many requests in a short period. BlockRun only throttles the free tier (30 requests/minute per IP); a `429` on a paid model is the upstream's own capacity limit, returned with a `Retry-After`. See [Rate Limits](../rate-limits.md).
+**Cause:** Too many requests in a short period. BlockRun only throttles the free tier (10 requests/minute and 100 requests/hour per IP); a `429` on a paid model is the upstream's own capacity limit, returned with a `Retry-After`. See [Rate Limits](../rate-limits.md).
 
 **Solution:** Wait for the `Retry-After` and retry, or pass a paid `mode` / explicit `model` (or a different one). Consider session budgets to pace unattended agents.
 

@@ -13,7 +13,7 @@ request, BlockRun surfaces it to you transparently as an HTTP `429` so you can
 back off or fail over.
 
 :::info{title="No platform throttle on paid calls"}
-For paid model calls there is no BlockRun-side per-request limit — your only ceiling is the upstream provider's TPM/RPM. Free chat models are limited to **30 requests/minute and 300 requests/hour per IP**, and a few non-LLM endpoints (metadata catalogs, wallet reconciliation, RealFace init, onramp link minting) carry small per-IP limits to bound abuse and real upstream cost.
+For paid model calls there is no BlockRun-side per-request limit — your only ceiling is the upstream provider's TPM/RPM. Free chat models are limited to **10 requests/minute and 100 requests/hour per IP**, and a few non-LLM endpoints (metadata catalogs, wallet reconciliation, RealFace init, onramp link minting) carry small per-IP limits to bound abuse and real upstream cost.
 :::
 
 ## The `429` response
@@ -76,7 +76,7 @@ BlockRun serves each model through its own gateway and may route a single model 
 
 ## Free models
 
-Free chat models (`"billing_mode": "free"` in `GET /v1/models`) take no payment, so they are throttled per source IP: **30 requests/minute** and **300 requests/hour**. Over the limit you get `429` with `code: "FREE_TIER_RATE_LIMITED"`, `Retry-After`, and `X-RateLimit-Limit` / `X-RateLimit-Remaining` / `X-RateLimit-Reset` (unix ms). Paid requests from the same IP are never counted. When the free pool itself is out of capacity the code is `STREAM_FAILED` / `FREE_MODEL_FAILED` with `Retry-After: 30`.
+Free chat models (`"billing_mode": "free"` in `GET /v1/models`) take no payment, so they are throttled per source IP: **10 requests/minute** and **100 requests/hour**. Over the limit you get `429` with `code: "FREE_TIER_RATE_LIMITED"`, `Retry-After`, and `X-RateLimit-Limit` / `X-RateLimit-Remaining` / `X-RateLimit-Reset` (unix ms). Paid requests from the same IP are never counted. When the free pool itself is out of capacity the code is `STREAM_FAILED` / `FREE_MODEL_FAILED` with `Retry-After: 30`.
 
 ## Other endpoints
 
