@@ -1,0 +1,15 @@
+# Keeps the commit-pinned actions in .github/workflows current. Each `uses:`
+# is pinned to a full commit SHA with its version in a comment; Dependabot
+# updates both. There is no package.json here, so no npm entry.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"
