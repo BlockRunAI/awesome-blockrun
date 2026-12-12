@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 122 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
+description: List and price 123 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -79,6 +79,7 @@ GPT-6.2 Astra (released 2026-11-17) is OpenAI's most capable model, with output 
 
 | Model ID | Name | Input Price | Output Price | Context |
 |----------|------|-------------|--------------|---------|
+| `openai/gpt-6.3-astra` | GPT-6.3 Astra | $8.00/M | $40.00/M | 1M |
 | `openai/gpt-6.2-astra` | GPT-6.2 Astra | $8.00/M | $40.00/M | 1M |
 | `openai/gpt-6.2-sol` | GPT-6.2 Sol | $2.00/M | $10.00/M | 1M |
 | `openai/gpt-6-astra` | GPT-6 Astra | $10.00/M | $50.00/M | 1M |

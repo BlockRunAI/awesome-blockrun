@@ -9,6 +9,12 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ## [2026-12-11]
 
+### Added — GPT-6.3 Astra
+- **`openai/gpt-6.3-astra`** ($8.00/M in · $40.00/M out, cached input $0.40/M, **1M context**, 128K max output, vision, reasoning) — OpenAI's new flagship, released today at GPT-6.2 Astra's prices. Falls back to `gpt-6.2-astra`.
+- Same request rules as GPT-6.2 Astra, measured on release day: the whole request reprices at $16.00/$60.00 once the prompt exceeds 272K tokens; a prompt cache is written by default and quoted at the $10.00/M write rate; `reasoning_effort` `max` is lowered to `xhigh` on plain chat, while tool calls run through OpenAI's Responses API at the effort you ask for; `service_tier: "flex"` is refused before payment.
+- OpenAI's audio and video input for this model is not offered on the gateway yet.
+- Visible chat models are now **91**; total catalog **123**.
+
 ### Retired — MiMo V2.5, MiMo V2.5 Pro
 - **`xiaomi/mimo-v2.5`** and **`xiaomi/mimo-v2.5-pro`** — no provider serves them any more. On blockrun.ai, calls to them (and their bare names) now go to **`deepseek/deepseek-v4.1-flash`** on chat and messages, and are quoted and billed at its $0.093/M in · $0.186/M out instead of $0.14/$0.28 and $0.435/$0.87. It also has a 1M context and takes images. It runs in non-thinking mode, and its longest answer is 65,536 tokens instead of 131,072.
 - Visible chat models are now **90**; total catalog **122**.
