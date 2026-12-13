@@ -7,6 +7,13 @@ description: All notable changes to BlockRun — gateway endpoints, model lineup
 
 All notable changes to BlockRun, newest first — gateway endpoints, model lineup, pricing, and SDK releases.
 
+## [2026-12-13]
+
+### Retired — Kimi K3.1 Pro Fast
+- **`moonshot/kimi-k3.1-pro-fast`** is no longer offered. On blockrun.ai, sol.blockrun.ai and arc.blockrun.ai, calls to it (and to bare `kimi-k3.1-pro-fast`) now go to **`moonshot/kimi-k3.1-pro`**, the same model on Moonshot's standard endpoint, and are quoted and billed at its price: **$2.00/M in · $10.00/M out** instead of $4.00 / $20.00. Answers are slower.
+- On api.blockrun.ai, which never swaps the model you name, a call to it returns 404 and is not charged. Use `moonshot/kimi-k3.1-pro`.
+- Visible chat models are now **90**; total catalog **122**.
+
 ## [2026-12-11]
 
 ### Added — GPT-6.3 Astra
