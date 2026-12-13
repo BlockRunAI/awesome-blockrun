@@ -44,13 +44,14 @@ The free tier costs $0 — 9 reasoning, coding, and vision models with no per-to
 How the cached rate reaches an x402 payment depends on the scheme the client signs:
 
 - **`upto`** — the client signs a ceiling and is charged actual usage after the call. On DeepSeek models, cached tokens are charged at the cached rate; other models bill cached tokens at the input rate. Offered on DeepSeek and Anthropic models, and it needs no ETH (the USDC approval is a gasless signature).
-- **`exact`** — the client signs the price quoted before the call. Nobody knows about a cache hit yet, so the quote uses the full input rate. On GPT-6.2, which writes a prompt cache by default at 1.25x input, it uses that write rate; `upto` adds the write premium only on the tokens actually written.
+- **`exact`** — the client signs the price quoted before the call. Nobody knows about a cache hit yet, so the quote uses the full input rate. On GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol and GPT-6.1 Terra, which write a prompt cache by default at 1.25x input, it uses that write rate; `upto` adds the write premium only on the tokens actually written.
 
 ### OpenAI
 
 | Model | Input (per 1M) | Output (per 1M) | Cached input (per 1M) |
 |-------|----------------|-----------------|-----------------------|
-| GPT-6.2 Astra (flagship) | $8.00 | $40.00 | $0.40 |
+| GPT-6.3 Astra (flagship) | $8.00 | $40.00 | $0.40 |
+| GPT-6.2 Astra | $8.00 | $40.00 | $0.40 |
 | GPT-6.2 Sol | $2.00 | $10.00 | $0.10 |
 | GPT-6 Astra | $10.00 | $50.00 | $1.00 |
 | GPT-6.1 Sol | $2.00 | $10.00 | $0.10 |

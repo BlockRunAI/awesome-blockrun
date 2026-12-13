@@ -26,7 +26,8 @@ Vendor list rates per 1M tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pr
 ### OpenAI
 | Model | Input | Output |
 |-------|-------|--------|
-| GPT-6.2 Astra (flagship) | $8.00/M | $40.00/M |
+| GPT-6.3 Astra (flagship) | $8.00/M | $40.00/M |
+| GPT-6.2 Astra | $8.00/M | $40.00/M |
 | GPT-6.2 Sol | $2.00/M | $10.00/M |
 | GPT-6 Astra | $10.00/M | $50.00/M |
 | GPT-6.1 Sol | $2.00/M | $10.00/M |
