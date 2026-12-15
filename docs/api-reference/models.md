@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 122 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
+description: List and price 121 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -68,7 +68,7 @@ Only models that are currently available are returned. Chat rows also carry `ava
 ## Available Models (chat / image / video / music / speech / sound effects)
 
 :::note
-**90 chat / LLM models** are publicly listed on mainnet, plus **16 image**, **7 video**, **4 music**, **4 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
+**89 chat / LLM models** are publicly listed on mainnet, plus **16 image**, **7 video**, **4 music**, **4 text-to-speech**, and **1 sound-effects** model — covering chat, image, video, music, speech, and sound-effects generation from one API. Additional deprecated / superseded LLM IDs remain routable for backwards compatibility but are hidden from the catalog. The catalog also carries one `judgment` row, `openai/gpt-6-luna-decisions`, for the [Decisions](decisions.md) endpoint. Call `GET /api/v1/models` for the exact live list.
 :::
 
 All prices shown are the vendor's list rates (for DeepSeek V4 Flash Vision and DeepSeek V4 Pro, DeepSeek's peak-hour rate; for DeepSeek V4.1 Flash, a BlockRun promotional price below DeepSeek's list), with no platform fee on chat and no markup on media. Each paid call adds the flat $0.001/request transaction fee. Live Search is a flat per-call price (see [Search](search.md)).
@@ -183,7 +183,6 @@ These models reject all sampling parameters (`temperature`, `top_p`, `top_k`); t
 |----------|------|-------------|--------------|---------|
 | `google/gemini-4-neon` | Gemini 4 Neon | $3.00/M | $15.00/M | 1M |
 | `google/gemini-4-carbon` | Gemini 4 Carbon | $4.00/M | $20.00/M | 1M |
-| `google/gemini-4-argon` | Gemini 4 Argon | $4.00/M | $20.00/M | 1M |
 | `google/gemini-4-hydrogen` | Gemini 4 Hydrogen | $1.50/M | $7.50/M | 1M |
 | `google/gemini-3.1-pro` | Gemini 3.1 Pro | $2.00/M | $12.00/M | 1M |
 | `google/gemini-3.8-flash` | Gemini 3.8 Flash | $0.75/M | $3.75/M | 1M |

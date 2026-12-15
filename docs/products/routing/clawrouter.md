@@ -7,7 +7,7 @@ description: Open-source LLM router for OpenClaw. Drops every model that can't s
 
 **Fails closed. Decides locally in about 0.05 ms. Same request, same model. The reason comes with every pick.**
 
-ClawRouter is an open-source LLM router for OpenClaw. Hard requirements remove every model that can't serve a request before anything is ranked, and the pick comes with its reason. One wallet, 90 models, zero API keys.
+ClawRouter is an open-source LLM router for OpenClaw. Hard requirements remove every model that can't serve a request before anything is ranked, and the pick comes with its reason. One wallet, 89 models, zero API keys.
 
 :::tip{title="In a hurry?"}
 Install, fund a wallet, then run `/model blockrun/auto` in any OpenClaw conversation — that's it. Current release: **v0.12.314** (November 12, 2026).
@@ -249,13 +249,13 @@ Note the second row: the REASONING primary is DeepSeek Reasoner, but the portfol
 - The routing decision runs locally: your prompt is not sent anywhere to choose a model
 - The request itself then goes to the BlockRun gateway that serves the chosen model. blockrun.ai (Base) stores request and response content; sol.blockrun.ai (Solana) stores none. Free models run on third-party free tiers whose terms may let the host use prompts, so don't send sensitive data to a free model
 
-### 90 Models
+### 89 Models
 
 Access all major providers through one wallet:
 
 - **OpenAI**: GPT-6 (Astra, Sol, Luna), GPT-6.1 Sol, GPT-5.6 (Terra, Luna, Sol, and their Pro modes), GPT-5.5, GPT-5.5 Pro, GPT-5.4, GPT-5.4 Pro, GPT-5.3 Codex, GPT-5.2, GPT-5.2 Pro, GPT-4.1, GPT-4o, o3, o4-mini
 - **Anthropic**: Claude Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 4.5
-- **Google**: Gemini 4 Argon, Gemini 4 Carbon, Gemini 3.1 Pro, Gemini 3.8 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash, Gemini 3.5 Flash Lite, Gemini 2.5 Pro, Gemini 2.5 Flash
+- **Google**: Gemini 4 Carbon, Gemini 3.1 Pro, Gemini 3.8 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash, Gemini 3.5 Flash Lite, Gemini 2.5 Pro, Gemini 2.5 Flash
 - **DeepSeek**: DeepSeek V4 Pro, DeepSeek V4.1 Flash (also as DeepSeek Chat / Reasoner)
 - **xAI**: Grok 4.7, Grok 4.6, Grok 4.5, Grok 4.3, Grok Build 0.1
 - **Z.AI**: GLM-5.3 (flagship, 1M context), GLM-5.3 Flash, GLM-5.2, GLM-5.1, GLM-5, GLM-5 Turbo
@@ -378,7 +378,7 @@ ClawRouter has access to all models available through BlockRun Intelligence:
 
 - **OpenAI**: GPT-6 Astra / Sol / Luna, GPT-6.1 Sol, GPT-5.6 Terra / Luna / Sol (+ Pro), GPT-5.5, GPT-5.5 Pro, GPT-5.4, GPT-5.4 Pro, GPT-5.3 Codex, GPT-5.2, GPT-5.2 Pro, GPT-4.1, GPT-4o, o1, o3, o4-mini
 - **Anthropic Claude**: Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 4.5
-- **Google Gemini**: 4 Argon, 4 Carbon, 3.1 Pro, 3.8 Flash, 3.6 Flash, 3.5 Flash, 3.5 Flash Lite, 2.5 Pro, 2.5 Flash, 2.5 Flash Lite
+- **Google Gemini**: 4 Carbon, 3.1 Pro, 3.8 Flash, 3.6 Flash, 3.5 Flash, 3.5 Flash Lite, 2.5 Pro, 2.5 Flash, 2.5 Flash Lite
 - **DeepSeek**: V4 Pro, V4.1 Flash (also as Chat / Reasoner)
 - **xAI Grok**: Grok 4.7, Grok 4.6, Grok 4.5, Grok 4.3, Grok Build 0.1
 - **Z.AI**: GLM-5.3 (1M context), GLM-5.3 Flash, GLM-5.2, GLM-5.1, GLM-5, GLM-5 Turbo
@@ -593,7 +593,7 @@ No. AI model access requires internet. But routing decisions are made locally.
 ::::cards
 
 :::card{title="View all models" href="../intelligence/overview.md" icon="Brain"}
-90 LLMs across OpenAI, Anthropic, Google, xAI, DeepSeek, Z.AI, Moonshot, MiniMax, and the free tier.
+89 LLMs across OpenAI, Anthropic, Google, xAI, DeepSeek, Z.AI, Moonshot, MiniMax, and the free tier.
 :::
 
 :::card{title="Check pricing" href="../intelligence/pricing.md" icon="Zap"}
