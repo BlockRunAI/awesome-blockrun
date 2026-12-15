@@ -7,6 +7,15 @@ description: All notable changes to BlockRun — gateway endpoints, model lineup
 
 All notable changes to BlockRun, newest first — gateway endpoints, model lineup, pricing, and SDK releases.
 
+## [2026-12-15]
+
+### Retired — Gemini 4 Argon
+- **`google/gemini-4-argon`** — Google retired it on December 15, 2026 and now answers it with **`google/gemini-4-carbon`**, at Carbon's rates. The price is the same: **$4.00/M in · $20.00/M out**, cached input $0.20/M. Calls to it (and to bare `gemini-4-argon`) go to Gemini 4 Carbon, and the response names Carbon.
+- Gemini 4 Carbon has the same 1M context and 65,536-token output limit. It thinks longer on hard tasks, so a call can use more output tokens. For faster answers, try `google/gemini-4-neon`.
+- On api.blockrun.ai the old id keeps working, because Google itself answers it with Gemini 4 Carbon. It is no longer in the model list. Please switch to `google/gemini-4-carbon`.
+- Gemini 4 Carbon now falls back to `google/gemini-4-neon` ($3.00/M · $15.00/M) on blockrun.ai and sol.blockrun.ai.
+- Visible chat models are now **89**; total catalog **121**.
+
 ## [2026-12-13]
 
 ### Retired — Kimi K3.1 Pro Fast

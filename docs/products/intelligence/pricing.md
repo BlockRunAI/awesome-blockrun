@@ -108,7 +108,6 @@ Claude Haiku 5.5 prices a prompt over 100K tokens (cache reads and writes includ
 |-------|----------------|-----------------|-----------------------|
 | Gemini 4 Neon | $3.00 | $15.00 | $0.15 |
 | Gemini 4 Carbon | $4.00 | $20.00 | $0.20 |
-| Gemini 4 Argon | $4.00 | $20.00 | $0.20 |
 | Gemini 4 Hydrogen | $1.50 | $7.50 | $0.075 |
 | Gemini 3.1 Pro | $2.00 | $12.00 | $0.20 |
 | Gemini 3.8 Flash | $0.75 | $3.75 | $0.075 |
@@ -119,7 +118,7 @@ Claude Haiku 5.5 prices a prompt over 100K tokens (cache reads and writes includ
 | Gemini 3.1 Flash Lite | $0.25 | $1.50 | $0.025 |
 | Gemini 2.5 Flash Lite | $0.10 | $0.40 | $0.01 |
 
-Gemini 4 Carbon and Argon moved to $4.00 / $20.00 (cached $0.20) on 2026-12-01, when Google's introductory $2.00 / $10.00 rate ended; Gemini 4 Neon and Hydrogen have no announced change. Gemini 3.1 Pro doubles the input rate and adds 50% to the output rate above 200K prompt tokens (the whole request reprices), mirroring Google's official long-context pricing — $4.00 in · $18.00 out above the threshold. Flash tiers are flat.
+Gemini 4 Carbon moved to $4.00 / $20.00 (cached $0.20) on 2026-12-01, when Google's introductory $2.00 / $10.00 rate ended; Gemini 4 Neon and Hydrogen have no announced change. Google retired Gemini 4 Argon on 2026-12-15 and answers it with Gemini 4 Carbon, at the same price. Gemini 3.1 Pro doubles the input rate and adds 50% to the output rate above 200K prompt tokens (the whole request reprices), mirroring Google's official long-context pricing — $4.00 in · $18.00 out above the threshold. Flash tiers are flat.
 
 ### xAI Grok
 
