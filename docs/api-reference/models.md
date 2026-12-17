@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 121 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
+description: List and price 122 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -242,6 +242,7 @@ K3.1 Pro is the current flagship — Moonshot's post-trained successor to K3, bu
 | Model ID | Name | Input Price | Output Price | Context |
 |----------|------|-------------|--------------|---------|
 | `minimax/minimax-m2.7` | MiniMax M2.7 | $0.30/M | $1.20/M | 200K |
+| `minimax/minimax-m4` | MiniMax M4 | $0.80/M | $3.10/M | 1M |
 | `minimax/minimax-m3` | MiniMax M3 | $0.30/M | $1.20/M | 1M |
 
 ### Qwen (Alibaba)
