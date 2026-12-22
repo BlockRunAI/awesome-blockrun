@@ -7,6 +7,17 @@ description: All notable changes to BlockRun — gateway endpoints, model lineup
 
 All notable changes to BlockRun, newest first — gateway endpoints, model lineup, pricing, and SDK releases.
 
+## [2026-12-22]
+
+### Added — Claude Opus 5.6 and Claude Sonnet 5.6
+- **`anthropic/claude-opus-5.6`** ($4.00/M in · $20.00/M out, cache reads $0.20/M, **1M context**, 128K max output, vision) — Anthropic's newest Opus, at Opus 5.5's price. Anthropic retains requests to it for 30 days, so it is not on sol.blockrun.ai. Falls back to Opus 5.5.
+- **`anthropic/claude-sonnet-5.6`** ($2.00/M · $10.00/M, cache reads $0.10/M, **1M context**, 128K max output, vision) — the newest Sonnet, at Sonnet 5.5's price. Falls back to Sonnet 5.5.
+- Both always think, and thinking cannot be turned off; steer it with reasoning effort (`low`, `medium` default, `high`, `xhigh`, `max`). Sampling params are dropped, a forced tool choice is served as `auto`, and an assistant prefill is rejected (400, not charged).
+
+### Changed — `reasoning_effort` reaches Claude
+- On `/v1/chat/completions`, `reasoning_effort` now sets Claude's effort on every Claude model that has one. It was dropped on Bedrock, where Claude runs, so every call ran at the model's default. `none` and `minimal` map to `low`. Billing is unchanged: lower effort uses fewer tokens and costs less.
+- Visible chat models are now **92**; total catalog **124**.
+
 ## [2026-12-15]
 
 ### Retired — Gemini 4 Argon

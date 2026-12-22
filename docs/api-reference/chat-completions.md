@@ -1,6 +1,6 @@
 ---
 title: Chat Completions
-description: OpenAI-compatible Chat Completions endpoint for 90 LLMs, paid per request in USDC over x402 — no API keys, no subscriptions.
+description: OpenAI-compatible Chat Completions endpoint for 92 LLMs, paid per request in USDC over x402 — no API keys, no subscriptions.
 ---
 
 # Chat Completions
@@ -42,7 +42,7 @@ named that path first. Prefer the canonical form in new code.
 | `tool_choice` | string \| object | No | Tool selection strategy (`auto`, `none`, `required`, or a specific tool) |
 | `response_format` | object | No | Output format, e.g. `{"type":"json_object"}` or `{"type":"json_schema","json_schema":{…}}` (see Structured outputs below) |
 | `stop` | string \| array | No | Stop sequence(s) |
-| `reasoning_effort` | string | No | Reasoning depth for GPT-6 / GPT-5.x / o-series (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max` on GPT-6) |
+| `reasoning_effort` | string | No | Reasoning depth for GPT-6 / GPT-5.x / o-series (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max` on GPT-6). On Claude models it sets Claude's effort (`none` and `minimal` map to `low`; `xhigh` maps to `high` where a model has no xhigh); without it, Claude runs at its own default |
 | `thinking` | object | No | Anthropic extended thinking, e.g. `{"type":"enabled","budget_tokens":2048}` or `{"type":"disabled"}` |
 | `prompt_cache` | boolean | No | Opt in to Anthropic prompt caching (Anthropic models only). Consumed by the gateway, never forwarded |
 | `search_parameters` | object | No | xAI Live Search on `xai/*` models: `{"mode":"auto"\|"on"\|"off","sources":[…],"return_citations":true,"from_date":"YYYY-MM-DD","to_date":"YYYY-MM-DD","max_search_results":≤50}`. Adds one flat surcharge per call to the quote — $0.30 on Grok 4.5 / 4.6 / 4.7 / 4.20, $0.12 on Grok 4.3 and below — whatever `max_search_results` is; `mode: "off"` adds nothing |
@@ -190,8 +190,8 @@ If you tested structured output on those models before that date, test again.
 If you use the Claude-native `POST /v1/messages` endpoint with the `context_management` field, you **must** also send the matching `anthropic-beta` header. A `context_management` body without that header is rejected at the edge with a `400` (rather than silently ignored).
 :::
 
-:::note{title="Sampling params on Claude Opus 5.5 / 5 / 4.8 / 4.7, Fable 5 and Sonnet 5.5 / 5"}
-`temperature`, `top_p`, and `top_k` are **not honored** for `anthropic/claude-opus-5.5`, `anthropic/claude-opus-5`, `anthropic/claude-fable-5`, `anthropic/claude-sonnet-5.5`, `anthropic/claude-sonnet-5`, `anthropic/claude-opus-4.8`, and `anthropic/claude-opus-4.7` — these models reject sampling params upstream, so the gateway strips them so your request still succeeds (it does not fail). Set behavior through your prompt instead.
+:::note{title="Sampling params on Claude Opus 5.6 / 5.5 / 5 / 4.8 / 4.7, Fable 5 and Sonnet 5.6 / 5.5 / 5"}
+`temperature`, `top_p`, and `top_k` are **not honored** for `anthropic/claude-opus-5.6`, `anthropic/claude-sonnet-5.6`, `anthropic/claude-opus-5.5`, `anthropic/claude-opus-5`, `anthropic/claude-fable-5`, `anthropic/claude-sonnet-5.5`, `anthropic/claude-sonnet-5`, `anthropic/claude-opus-4.8`, and `anthropic/claude-opus-4.7` — these models reject sampling params upstream, so the gateway strips them so your request still succeeds (it does not fail). Set behavior through your prompt instead.
 :::
 
 ### Payment Required (402)
@@ -379,7 +379,7 @@ console.log(result.choices[0].message.content);
 ::::cards
 
 :::card{title="Browse all models" href="models.md" icon="Brain"}
-90 chat models with live pricing — pick the right model and ID for your call.
+92 chat models with live pricing — pick the right model and ID for your call.
 :::
 
 :::card{title="Error handling" href="errors.md" icon="Code"}

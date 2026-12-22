@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 122 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
+description: List and price 124 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -157,14 +157,16 @@ Released 2026-04-23 — first fully retrained base since GPT-4.5.
 | `anthropic/claude-opus-4.8` | Claude Opus 4.8 | $5.00/M | $25.00/M | 1M |
 | `anthropic/claude-opus-5` | Claude Opus 5 | $5.00/M | $25.00/M | 1M |
 | `anthropic/claude-opus-5.5` | Claude Opus 5.5 | $4.00/M | $20.00/M | 1M |
+| `anthropic/claude-opus-5.6` | Claude Opus 5.6 | $4.00/M | $20.00/M | 1M |
 | `anthropic/claude-sonnet-4.5` | Claude Sonnet 4.5 | $3.00/M | $15.00/M | 200K |
 | `anthropic/claude-sonnet-4.6` | Claude Sonnet 4.6 | $3.00/M | $15.00/M | 1M |
 | `anthropic/claude-sonnet-5` | Claude Sonnet 5 | $2.00/M | $10.00/M | 1M |
 | `anthropic/claude-sonnet-5.5` | Claude Sonnet 5.5 | $2.00/M | $10.00/M | 1M |
+| `anthropic/claude-sonnet-5.6` | Claude Sonnet 5.6 | $2.00/M | $10.00/M | 1M |
 | `anthropic/claude-haiku-5.5` | Claude Haiku 5.5 | $0.10/M | $0.50/M | 1M |
 | `anthropic/claude-haiku-4.5` | Claude Haiku 4.5 | $1.00/M | $5.00/M | 200K |
 
-:::warning{title="Claude Opus 4.7 / 4.8 / 5 / 5.5, Fable 5 / 5.1 and Sonnet 5 / 5.5 behavior"}
+:::warning{title="Claude Opus 4.7 / 4.8 / 5 / 5.5 / 5.6, Fable 5 / 5.1 and Sonnet 5 / 5.5 / 5.6 behavior"}
 These models reject all sampling parameters (`temperature`, `top_p`, `top_k`); the gateway drops them so calls succeed. They use adaptive thinking (built-in, not API-configurable). The model may decline a request with HTTP 200 and `stop_reason: "refusal"` (`finish_reason: "content_filter"` on the OpenAI-compatible endpoint) — check the stop reason before reading content.
 
 **Opus 5.5 and Sonnet 5.5** add three differences, all absorbed by the gateway so a request that works on Opus 5 still works here:
@@ -173,6 +175,8 @@ These models reject all sampling parameters (`temperature`, `top_p`, `top_k`); t
 - **Forced tool choice.** Both — and Fable 5.1 and 5.2 — reject `tool_choice: "required"` / a named tool (Anthropic `any` / `tool`). The gateway serves it as `auto`; name the tool in your prompt if the call must happen.
 - **Turning thinking off.** Opus 5.5 cannot turn thinking off at all — a `{"type": "disabled"}` block is dropped and the model thinks adaptively; use a low `output_config.effort` to keep it short. Sonnet 5.5 calls "off" `between_tools`; the gateway translates `disabled` for you and caps effort at `high`, the most that mode allows.
 - **Cache reads on Opus 5.5** are $0.20/M — 0.05x input, where other Claude models read at 0.1x.
+
+**Opus 5.6 and Sonnet 5.6** keep Opus 5.5's rules and are stricter in two ways. Neither can turn thinking off: a `disabled` or `between_tools` block is dropped and the model thinks adaptively, so use a low effort (`reasoning_effort: "low"`, or `output_config.effort` on `/v1/messages`) to keep it short. A conversation whose earlier turns were edited after Claude produced its thinking is rejected (400, not charged); send each assistant turn back exactly as you received it. Both fall back to their 5.5 namesake at the same price. Anthropic retains requests to Opus 5.6 for 30 days, so it is not available under zero data retention (it is not on sol.blockrun.ai). Cache reads are 0.05x input on both.
 
 **Haiku 5.5** runs adaptive thinking by default, drops `temperature` / `top_p` / `top_k`, and rejects assistant prefill (400, not charged). It accepts a forced tool choice. A prompt over 100K tokens, cache reads and writes included, bills the whole request at $0.50/M in and $2.50/M out.
 :::
