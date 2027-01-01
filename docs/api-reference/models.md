@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 127 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
+description: List and price 124 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -207,7 +207,6 @@ Gemini **3.1 Pro** (`gemini-3.1-pro`) bills a **long-context tier** — 2x input
 | `xai/grok-4.6` | Grok 4.6 | $2.00/M | $6.00/M | 500K |
 | `xai/grok-4.5` | Grok 4.5 | $2.00/M | $6.00/M | 500K |
 | `xai/grok-4.3` | Grok 4.3 | $1.25/M | $2.50/M | 1M |
-| `xai/grok-build-0.1` | Grok Build 0.1 | $1.00/M | $2.00/M | 256K |
 
 Grok bills a **long-context tier** at 2x the rates above once a request's prompt reaches 200K tokens (mirrors xAI's official pricing — e.g. Grok 4.7 is $4.00/M in · $12.00/M out above the threshold). Live Search adds one flat surcharge per call: $0.30 on Grok 4.5 / 4.6 / 4.7 / 4.20, $0.12 on Grok 4.3 and below. Grok Imagine image/video SKUs are listed under Image / Video Generation below.
 
@@ -261,18 +260,6 @@ K3.1 Pro is the current flagship — Moonshot's post-trained successor to K3, bu
 | `qwen/qwen3.7-plus` | Qwen3.7 Plus | $0.32/M | $1.28/M | 1M |
 | `qwen/qwen3.7-flash` | Qwen3.7 Flash | $0.03/M | $0.13/M | 1M |
 | `qwen/qwen3.8-flash` | Qwen3.8 Flash (image input) | $0.15/M | $0.47/M | 1M |
-
-### Tencent
-
-| Model ID | Name | Input Price | Output Price | Context |
-|----------|------|-------------|--------------|---------|
-| `tencent/hy4-preview` | Tencent Hy4 Preview (770B MoE, reasoning) | $0.834/M | $2.501/M | 1M |
-
-### Poolside
-
-| Model ID | Name | Input Price | Output Price | Context |
-|----------|------|-------------|--------------|---------|
-| `poolside/laguna-s-2.1` | Laguna S 2.1 (coding) | $0.09/M | $0.18/M | 1M |
 
 ### Mistral
 

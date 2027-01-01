@@ -1,11 +1,11 @@
 ---
 title: BlockRun MCP
-description: A Model Context Protocol server that gives Claude Code 95 models, crypto data, voice calls, media generation, and prediction markets with zero API keys.
+description: A Model Context Protocol server that gives Claude Code 92 models, crypto data, voice calls, media generation, and prediction markets with zero API keys.
 ---
 
 # BlockRun MCP
 
-Give Claude Code access to 127 AI models, crypto and DeFi data, voice calls, image/video/music generation, prediction markets (read *and* trade), multi-chain RPC, and a sandbox runtime — all with zero API keys.
+Give Claude Code access to 124 AI models, crypto and DeFi data, voice calls, image/video/music generation, prediction markets (read *and* trade), multi-chain RPC, and a sandbox runtime — all with zero API keys.
 
 BlockRun MCP is a Model Context Protocol server that connects Claude Code to BlockRun's intelligence, trading, and creation capabilities.
 
@@ -372,7 +372,7 @@ blockrun_quote tool:"video" args:{prompt:"a hummingbird in slow motion", model:"
 | `cheap` | `deepseek/deepseek-v4-pro`, `qwen/qwen3.7-flash`, `minimax/minimax-m3` | Cost savings |
 | `reasoning` | `anthropic/claude-opus-5`, `anthropic/claude-opus-4.8`, `openai/gpt-5.6-sol` | Logic and math |
 | `free` | Free open models only | Development, zero-cost |
-| `coding` | Coding-tuned models (`openai/gpt-5.3-codex`, `xai/grok-build-0.1`, `zai/glm-5.2`, …) | Code generation/review |
+| `coding` | Coding-tuned models (`openai/gpt-5.3-codex`, `zai/glm-5.2`, …) | Code generation/review |
 | `glm` | `zai/glm-5` / `5.2` / `5.1` / `5-turbo` | Strong general + coding at low token cost |
 
 An explicit `model` always wins over `mode`. There is no prompt-aware "smart" router inside the MCP any more — that lived in the standalone [ClawRouter](../products/routing/clawrouter.md) proxy and was dropped from `blockrun_chat` because every caller here is already a frontier model reaching for something specific.

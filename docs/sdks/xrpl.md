@@ -206,6 +206,8 @@ ClawRouter classifies prompts into four tiers. Primary model per profile as pinn
 | **COMPLEX** | google/gemini-3-pro-preview | xai/grok-4-0709 | anthropic/claude-opus-4.5 | nvidia/qwen3-next-80b-a3b-thinking | Advanced reasoning, research |
 | **REASONING** | xai/grok-4-1-fast-reasoning | deepseek/deepseek-reasoner | openai/o3 | nvidia/qwen3-next-80b-a3b-thinking | Math, logic, proofs |
 
+`xai/grok-code-fast-1` was retired in January 2027: no provider serves it.
+
 ### Routing Decision Details
 
 ```python
@@ -395,7 +397,7 @@ The XRPL gateway mirrored the main BlockRun catalog (last catalog sync in the ga
 | **OpenAI** | gpt-5.6-sol, gpt-5.6-terra, gpt-5.6-luna, gpt-5.5, gpt-5.4, gpt-5.4-pro, gpt-5.2, gpt-5.4-mini, gpt-5.4-nano |
 | **Anthropic** | claude-fable-5, claude-opus-5.5, claude-opus-5, claude-opus-4.8, claude-opus-4.7, claude-sonnet-5.5, claude-sonnet-5, claude-sonnet-4.6, claude-haiku-4.5 |
 | **Google** | gemini-3.1-pro, gemini-3-flash-preview, gemini-2.5-flash-lite |
-| **xAI** | grok-4.7, grok-4.5, grok-4.3, grok-build-0.1 |
+| **xAI** | grok-4.7, grok-4.5, grok-4.3 |
 | **DeepSeek** | deepseek-chat, deepseek-reasoner, deepseek-v4-pro |
 | **FREE tier** | nemotron-3-ultra-550b, nemotron-3.5-lightning, nemotron-3-nano-omni-30b-a3b-reasoning, nemotron-3-super-120b, nemotron-3.5-bolt, laguna-xs-2.1 |
 
@@ -430,7 +432,7 @@ Fund a wallet with USDC and make your first paid call in under five minutes.
 :::
 
 :::card{title="Models & pricing" href="../api-reference/models.md" icon="Brain"}
-Browse all 95 models with live pricing to pick the right one for each call.
+Browse all 92 models with live pricing to pick the right one for each call.
 :::
 
 :::card{title="How payment works" href="../x402/how-it-works.md" icon="Zap"}
