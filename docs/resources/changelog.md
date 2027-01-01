@@ -7,6 +7,12 @@ description: All notable changes to BlockRun — gateway endpoints, model lineup
 
 All notable changes to BlockRun, newest first — gateway endpoints, model lineup, pricing, and SDK releases.
 
+## [2027-01-01]
+
+### Changed — Gemini 3.8 Flash and 3.6 Flash move to Google's standard price
+- **`google/gemini-3.8-flash`** and **`google/gemini-3.6-flash`** are now **$1.50/M in · $7.50/M out**, cached input $0.15/M, up from $0.75/M · $3.75/M (cached $0.075/M). Google's promotional rate for both ended on December 31, 2026, and we resell LLM tokens at cost.
+- Two retired ids are answered by these models and priced the same way. `google/gemini-3.5-flash` goes to Gemini 3.6 Flash at $1.50/M · $7.50/M (it was listed at $1.50/M · $9.00/M). `google/gemini-2.5-pro` goes to Gemini 3.8 Flash at $1.50/M · $7.50/M (it was listed at $1.25/M · $10.00/M, so input is higher and output is lower).
+
 ## [2026-12-22]
 
 ### Added — Claude Opus 5.6 and Claude Sonnet 5.6
