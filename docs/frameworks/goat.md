@@ -129,7 +129,7 @@ const { text } = await generateText({
 | GOAT Provides | BlockRun Adds |
 |---------------|---------------|
 | Cross-chain execution | AI decision making |
-| Protocol integrations | 92 chat models (127 total) |
+| Protocol integrations | 92 chat models (124 total) |
 | Wallet management | Pay-per-request AI |
 | Transaction building | No API key hassle |
 
