@@ -52,7 +52,7 @@ OpenAI-compatible. 95 models across chat, reasoning, coding, and vision — plus
 | POST | `/api/v1/responses` | OpenAI Responses API (stateless; `background:true` supported) | Token-based |
 | GET  | `/api/v1/responses/{id}` | Poll or attach (`?stream=true`) to a background response | Free (settled at create) |
 | POST | `/api/v1/responses/{id}/cancel` | Cancel a background response | Free |
-| POST | `/api/v1beta/models/{model}:generateContent` | Native Gemini `generateContent` passthrough | Token-based — allowlisted enterprise payers only |
+| POST | `/api/v1beta/models/{model}:generateContent` | Native Gemini `generateContent` passthrough. On Gemini 4 models and Gemini Helium we turn off Google's paid cache writes, so `cacheControl` is set by us | Token-based — allowlisted enterprise payers only |
 | POST | `/api/v1/decisions` | OpenAI-compatible typed judgments (predicate / choice / score) — see [Decisions](../api-reference/decisions.md) | $0.001 + token cost, quoted in the 402 |
 | POST | `/api/v1/images/generations` | Image generation (GPT Image, Nano Banana, Grok Imagine, Seedream, CogView-4) | Per image, per size |
 | GET  | `/api/v1/images/generations/{id}` | Async image poll for slow models (gpt-image-2, etc.) | Free |
