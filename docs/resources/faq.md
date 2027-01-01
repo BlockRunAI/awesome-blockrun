@@ -14,7 +14,7 @@ Frequently asked questions about BlockRun — payments, products, models, wallet
 BlockRun is economic infrastructure for AI agents. It provides:
 - **Trading** — Franklin's built-in trading tools: live signals, paper trading, Polymarket bets, and a trade-plan gate for real money
 - **Creation** — generate images, video, music, and speech, paid per output
-- **Intelligence** — Access to 95 chat models via x402 micropayments
+- **Intelligence** — Access to 92 chat models via x402 micropayments
 - **Routing** — ClawRouter picks a model locally, in under 1ms, from the ones that can serve the request, and says why
 
 ### What makes BlockRun different?
@@ -121,7 +121,7 @@ Yes — a flat $0.001 transaction fee on every paid call, which covers on-chain 
 
 ### Which AI models are available?
 
-95 models including:
+92 models including:
 - OpenAI (GPT-6 Astra, GPT-6 Sol, GPT-6 Luna, GPT-5.6 Sol, GPT-5.5, GPT-5.4, GPT-5.4 Pro, GPT-5.2)
 - Anthropic (Claude Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 4.5)
 - Google (Gemini 3.1 Pro, Gemini 3.5 Flash)
@@ -130,7 +130,7 @@ Yes — a flat $0.001 transaction fee on every paid call, which covers on-chain 
 - Moonshot (Kimi K3.1 Pro — 1M context, image + text input)
 - MiniMax (MiniMax M3)
 - Qwen (Qwen3.8 Max, Qwen3.7 Max — 1M context)
-- xAI (Grok 4.7, Grok 4.6, Grok 4.5, Grok 4.3, Grok Build 0.1)
+- xAI (Grok 4.7, Grok 4.6, Grok 4.5, Grok 4.3)
 - Plus 9 free reasoning, coding, and vision models
 
 Full list: [Models](../api-reference/models.md)

@@ -9,6 +9,15 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ## [2027-01-01]
 
+### Removed — Grok Build 0.1, Tencent Hy4 Preview and Laguna S 2.1
+- No provider serves these models any more, so calls to them failed. Nobody was charged for a failed call.
+- **`xai/grok-build-0.1`** and the older **`xai/grok-code-fast-1`** are now answered by **`openai/gpt-5.6-luna`** at its price, $0.20/M in · $1.20/M out (they were $1.00/M · $2.00/M). Requests with `search_parameters` need a search model such as `xai/grok-4.3`.
+- **`tencent/hy4-preview`** is now answered by **`minimax/minimax-m3`** at its price, $0.30/M · $1.20/M (it was $0.834/M · $2.501/M).
+- **`poolside/laguna-s-2.1`** has no replacement at its price. Requests get a 400 before payment that names `deepseek/deepseek-v4.1-flash` ($0.093/M · $0.186/M).
+- **`tencent/hy3`** still goes to `qwen/qwen3.7-flash` on `/v1/chat/completions`. `/v1/messages` now answers it with a 400 before payment.
+- When a model's last provider disappears, the API now answers 503 `MODEL_UNAVAILABLE` and says to use another model, instead of a generic 500.
+- Visible chat models are now **92**; total catalog **124**.
+
 ### Added — Gemini Helium
 - **`google/gemini-helium`** ($1.50/M in · $7.50/M out, cached input $0.075/M, **1M context**, 65,536 max output, thinking, vision, tools) — Google's successor to Gemini 4 Hydrogen, at the same price. Thinking tokens count against `max_tokens`. Falls back to Gemini 4 Hydrogen.
 - `/v1/chat/completions` also takes the spelling `google/gemini-4-helium` (and bare `gemini-4-helium`).

@@ -131,7 +131,6 @@ Gemini 4 Carbon moved to $4.00 / $20.00 (cached $0.20) on 2026-12-01, when Googl
 | Grok 4.6 | $2.00 | $6.00 | 500K | $0.50 |
 | Grok 4.5 | $2.00 | $6.00 | 500K | $0.30 |
 | Grok 4.3 | $1.25 | $2.50 | 1M | $0.20 |
-| Grok Build 0.1 | $1.00 | $2.00 | 256K | $0.20 |
 
 Grok doubles the per-token rates above 200K prompt tokens (the whole request reprices — e.g. Grok 4.7, 4.6 and 4.5 are $4.00 in · $12.00 out above the threshold), mirroring xAI's official long-context tier. Live Search adds one flat surcharge per call: $0.30 on Grok 4.5 / 4.6 / 4.7 / 4.20, $0.12 on Grok 4.3 and below.
 
@@ -172,18 +171,6 @@ Grok doubles the per-token rates above 200K prompt tokens (the whole request rep
 | Qwen3.8 Flash | $0.15 | $0.47 | — |
 
 Qwen3.7 Plus reprices to $0.96 in · $3.84 out from 256K prompt tokens; Qwen3.7 Flash steps to $0.10 · $0.40 from 32K and $0.20 · $0.80 from 256K (the whole request reprices).
-
-### Tencent
-
-| Model | Input (per 1M) | Output (per 1M) | Cached input (per 1M) |
-|-------|----------------|-----------------|-----------------------|
-| Tencent Hy4 Preview | $0.834 | $2.501 | — |
-
-### Poolside
-
-| Model | Input (per 1M) | Output (per 1M) | Cached input (per 1M) |
-|-------|----------------|-----------------|-----------------------|
-| Laguna S 2.1 | $0.09 | $0.18 | — |
 
 ### Mistral
 
