@@ -138,6 +138,7 @@ Grok doubles the per-token rates above 200K prompt tokens (the whole request rep
 
 | Model | Input (per 1M) | Output (per 1M) | Context | Cached input (per 1M) |
 |-------|----------------|-----------------|---------|-----------------------|
+| GLM-5.4 | $1.40 | $4.40 | 1M | $0.26 |
 | GLM-5.3 | $1.40 | $4.40 | 1M | $0.26 |
 | GLM-5.3 Flash | $0.15 | $0.50 | 1M | $0.03 |
 | GLM-5.2 | $1.40 | $4.40 | 1M | $0.26 |

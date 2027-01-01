@@ -1,11 +1,11 @@
 ---
 title: Intelligence
-description: BlockRun Intelligence gives your agent 93 LLMs through one OpenAI-compatible API, paid per request in USDC — no API keys, no subscriptions.
+description: BlockRun Intelligence gives your agent 94 LLMs through one OpenAI-compatible API, paid per request in USDC — no API keys, no subscriptions.
 ---
 
 # Intelligence
 
-AI accesses any LLM. 93 models, pay-per-request.
+AI accesses any LLM. 94 models, pay-per-request.
 
 BlockRun's Intelligence product gives your AI agent access to models from OpenAI, Anthropic, Google, xAI, DeepSeek, Z.AI, Moonshot, MiniMax, and more — without managing API keys or subscriptions.
 
@@ -80,7 +80,8 @@ Vendor list rates per 1M tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pr
 ### Z.AI
 | Model | Input | Output |
 |-------|-------|--------|
-| GLM-5.3 (flagship, 1M context) | $1.40/M | $4.40/M |
+| GLM-5.4 (flagship, 1M context, image input) | $1.40/M | $4.40/M |
+| GLM-5.3 (1M context) | $1.40/M | $4.40/M |
 | GLM-5.3 Flash (1M context) | $0.15/M | $0.50/M |
 | GLM-5.2 (1M context) | $1.40/M | $4.40/M |
 | GLM-5.1 | $1.40/M | $4.40/M |

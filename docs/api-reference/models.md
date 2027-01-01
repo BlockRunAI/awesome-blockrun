@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 125 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
+description: List and price 126 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -228,6 +228,7 @@ DeepSeek V4 Pro and DeepSeek V4 Flash Vision are priced at DeepSeek's peak-hour 
 |----------|------|-------------|--------------|---------|
 | `zai/glm-5.1` | GLM-5.1 | $1.40/M | $4.40/M | 200K |
 | `zai/glm-5.2` | GLM-5.2 | $1.40/M | $4.40/M | 1M |
+| `zai/glm-5.4` | GLM-5.4 | $1.40/M | $4.40/M | 1M |
 | `zai/glm-5.3` | GLM-5.3 | $1.40/M | $4.40/M | 1M |
 | `zai/glm-5-turbo` | GLM-5 Turbo | $1.20/M | $4.00/M | 200K |
 | `zai/glm-5` | GLM-5 | $1.00/M | $3.20/M | 200K |
