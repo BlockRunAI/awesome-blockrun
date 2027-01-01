@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 126 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
+description: List and price 127 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -187,6 +187,7 @@ These models reject all sampling parameters (`temperature`, `top_p`, `top_k`); t
 |----------|------|-------------|--------------|---------|
 | `google/gemini-4-neon` | Gemini 4 Neon | $3.00/M | $15.00/M | 1M |
 | `google/gemini-4-carbon` | Gemini 4 Carbon | $4.00/M | $20.00/M | 1M |
+| `google/gemini-helium` | Gemini Helium | $1.50/M | $7.50/M | 1M |
 | `google/gemini-4-hydrogen` | Gemini 4 Hydrogen | $1.50/M | $7.50/M | 1M |
 | `google/gemini-3.1-pro` | Gemini 3.1 Pro | $2.00/M | $12.00/M | 1M |
 | `google/gemini-3.8-flash` | Gemini 3.8 Flash | $1.50/M | $7.50/M | 1M |

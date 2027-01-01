@@ -110,6 +110,7 @@ Claude Haiku 5.5 prices a prompt over 100K tokens (cache reads and writes includ
 |-------|----------------|-----------------|-----------------------|
 | Gemini 4 Neon | $3.00 | $15.00 | $0.15 |
 | Gemini 4 Carbon | $4.00 | $20.00 | $0.20 |
+| Gemini Helium | $1.50 | $7.50 | $0.075 |
 | Gemini 4 Hydrogen | $1.50 | $7.50 | $0.075 |
 | Gemini 3.1 Pro | $2.00 | $12.00 | $0.20 |
 | Gemini 3.8 Flash | $1.50 | $7.50 | $0.15 |

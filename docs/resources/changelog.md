@@ -9,10 +9,14 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ## [2027-01-01]
 
+### Added — Gemini Helium
+- **`google/gemini-helium`** ($1.50/M in · $7.50/M out, cached input $0.075/M, **1M context**, 65,536 max output, thinking, vision, tools) — Google's successor to Gemini 4 Hydrogen, at the same price. Thinking tokens count against `max_tokens`. Falls back to Gemini 4 Hydrogen.
+- `/v1/chat/completions` also takes the spelling `google/gemini-4-helium` (and bare `gemini-4-helium`).
+- Visible chat models are now **95**; total catalog **127**.
+
 ### Added — GLM-5.4
 - **`zai/glm-5.4`** ($1.40/M in · $4.40/M out, cached input $0.26/M, **1M context**, 131,072 max output, image input, tools) — Z.AI's new flagship and its first with image input, at GLM-5.3's price.
 - It always reasons. Its effort is `low`, `high` or `max`: `none` and `minimal` run as `low`, `medium` as `high`, `xhigh` as `max`. Reasoning tokens count against `max_tokens`.
-- Visible chat models are now **94**; total catalog **126**.
 
 ### Added — Kimi K3.2 Flash
 - **`moonshot/kimi-k3.2-flash`** ($0.30/M in · $1.20/M out, cached input $0.006/M, **1M context**, 131,072 max output, image + text input, tools, returns `reasoning_content`) — Moonshot's first Flash-tier Kimi, for high-volume and latency-sensitive work.
