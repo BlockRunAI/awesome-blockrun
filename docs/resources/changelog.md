@@ -15,7 +15,7 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 - Visible chat models are now **95**; total catalog **127**.
 
 ### Added — GLM-5.4
-- **`zai/glm-5.4`** ($1.40/M in · $4.40/M out, cached input $0.26/M, **1M context**, 131,072 max output, image input, tools) — Z.AI's new flagship and its first with image input, at GLM-5.3's price.
+- **`zai/glm-5.4`** ($1.40/M in · $4.40/M out, cached input $0.26/M, **1M context**, 131,072 max output, image input, tools) — Z.AI's new flagship, and its first flagship with image input, at GLM-5.3's price.
 - It always reasons. Its effort is `low`, `high` or `max`: `none` and `minimal` run as `low`, `medium` as `high`, `xhigh` as `max`. Reasoning tokens count against `max_tokens`.
 
 ### Added — Kimi K3.2 Flash
