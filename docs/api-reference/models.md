@@ -1,6 +1,6 @@
 ---
 title: Models
-description: List and price 124 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
+description: List and price 127 models — chat, image, video, music and speech — from one BlockRun API — no platform fee, $0.001 per call.
 ---
 
 # Models
@@ -187,6 +187,7 @@ These models reject all sampling parameters (`temperature`, `top_p`, `top_k`); t
 |----------|------|-------------|--------------|---------|
 | `google/gemini-4-neon` | Gemini 4 Neon | $3.00/M | $15.00/M | 1M |
 | `google/gemini-4-carbon` | Gemini 4 Carbon | $4.00/M | $20.00/M | 1M |
+| `google/gemini-helium` | Gemini Helium | $1.50/M | $7.50/M | 1M |
 | `google/gemini-4-hydrogen` | Gemini 4 Hydrogen | $1.50/M | $7.50/M | 1M |
 | `google/gemini-3.1-pro` | Gemini 3.1 Pro | $2.00/M | $12.00/M | 1M |
 | `google/gemini-3.8-flash` | Gemini 3.8 Flash | $1.50/M | $7.50/M | 1M |
@@ -228,6 +229,7 @@ DeepSeek V4 Pro and DeepSeek V4 Flash Vision are priced at DeepSeek's peak-hour 
 |----------|------|-------------|--------------|---------|
 | `zai/glm-5.1` | GLM-5.1 | $1.40/M | $4.40/M | 200K |
 | `zai/glm-5.2` | GLM-5.2 | $1.40/M | $4.40/M | 1M |
+| `zai/glm-5.4` | GLM-5.4 | $1.40/M | $4.40/M | 1M |
 | `zai/glm-5.3` | GLM-5.3 | $1.40/M | $4.40/M | 1M |
 | `zai/glm-5-turbo` | GLM-5 Turbo | $1.20/M | $4.00/M | 200K |
 | `zai/glm-5` | GLM-5 | $1.00/M | $3.20/M | 200K |
@@ -238,6 +240,7 @@ DeepSeek V4 Pro and DeepSeek V4 Flash Vision are priced at DeepSeek's peak-hour 
 | Model ID | Name | Input Price | Output Price | Context |
 |----------|------|-------------|--------------|---------|
 | `moonshot/kimi-k3.1-pro` | Kimi K3.1 Pro | $2.00/M | $10.00/M | 1M |
+| `moonshot/kimi-k3.2-flash` | Kimi K3.2 Flash | $0.30/M | $1.20/M | 1M |
 
 K3.1 Pro is the current flagship — Moonshot's post-trained successor to K3, built for long-horizon coding and agents, with a **1M-token context window**, image + text input, and `reasoning_content` on completions. Cached input is $0.20/M. K3.1 Pro Fast is the same model on Moonshot's highspeed endpoint, about 6x faster output (in our test, 600 output tokens took 3 to 4 seconds against 24), cached input $0.20/M. It only runs on that endpoint: if it is down, the call fails rather than being served slowly at the fast price. K3 ($3.00/$15.00) remains routable but superseded. K2.7 (256K, adds **video** input) remains routable but superseded; K2.6 and K2.5 are earlier multi-modal generations, still routable.
 

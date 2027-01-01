@@ -9,6 +9,19 @@ All notable changes to BlockRun, newest first — gateway endpoints, model lineu
 
 ## [2027-01-01]
 
+### Added — Gemini Helium
+- **`google/gemini-helium`** ($1.50/M in · $7.50/M out, cached input $0.075/M, **1M context**, 65,536 max output, thinking, vision, tools) — Google's successor to Gemini 4 Hydrogen, at the same price. Thinking tokens count against `max_tokens`. Falls back to Gemini 4 Hydrogen.
+- `/v1/chat/completions` also takes the spelling `google/gemini-4-helium` (and bare `gemini-4-helium`).
+- Visible chat models are now **95**; total catalog **127**.
+
+### Added — GLM-5.4
+- **`zai/glm-5.4`** ($1.40/M in · $4.40/M out, cached input $0.26/M, **1M context**, 131,072 max output, image input, tools) — Z.AI's new flagship, and its first flagship with image input, at GLM-5.3's price.
+- It always reasons. Its effort is `low`, `high` or `max`: `none` and `minimal` run as `low`, `medium` as `high`, `xhigh` as `max`. Reasoning tokens count against `max_tokens`.
+
+### Added — Kimi K3.2 Flash
+- **`moonshot/kimi-k3.2-flash`** ($0.30/M in · $1.20/M out, cached input $0.006/M, **1M context**, 131,072 max output, image + text input, tools, returns `reasoning_content`) — Moonshot's first Flash-tier Kimi, for high-volume and latency-sensitive work.
+- It always reasons: `reasoning_effort: "none"` runs as `low`. Reasoning tokens count against `max_tokens`, so a very small `max_tokens` can return an empty answer.
+
 ### Changed — Gemini 3.8 Flash and 3.6 Flash move to Google's standard price
 - **`google/gemini-3.8-flash`** and **`google/gemini-3.6-flash`** are now **$1.50/M in · $7.50/M out**, cached input $0.15/M, up from $0.75/M · $3.75/M (cached $0.075/M). Google's promotional rate for both ended on December 31, 2026, and we resell LLM tokens at cost.
 - Two retired ids are answered by these models and priced the same way. `google/gemini-3.5-flash` goes to Gemini 3.6 Flash at $1.50/M · $7.50/M (it was listed at $1.50/M · $9.00/M). `google/gemini-2.5-pro` goes to Gemini 3.8 Flash at $1.50/M · $7.50/M (it was listed at $1.25/M · $10.00/M, so input is higher and output is lower).

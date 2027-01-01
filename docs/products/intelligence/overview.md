@@ -1,11 +1,11 @@
 ---
 title: Intelligence
-description: BlockRun Intelligence gives your agent 92 LLMs through one OpenAI-compatible API, paid per request in USDC — no API keys, no subscriptions.
+description: BlockRun Intelligence gives your agent 95 LLMs through one OpenAI-compatible API, paid per request in USDC — no API keys, no subscriptions.
 ---
 
 # Intelligence
 
-AI accesses any LLM. 92 models, pay-per-request.
+AI accesses any LLM. 95 models, pay-per-request.
 
 BlockRun's Intelligence product gives your AI agent access to models from OpenAI, Anthropic, Google, xAI, DeepSeek, Z.AI, Moonshot, MiniMax, and more — without managing API keys or subscriptions.
 
@@ -64,6 +64,7 @@ Vendor list rates per 1M tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pr
 |-------|-------|--------|
 | Gemini 4 Neon | $3.00/M | $15.00/M |
 | Gemini 4 Carbon | $4.00/M | $20.00/M |
+| Gemini Helium | $1.50/M | $7.50/M |
 | Gemini 4 Hydrogen | $1.50/M | $7.50/M |
 | Gemini 3.1 Pro | $2.00/M | $12.00/M |
 | Gemini 3.5 Flash | $1.50/M | $9.00/M |
@@ -80,7 +81,8 @@ Vendor list rates per 1M tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pr
 ### Z.AI
 | Model | Input | Output |
 |-------|-------|--------|
-| GLM-5.3 (flagship, 1M context) | $1.40/M | $4.40/M |
+| GLM-5.4 (flagship, 1M context, image input) | $1.40/M | $4.40/M |
+| GLM-5.3 (1M context) | $1.40/M | $4.40/M |
 | GLM-5.3 Flash (1M context) | $0.15/M | $0.50/M |
 | GLM-5.2 (1M context) | $1.40/M | $4.40/M |
 | GLM-5.1 | $1.40/M | $4.40/M |
@@ -91,6 +93,7 @@ Vendor list rates per 1M tokens (for DeepSeek V4 Flash Vision and DeepSeek V4 Pr
 | Model | Input | Output |
 |-------|-------|--------|
 | Kimi K3.1 Pro (1M context, image + text input) | $2.00/M | $10.00/M |
+| Kimi K3.2 Flash (1M context, image + text input) | $0.30/M | $1.20/M |
 
 ### MiniMax
 | Model | Input | Output |

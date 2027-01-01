@@ -110,6 +110,7 @@ Claude Haiku 5.5 prices a prompt over 100K tokens (cache reads and writes includ
 |-------|----------------|-----------------|-----------------------|
 | Gemini 4 Neon | $3.00 | $15.00 | $0.15 |
 | Gemini 4 Carbon | $4.00 | $20.00 | $0.20 |
+| Gemini Helium | $1.50 | $7.50 | $0.075 |
 | Gemini 4 Hydrogen | $1.50 | $7.50 | $0.075 |
 | Gemini 3.1 Pro | $2.00 | $12.00 | $0.20 |
 | Gemini 3.8 Flash | $1.50 | $7.50 | $0.15 |
@@ -138,6 +139,7 @@ Grok doubles the per-token rates above 200K prompt tokens (the whole request rep
 
 | Model | Input (per 1M) | Output (per 1M) | Context | Cached input (per 1M) |
 |-------|----------------|-----------------|---------|-----------------------|
+| GLM-5.4 | $1.40 | $4.40 | 1M | $0.26 |
 | GLM-5.3 | $1.40 | $4.40 | 1M | $0.26 |
 | GLM-5.3 Flash | $0.15 | $0.50 | 1M | $0.03 |
 | GLM-5.2 | $1.40 | $4.40 | 1M | $0.26 |
@@ -150,6 +152,7 @@ Grok doubles the per-token rates above 200K prompt tokens (the whole request rep
 | Model | Input (per 1M) | Output (per 1M) | Context | Cached input (per 1M) |
 |-------|----------------|-----------------|---------|-----------------------|
 | Kimi K3.1 Pro | $2.00 | $10.00 | 1M | $0.20 |
+| Kimi K3.2 Flash | $0.30 | $1.20 | 1M | $0.006 |
 
 ### MiniMax
 
