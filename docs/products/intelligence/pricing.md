@@ -150,6 +150,7 @@ Grok doubles the per-token rates above 200K prompt tokens (the whole request rep
 | Model | Input (per 1M) | Output (per 1M) | Context | Cached input (per 1M) |
 |-------|----------------|-----------------|---------|-----------------------|
 | Kimi K3.1 Pro | $2.00 | $10.00 | 1M | $0.20 |
+| Kimi K3.2 Flash | $0.30 | $1.20 | 1M | $0.006 |
 
 ### MiniMax
 
